@@ -1,133 +1,145 @@
-# Experimento AOEN — pacote de replicação
+# AOEN Experiment — replication package
 
-Comparação controlada de sete abordagens arquiteturais aplicadas às mesmas 100
-ideias de produtos SaaS, por **simulação in silico** com modelos de linguagem.
+**English** · [Português](README.pt-BR.md)
 
-Este repositório contém tudo o que é necessário para reexecutar o experimento e
-reproduzir os números publicados: as ideias, os prompts, a rubrica de avaliação,
-os scripts, os resultados brutos e os projetos gerados.
+A controlled comparison of seven architectural approaches applied to the same
+100 SaaS product ideas, through **in silico simulation** with language models.
 
-Acompanha o TCC *"AOEN: arquitetura orgânica orientada a estratégia de negócio
-aplicada a projetos SaaS"* (Raphael Moral Piazera, MBA em Engenharia de
-Software, USP/Esalq).
+This repository contains everything needed to rerun the experiment and
+reproduce the published numbers: the ideas, the prompts, the evaluation rubric,
+the scripts, the raw results and the generated projects.
 
-O percurso completo das rodadas — o que foi executado, o que falhou e por que cada arquivo existe — está em [HISTORICO.md](HISTORICO.md).
+It accompanies the MBA thesis *"AOEN: arquitetura orgânica orientada a
+estratégia de negócio aplicada a projetos SaaS"* (AOEN: organic architecture
+driven by business strategy applied to SaaS projects) by Raphael Moral Piazera,
+MBA in Software Engineering, USP/Esalq.
+
+The full history of the runs — what was executed, what failed and why each file
+exists — is in [HISTORICO.md](HISTORICO.md) (Portuguese).
+
+The ready-to-install **AOEN skill for Claude** is in [`skill/`](skill/README.md).
+
+> Most code identifiers, file names and the skill content are in Portuguese.
+> Numbers below use a decimal point; the Portuguese README uses a decimal comma.
 
 ---
 
-## Resultados da rodada válida (v4)
+## Results of the valid run (v4)
 
-100 ideias × 7 abordagens = 700 gerações e 700 avaliações, 9 critérios por
-avaliação = **6.300 pontos de dados, cobertura 100%**.
+100 ideas × 7 approaches = 700 generations and 700 evaluations, 9 criteria per
+evaluation = **6,300 data points, 100% coverage**.
 
-| # | Abordagem | Média geral |
+| # | Approach | Overall mean |
 |---|---|---|
-| 1 | **AOEN** | **8,91** |
-| 2 | Architecture for Flow | 8,19 |
-| 3 | Evolutionary Architecture | 8,05 |
-| 4 | Twelve-Factor App | 7,84 |
-| 5 | Sem framework (controle) | 7,69 |
-| 6 | Hexagonal Architecture | 7,61 |
-| 7 | Clean Architecture | 7,20 |
+| 1 | **AOEN** | **8.91** |
+| 2 | Architecture for Flow | 8.19 |
+| 3 | Evolutionary Architecture | 8.05 |
+| 4 | Twelve-Factor App | 7.84 |
+| 5 | No framework (control) | 7.69 |
+| 6 | Hexagonal Architecture | 7.61 |
+| 7 | Clean Architecture | 7.20 |
 
-Na comparação pareada sobre as mesmas 100 ideias, o AOEN supera cada uma das
-demais abordagens em pelo menos 97 dos 100 casos.
+In the paired comparison over the same 100 ideas, AOEN beats each of the other
+approaches in at least 97 of the 100 cases.
 
-Modelo: `claude-sonnet-5`, fixado por id (não por alias), na geração e na
-avaliação. Cada artefato registra o modelo e o hash do prompt que o produziu.
+Model: `claude-sonnet-5`, pinned by id (not by alias), for both generation and
+evaluation. Each artifact records the model and the hash of the prompt that
+produced it.
 
-**Arquivo de referência:** `experimento/consolidated_v4.json`
-**Artefatos brutos:** `experimento/results_v4/` (700 `idea_*.json` + 700 `eval_*.json`)
-
----
-
-## Limitações conhecidas
-
-Declaradas aqui porque são verificáveis neste repositório e a omissão seria pior
-que o defeito.
-
-**1. Os prompts não são simétricos.** O prompt do AOEN tem 3.833 caracteres
-contra uma média de 1.176 dos seis concorrentes — razão de 3,3 para 1 — e
-menciona explicitamente **oito dos nove critérios** da rubrica, enquanto os
-concorrentes mencionam de três a cinco. Parte da vantagem observada pode decorrer
-de o prompt instruir o modelo a tratar precisamente aquilo que o avaliador
-pontua, e não da superioridade do framework. **Esta limitação foi medida**, e não apenas
-declarada: ver *Estudo de simetria de esquema* abaixo. O resultado é que o
-formulário responde por cerca de nove décimos da distância observada. Permanece
-não controlada a origem da rubrica, construída pelo mesmo pesquisador que propõe
-o framework.
-
-**2. A avaliação não é cega.** O `PROMPT_AVALIADOR` informa ao avaliador o nome
-da abordagem que gerou a proposta (`Proposta (abordagem: {abordagem})`).
-Denominações como "sem framework" podem induzir expectativa antes da leitura.
-Cegar os rótulos é a primeira melhoria para uma replicação.
-
-**3. Gerador e avaliador são o mesmo modelo**, ainda que em execuções separadas.
-Não é possível descartar concordância sistemática entre os dois papéis. Usar um
-avaliador de outra família é a segunda melhoria.
-
-**4. Modelos de linguagem são estocásticos.** Reexecuções produzem variação
-numérica. Para comparabilidade, use o mesmo id de modelo, os prompts versionados
-aqui e o mesmo conjunto de ideias.
+**Reference file:** `experimento/consolidated_v4.json`
+**Raw artifacts:** `experimento/results_v4/` (700 `idea_*.json` + 700 `eval_*.json`)
 
 ---
 
-## Estudo de simetria de esquema
+## Known limitations
 
-A rodada v4 tem uma assimetria conhecida: o prompt do AOEN exigia 17 campos de
-resposta, dez correspondendo a critérios da rubrica e com exemplos de cálculo,
-enquanto os concorrentes exigiam 10 a 13 campos, com 3 a 4 correspondências e
-perguntas retóricas no lugar dos exemplos. Daquela rodada isolada não se
-distingue a contribuição do framework da contribuição do formulário.
+Stated here because they are verifiable in this repository, and omitting them
+would be worse than the flaw itself.
 
-O teste nivela **para cima**: cada concorrente recebeu 17 campos no vocabulário
-canônico da própria fonte (Martin, Cockburn, Wiggins, Ford, Kaiser), mais a mesma
-cauda genérica exigente do AOEN. Dois braços de controle sem framework completam
-o desenho. 30 ideias sorteadas com semente fixa; o braço do AOEN reaproveita as
-respostas da v4 para as mesmas ideias.
+**1. The prompts are not symmetric.** The AOEN prompt has 3,833 characters
+versus an average of 1,176 for the six competitors — a 3.3 to 1 ratio — and
+explicitly mentions **eight of the nine criteria** in the rubric, while the
+competitors mention three to five. Part of the observed advantage may come from
+the prompt instructing the model to address precisely what the evaluator
+scores, rather than from the framework being superior. **This limitation was
+measured**, not just stated: see *Schema symmetry study* below. The result is
+that the response form accounts for about nine tenths of the observed gap. The
+origin of the rubric — built by the same researcher who proposes the framework —
+remains uncontrolled.
 
-| Braço | Campos | Média |
+**2. The evaluation is not blind.** `PROMPT_AVALIADOR` tells the evaluator the
+name of the approach that generated the proposal
+(`Proposta (abordagem: {abordagem})`). Labels such as "no framework" may create
+expectations before reading. Blinding the labels is the first improvement for a
+replication.
+
+**3. Generator and evaluator are the same model**, albeit in separate runs.
+Systematic agreement between the two roles cannot be ruled out. Using an
+evaluator from a different model family is the second improvement.
+
+**4. Language models are stochastic.** Reruns produce numerical variation. For
+comparability, use the same model id, the prompts versioned here and the same
+set of ideas.
+
+---
+
+## Schema symmetry study
+
+Run v4 has a known asymmetry: the AOEN prompt required 17 response fields, ten
+of them mapping to rubric criteria and with worked calculation examples, while
+the competitors required 10 to 13 fields, with 3 to 4 mappings and rhetorical
+questions instead of examples. That run alone cannot separate the framework's
+contribution from the form's contribution.
+
+The test levels **upward**: each competitor received 17 fields in the canonical
+vocabulary of its own source (Martin, Cockburn, Wiggins, Ford, Kaiser), plus the
+same demanding generic tail as AOEN. Two no-framework control arms complete the
+design. 30 ideas sampled with a fixed seed; the AOEN arm reuses the v4 answers
+for the same ideas.
+
+| Arm | Fields | Mean |
 |---|---|---|
-| AOEN (rodada principal) | 17 | **8,92** |
-| **Linha de base sem framework, esquema rico** | 17 | **8,80** |
-| Architecture for Flow nivelado | 17 | 8,09 |
-| Evolutionary Architecture nivelado | 17 | 8,00 |
-| Hexagonal Architecture nivelado | 17 | 7,67 |
-| Twelve-Factor App nivelado | 17 | 7,47 |
-| Clean Architecture nivelado | 17 | 7,14 |
-| Linha de base sem framework, esquema simples | 10 | 6,86 |
+| AOEN (main run) | 17 | **8.92** |
+| **No-framework baseline, rich schema** | 17 | **8.80** |
+| Architecture for Flow, leveled | 17 | 8.09 |
+| Evolutionary Architecture, leveled | 17 | 8.00 |
+| Hexagonal Architecture, leveled | 17 | 7.67 |
+| Twelve-Factor App, leveled | 17 | 7.47 |
+| Clean Architecture, leveled | 17 | 7.14 |
+| No-framework baseline, simple schema | 10 | 6.86 |
 
-**Três achados.**
+**Three findings.**
 
-1. Nivelar não ajudou os concorrentes: variações de +0,07 a −0,36 ponto. O Clean
-   Architecture ricamente interrogado (7,14) fica 1,66 abaixo de um prompt neutro
-   que apenas formula perguntas de negócio (8,80). Interrogar a fundo sobre
-   entidades, portas ou fatores não produz decisões orientadas a negócio.
+1. Leveling did not help the competitors: changes ranged from +0.07 to −0.36
+   points. Richly questioned Clean Architecture (7.14) sits 1.66 below a neutral
+   prompt that merely asks business questions (8.80). Questioning in depth about
+   entities, ports or factors does not produce business-driven decisions.
 
-2. O AOEN manteve a primeira posição e superou os cinco frameworks em **30 de 30**
-   ideias, com todos igualmente interrogados. A vantagem sobre eles não era
-   artefato do formulário.
+2. AOEN kept first place and beat the five frameworks in **30 of 30** ideas,
+   with all of them equally questioned. Its advantage over them was not an
+   artifact of the form.
 
-3. **O formulário vale 1,95 ponto; o framework vale 0,11.** A linha de base sem
-   framework subiu de 6,86 para 8,80 apenas por receber o esquema rico, e a
-   diferença entre ela e o AOEN é de 0,11, com vitória em 16 de 30 ideias.
+3. **The form is worth 1.95 points; the framework is worth 0.11.** The
+   no-framework baseline rose from 6.86 to 8.80 just by receiving the rich
+   schema, and the gap between it and AOEN is 0.11, with AOEN winning 16 of 30
+   ideas.
 
-**Leitura.** Cerca de nove décimos da distância entre o AOEN e a média das
-abordagens concorrentes decorrem da estrutura da resposta exigida, não do aparato
-do framework. O que produz arquitetura orientada a negócio é a prescrição das
-perguntas — núcleo diferenciador, alcance de mercado, variação por cliente,
-isolamento e custo —, não a nomenclatura nem o sequenciamento em fases. Por
-critério, o AOEN só se distancia apreciavelmente da linha de base em evolução
-(+0,77) e configurabilidade (+0,63).
+**Interpretation.** About nine tenths of the distance between AOEN and the
+average of the competing approaches comes from the structure of the required
+answer, not from the framework's apparatus. What produces business-driven
+architecture is prescribing the questions — differentiating core, market reach,
+per-customer variation, isolation and cost — not the naming or the sequencing in
+phases. Per criterion, AOEN only pulls noticeably ahead of the baseline in
+evolution (+0.77) and configurability (+0.63).
 
-**Ressalva.** O esquema rico da linha de base foi construído a partir das mesmas
-dimensões que o AOEN prescreve, sem sua nomenclatura. O teste compara, portanto,
-o framework com uma versão anônima de si próprio, e a equivalência pode ser lida
-como evidência de que as dimensões são a contribuição.
+**Caveat.** The baseline's rich schema was built from the same dimensions AOEN
+prescribes, without its naming. The test therefore compares the framework with
+an anonymous version of itself, and the tie can be read as evidence that the
+dimensions *are* the contribution.
 
-Arquivos: `simetria.py` (prompts e derivação de cada campo), `ablacao.py`
-(subamostra e esquema genérico), `experimento/results_simetria/` (420 artefatos),
-`experimento/consolidated_simetria.json` (210 avaliações, cobertura 100%).
+Files: `simetria.py` (prompts and the derivation of each field), `ablacao.py`
+(subsample and generic schema), `experimento/results_simetria/` (420 artifacts),
+`experimento/consolidated_simetria.json` (210 evaluations, 100% coverage).
 
 ```bash
 python runner.py --prompts simetria --workers 10 \
@@ -137,116 +149,118 @@ python runner.py --prompts simetria --workers 10 \
 
 ---
 
-## Rodadas anteriores (preservadas, não use para citar)
+## Earlier runs (preserved, do not cite)
 
-Os arquivos abaixo são de rodadas anteriores e estão mantidos por transparência.
-**Nenhum deles sustenta os números publicados.** O relato cronológico de cada uma
-está em [HISTORICO.md](HISTORICO.md).
+The files below come from earlier runs and are kept for transparency. **None of
+them supports the published numbers.** The chronological account of each one is
+in [HISTORICO.md](HISTORICO.md).
 
-| Arquivo | O que é | Por que não usar |
+| File | What it is | Why not to use it |
 |---|---|---|
-| `experimento/consolidated.json` | rodada de abril/2026 | 700 registros, mas só **147 avaliações válidas** (ideias 0–20). As outras 553 são `{"scores": {"raw_response": "ERROR: "}}`, resultado de rate limit do CLI por volta da ideia 21. O script da época gravava o erro como artefato e o pulava na retomada, então a falha passou despercebida. |
-| `experimento/consolidated_v2.json` | rodada parcial | 22 ideias |
-| `experimento/consolidated_v2_full.json` | rodada parcial | AOEN com 100 ideias, concorrentes com 22 — comparação desbalanceada |
-| `experimento/consolidated_v3_specialists.json` | painel de 10 especialistas | desenho diferente (nota por critério e por persona), cobertura desigual entre braços |
-| `experimento/results/` | artefatos da rodada de abril | contém os registros `ERROR:` |
+| `experimento/consolidated.json` | April 2026 run | 700 records, but only **147 valid evaluations** (ideas 0–20). The other 553 are `{"scores": {"raw_response": "ERROR: "}}`, caused by the CLI rate limit around idea 21. The script at the time saved the error as an artifact and skipped it on resume, so the failure went unnoticed. |
+| `experimento/consolidated_v2.json` | partial run | 22 ideas |
+| `experimento/consolidated_v2_full.json` | partial run | AOEN with 100 ideas, competitors with 22 — unbalanced comparison |
+| `experimento/consolidated_v3_specialists.json` | panel of 10 specialists | different design (score per criterion and per persona), uneven coverage across arms |
+| `experimento/results/` | April run artifacts | contains the `ERROR:` records |
 
-O `runner.py` atual recusa-se a consolidar um conjunto incompleto e nomeia cada
-buraco — foi escrito exatamente para impedir a repetição desse caso.
+The current `runner.py` refuses to consolidate an incomplete set and names every
+gap — it was written precisely to prevent this from happening again.
 
 ---
 
-## Pré-requisitos
+## Prerequisites
 
 - Python 3.11+
-- Claude CLI autenticado (`npm i -g @anthropic-ai/claude-code`, depois `claude login`)
-- `matplotlib` e `numpy` para as figuras
+- Authenticated Claude CLI (`npm i -g @anthropic-ai/claude-code`, then `claude login`)
+- `matplotlib` and `numpy` for the figures
 
-Custo aproximado de uma rodada completa: ~4 M tokens de conteúdo (1.400 chamadas),
-4 a 6 horas conforme o paralelismo e os limites da conta.
+Approximate cost of a full run: ~4M content tokens (1,400 calls), 4 to 6 hours
+depending on parallelism and account limits.
 
 ---
 
-## Reproduzir
+## Reproduce
 
 ```bash
-# estado atual
+# current state
 python runner.py --status --results experimento/results_v4
 
-# estimativa antes de gastar
+# estimate before spending
 python runner.py --dry-run
 
-# rodada completa (retomável)
+# full run (resumable)
 python runner.py --workers 8 --results experimento/results_v4
 
-# consolidar (recusa se houver buraco)
+# consolidate (refuses if there is any gap)
 python runner.py --consolidate --results experimento/results_v4 --out consolidated_v4.json
 
-# figuras
-python gerar_figuras_v4.py          # média geral, radar, critérios
-python gerar_figuras_restantes.py   # fases, eficiência, decisões, negócio×técnica, posicionamento
+# figures
+python gerar_figuras_v4.py          # overall mean, radar, criteria
+python gerar_figuras_restantes.py   # phases, efficiency, decisions, business×technical, positioning
 ```
 
-O `runner.py` é retomável: valida cada artefato antes de gravar, nunca escreve
-um resultado inválido, recua e retenta em caso de limite de uso e, se o limite
-persistir, para gravando o checkpoint. Rodar o mesmo comando continua de onde
-parou. Pare com `Ctrl+C` ou criando um arquivo `STOP` na pasta.
+`runner.py` is resumable: it validates each artifact before writing, never
+writes an invalid result, backs off and retries on usage limits and, if the
+limit persists, stops after saving a checkpoint. Running the same command picks
+up where it left off. Stop it with `Ctrl+C` or by creating a `STOP` file in the
+folder.
 
-Trilha de auditoria: `experimento/results_v4/_attempts.jsonl` (uma linha por
-tentativa) e `_state.json` (checkpoint).
+Audit trail: `experimento/results_v4/_attempts.jsonl` (one line per attempt) and
+`_state.json` (checkpoint).
 
 ---
 
-## Estrutura
+## Structure
 
 ```
-experimento_aoen.py          100 ideias, 7 prompts de abordagem, PROMPT_AVALIADOR
-runner.py                    runner retomável (recomendado)
-simetria.py                  prompts do estudo de simetria de esquema
-ablacao.py                   subamostra de 30 ideias e esquema genérico
-HISTORICO.md                 cronologia das rodadas, falhas e correções
-run_experiment.py            runner original (histórico; ver rodadas anteriores)
-legado/                      scripts de gráfico antigos, com valores cravados — não usar
-gerar_figuras_v4.py          figuras a partir de consolidated_v4.json
-gerar_figuras_restantes.py   demais figuras
+experimento_aoen.py          100 ideas, 7 approach prompts, PROMPT_AVALIADOR
+runner.py                    resumable runner (recommended)
+simetria.py                  prompts for the schema symmetry study
+ablacao.py                   30-idea subsample and generic schema
+HISTORICO.md                 chronology of runs, failures and fixes
+run_experiment.py            original runner (historical; see earlier runs)
+legado/                      old chart scripts with hard-coded values — do not use
+gerar_figuras_v4.py          figures from consolidated_v4.json
+gerar_figuras_restantes.py   remaining figures
 experimento/
-  ideias.json                as 100 ideias
-  config.json                abordagens, critérios, contagens
-  consolidated_v4.json       RESULTADO DE REFERÊNCIA
-  consolidated_simetria.json resultado do estudo de simetria
-  results_simetria/          artefatos do estudo de simetria
-  results_v4/                artefatos brutos + log de tentativas
-pocs/                        21 projetos gerados (3 ideias × 7 abordagens)
-gerar_pocs.py                gerador dos projetos acima
-figuras-revisao/             figuras numeradas conforme o TCC
+  ideias.json                the 100 ideas
+  config.json                approaches, criteria, counts
+  consolidated_v4.json       REFERENCE RESULT
+  consolidated_simetria.json schema symmetry study result
+  results_simetria/          schema symmetry study artifacts
+  results_v4/                raw artifacts + attempt log
+pocs/                        21 generated projects (3 ideas × 7 approaches)
+gerar_pocs.py                generator for the projects above
+figuras-revisao/             figures numbered as in the thesis
+skill/                       the AOEN skill for Claude, ready to install
 ```
 
-As métricas de código dos 21 projetos (Tabelas 7 a 9 do TCC) foram extraídas de
-`pocs/`, que está incluído na íntegra.
+The code metrics for the 21 projects (Tables 7 to 9 of the thesis) were
+extracted from `pocs/`, which is included in full.
 
 ---
 
-## O que não está aqui
+## What is not here
 
-O estudo de caso qualitativo do TCC (Fase 1) analisa dois projetos de produto do
-autor. **O código-fonte desses projetos não integra este repositório**, por ser
-software comercial em operação:
+The thesis's qualitative case study (Phase 1) analyzes two of the author's
+product projects. **Their source code is not part of this repository**, since
+they are commercial software in production:
 
-- **Ratchet** — plataforma de diagnóstico automatizado de chamados de suporte:
+- **Ratchet** — automated support-ticket diagnosis platform:
   <https://myratchet.com>
-- **MecArts** — marketplace de engenharia com processamento tridimensional
+- **MecArts** — engineering marketplace with three-dimensional processing
 
-As afirmações do TCC sobre esses projetos apoiam-se em histórico de commits,
-métricas de repositório e arquivos de configuração. Um pesquisador sem acesso a
-esses repositórios não pode auditá-las de forma independente — limitação
-registrada na seção de Ameaças à Validade do trabalho.
+The thesis's claims about these projects rely on commit history, repository
+metrics and configuration files. A researcher without access to those
+repositories cannot audit them independently — a limitation recorded in the
+Threats to Validity section of the thesis.
 
 ---
 
-## Licença
+## License
 
-Código: MIT (ver `LICENSE`).
-Dados (ideias, prompts, resultados, avaliações): CC BY 4.0.
+Code: MIT (see `LICENSE`).
+Data (ideas, prompts, results, evaluations): CC BY 4.0.
 
-Ao reutilizar, cite o trabalho e indique a versão do modelo empregada — os
-resultados não são comparáveis entre modelos diferentes.
+When reusing, cite the work and state the model version used — results are not
+comparable across different models.

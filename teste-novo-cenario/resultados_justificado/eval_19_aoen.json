@@ -1,0 +1,47 @@
+{
+  "id": 19,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Framework de testes automatizados para validar comportamento de interfaces gráficas desktop",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:04+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um motor de automação baseado em elementos de acessibilidade e reconhecimento visual, resiliente a mudanças de layout (item_01), abstraído por ElementLocator + ActionExecutor + AssertionEngine com adaptadores plugáveis (item_03), o que é claro e tecnicamente diferenciado, embora não se posicione explicitamente frente a concorrentes estabelecidos como TestComplete, Ranorex ou WinAppDriver.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "O item_02 identifica bem o público (QA de ERPs, sistemas bancários, industriais, POS e healthtech com Win32/WPF/Qt/Swing) e a dor (testes manuais por falta de ferramentas confiáveis), mas ignora que esse público costuma exigir execução on-premise por compliance, o que pesa contra um modelo centrado em workers na nuvem.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Os itens 04 e 05 preveem CLI para CI/CD, plugin de IDE, web no-code e API/SDK, cada um ligado a um segmento distinto, e o item_06 mantém todos como clientes finos sobre um serviço central, embora não trate de como a gravação pela web captura interações desktop sem um agente local.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "O item_08 lista parâmetros relevantes por cliente (tecnologia alvo, ambiente, timeouts/retry, tolerância visual, relatórios, credenciais, paralelismo, webhooks) e o item_09 prevê configuração YAML/JSON gerada por wizard, sem alterar código do motor.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "O item_10 isola a execução em workers efêmeros por job consumindo uma fila, e os itens 14 e 15 reforçam a tolerância a crashes e o rolling deployment com drain, ainda que a menção a containers seja pouco realista para GUI Windows, onde VMs serão necessárias.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Os itens 11 a 13 detalham custo fixo (~$260/mês), custo por execução (~$0.008) e margem (~78%), mas subestimam os workers (2-3 VMs Windows always-on a $0.10-0.20/h custam de ~$146 a ~$438/mês, não $150), ignoram o tempo de boot e a licença das VMs efêmeras e não definem mecanismos de controle, como autoscaling a zero ou limites de retenção de evidências.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O item_16 define tiers coerentes com o custo por volume e paralelismo (Starter $29, Pro $99, Enterprise $499+) e apresenta CAC, LTV e meta de MRR, porém o churn abaixo de 5% e os $10k de MRR em 6 meses são premissas otimistas sem validação, e o Enterprise on-premise ilimitado não tem custo modelado.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Os adaptadores plugáveis por tecnologia de UI e o fallback de visão computacional (itens 03 e 17), somados ao serviço central desacoplado (item_06) e aos workers versionáveis via rolling deploy (item_15), permitem evoluir sem reescrever, embora o pipeline fixo do item_07 possa limitar fluxos mais complexos, como testes condicionais ou multi-aplicação.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A cadeia core abstrato → serviço central → fila → workers isolados → custo por execução → preço por volume é bem amarrada, mas há tensões não resolvidas: a aplicação legada do cliente precisaria ser instalada em VMs na nuvem, workers efêmeros de minutos contrastam com testes de 3 minutos e o on-premise, crítico para o público-alvo, aparece só como opcional no Enterprise.",
+      "nota": 7
+    }
+  }
+}

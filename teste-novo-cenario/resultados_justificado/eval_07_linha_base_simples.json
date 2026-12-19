@@ -1,0 +1,47 @@
+{
+  "id": 7,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Software de modelagem 3D para marceneiros projetarem móveis sob medida com cortes precisos",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:48+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo a 'modelagem 3D paramétrica' com 'encaixes e cortes precisos' e 'listas de corte (otimização de chapas)' com exportação CNC, um diferencial claro e específico para marcenaria, embora não explicite o que a distingue de ferramentas já existentes no segmento.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica segmentos concretos ('marceneiros autônomos e pequenas marcenarias', 'fabricantes de móveis planejados', 'arquitetos/designers', 'lojas de materiais') e prevê 'validar com marceneiros reais', mas não detalha dores específicas, tamanho de mercado nem concorrência.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê quatro interfaces com contextos distintos: 'desktop para modelagem 3D completa', 'web para visualização, orçamentos e catálogo', 'mobile para AR e medições em campo' e 'painel de administração/exportação para CNC e fornecedores'.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Há elementos implícitos como 'biblioteca de materiais/chapas padrão', 'formas paramétricas' e 'metadados paramétricos' em JSONB, mas a proposta não prevê explicitamente regras, templates, padrões de ferragens ou parâmetros de máquina configuráveis por cliente sem código.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa explicitamente 'renderização 3D e otimização de corte em workers assíncronos escaláveis horizontalmente' com 'filas (RabbitMQ/SQS)' e cache Redis para 'cálculos de otimização'.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista os custos ('object storage', 'CPU/GPU sob demanda', 'licenciamento de bibliotecas CAD', 'banda para sincronização') e cita CDN e 'cache agressivo', mas não apresenta estimativas, limites por plano nem estratégias concretas de controle além dessas.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe 'assinatura SaaS em camadas' (freemium, profissional com exportação CNC, empresarial multiusuário) mais 'marketplace de materiais/ferragens com comissão' e parcerias com fabricantes, um modelo viável e alinhado às funcionalidades.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O MVP enxuto que adia 'render 3D avançado, AR e integração com máquinas CNC', o uso de JSONB para metadados paramétricos e os workers desacoplados favorecem a evolução, mas a indefinição entre 'Three.js ou Unity' e 'Electron ou aplicação nativa' com motor CAD arrisca reescritas futuras.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões geralmente se reforçam (MVP focado em lista de corte casa com workers de otimização e com o plano profissional de 'exportação CNC'), mas as alternativas tecnológicas em aberto (Unity vs. Three.js, Node vs. Python, OpenCascade vs. CGAL) e a falta de definição de como o motor CAD é compartilhado entre desktop e web enfraquecem a coesão.",
+      "nota": 7
+    }
+  }
+}

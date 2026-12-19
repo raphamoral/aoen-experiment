@@ -1,0 +1,42 @@
+{
+  "id": 25,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de controle de estoque hospitalar para rastrear medicamentos e materiais cirúrgicos",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:37:30+00:00",
+  "resposta": {
+    "fase1_core": "Motor de rastreabilidade de lote/validade com movimentação em tempo real: todo item (medicamento ou material cirúrgico) é rastreado desde entrada (compra/doação) até saída (consumo/descarte/transferência), com vínculo obrigatório a lote, validade e localização física. O diferencial não é o cadastro de estoque em si (commodity), mas a cadeia de custódia auditável que previne ruptura, vencimento e desvio em ambiente crítico.",
+    "fase1_mercado": "Hospitais de médio/grande porte, redes hospitalares e farmácias hospitalares que precisam de compliance regulatório (ANVISA/RDC, acreditação JCI/ONA) e redução de perdas por vencimento/falta. Mercado primário: gestores de farmácia hospitalar e centro cirúrgico; mercado secundário: redes de clínicas e hospitais menores via SaaS.",
+    "fase1_extensivel": "Sim. O core de rastreabilidade é modelado como máquina de estados (entrada → armazenagem → reserva → consumo/transferência → baixa) independente de banco de dados ou fornecedor de scanner/RFID. Leitores de código de barras, RFID, integrações com ERP hospitalar (ex: Tasy, MV) e gateways de notificação são plugáveis via interfaces/adapters, evitando lock-in em um único fornecedor de hardware ou sistema legado.",
+    "fase2_interfaces": [
+      "App mobile para enfermagem/centro cirúrgico (leitura de código de barras/RFID em baixa conectividade)",
+      "Painel web para farmácia hospitalar e gestores de estoque (dashboards, relatórios, auditoria)",
+      "Terminal fixo/tablet na farmácia satélite e centro cirúrgico para entrada/baixa rápida",
+      "API/Integração com ERP hospitalar e sistemas de prontuário eletrônico (prescrição → baixa automática)",
+      "Portal de fornecedores para recebimento e conferência de notas fiscais/lotes"
+    ],
+    "fase2_justificativa_mercado": "O app mobile abre o mercado de adoção pela linha de frente (enfermagem, centro cirúrgico), que é quem gera o dado em tempo real e decide a confiança no sistema. O painel web abre o mercado de gestão/compliance (farmacêuticos, diretoria), que decide a compra. A integração com ERP/prontuário abre o mercado de hospitais grandes já maduros em TI, que não aceitam sistemas isolados. O portal de fornecedores abre receita adicional via cobrança a distribuidores que querem visibilidade de giro de estoque.",
+    "fase2_service_layer": "Toda regra de negócio (validação de lote, alerta de vencimento, reserva para cirurgia, baixa automática por prescrição, cálculo de ponto de reposição) vive em serviços de domínio (ex: EstoqueService, RastreabilidadeService, AlertaValidadeService) expostos via API REST/gRPC interna. As interfaces (app, web, ERP) são apenas clientes dessa API — nenhuma lógica de negócio reside no frontend ou no adapter de integração.",
+    "fase3_fluxo_fixo": "Fluxo fixo: Entrada de item (com lote/validade/fornecedor) → Armazenamento em localização → Reserva/alocação para uso (cirurgia/paciente) → Baixa com motivo (consumo, descarte, transferência, perda) → Reposição automática quando atinge estoque mínimo → Geração de relatório de auditoria. Esse pipeline não muda entre hospitais.",
+    "fase3_parametros_configuraveis": [
+      "Catálogo de itens e categorias (medicamento controlado, material cirúrgico, insumo comum) por hospital",
+      "Regras de estoque mínimo/máximo e ponto de reposição por item/unidade",
+      "Fluxo de aprovação (ex: medicamentos controlados exigem dupla checagem) ligado/desligado por cliente",
+      "Unidades e setores da planta física (farmácia central, satélites, centro cirúrgico) e suas regras de acesso",
+      "Integrações ativas (quais ERPs, quais leitores de hardware, quais formatos de código de barras/RFID)",
+      "Regras de alerta de validade (ex: notificar 90/60/30 dias antes do vencimento) por categoria",
+      "Papéis e permissões (enfermeiro, farmacêutico, auditor) por hospital"
+    ],
+    "fase3_novo_cliente": "Onboarding via wizard de configuração: cadastro do hospital, importação de catálogo de itens (CSV/integração ERP), definição de setores/localizações, seleção de regras de reposição e compliance padrão por template (hospital público, privado, rede). Nenhuma linha de código nova — apenas registros de configuração em tabelas de parâmetros e feature flags.",
+    "fase4_core_isolado": "O motor de rastreabilidade e o processamento de alertas de validade/reposição rodam como workers assíncronos separados da API principal, consumindo uma fila (ex: SQS/RabbitMQ) para eventos de movimentação de estoque. Isso evita que picos de leitura RFID em centro cirúrgico ou geração de relatórios pesados de auditoria bloqueiem o atendimento das interfaces em tempo real. Jobs de reconciliação noturna (conferência de inventário físico vs sistema) rodam como processo batch isolado.",
+    "fase4_custo_infra_estimado": "Servidor de aplicação (API + workers): $60/mês (ex: instância 2vCPU/4GB em cloud). Banco de dados gerenciado (PostgreSQL): $40/mês. Fila de mensageria (SQS/RabbitMQ gerenciado): $15/mês. Armazenamento de documentos/notas fiscais (S3): $10/mês. CDN para assets do painel web: $5/mês. Backup e monitoramento (logs/observabilidade): $15/mês. Total base: ~$145/mês para suportar múltiplos hospitais pequenos/médios, escalando linearmente por carga.",
+    "fase4_custo_por_cliente": "Custo variável por hospital-cliente médio (ex: 500 movimentações/dia): processamento de eventos (fila + worker) = $0.0008/evento × 15.000 eventos/mês = $12/mês. Armazenamento de notas fiscais/auditoria = $0.50/mês. Banda de API (app mobile + web) = $2/mês. Overhead de suporte/infra proporcional (rateado do custo fixo de $145/mês entre, ex, 10 clientes ativos) = $14,50/mês. Custo total estimado por cliente = ~$29/mês.",
+    "fase4_margem_por_cliente": "Se o plano cobrado for $300-$800/mês (ver monetização), margem bruta por cliente = $271 a $771/mês, ou seja, margem de 90%+ sobre custo de infraestrutura. Sustentável mesmo em volume baixo de clientes, com margem crescendo conforme custo fixo é diluído entre mais hospitais.",
+    "fase4_continuidade": "Se o worker de processamento de alertas/reconciliação falhar, a API de movimentação continua operando (entrada/baixa de estoque não depende do worker). Eventos ficam enfileirados e são reprocessados quando o worker volta, sem perda de dados — filas com DLQ (dead-letter queue) garantem que nenhum evento crítico seja descartado silenciosamente.",
+    "fase4_manutencao": "A lógica de rastreabilidade é exposta via contrato de API/eventos (schema de mensagem fixo). Trocar o worker de uma linguagem/tecnologia para outra, ou migrar o banco de dados do motor de reconciliação, não afeta as interfaces (app, web, ERP), pois elas conversam apenas com a API e a fila — permitindo deploy e rollback do core de forma independente e sem downtime das interfaces.",
+    "monetizacao": "Modelo SaaS por hospital/unidade, com tiers baseados em volume de itens rastreados e módulos ativos: Plano Básico ($300/mês) — até 2.000 itens, 1 unidade, sem integração ERP; Plano Profissional ($800/mês) — até 10.000 itens, múltiplas unidades, integração ERP, alertas avançados; Plano Enterprise (custom, a partir de $2.000/mês) — rede hospitalar, múltiplos hospitais, SLA dedicado, suporte 24/7. Métricas-alvo: CAC estimado $1.500-$3.000 por hospital (venda consultiva B2B); LTV esperado de 36+ meses de retenção (alto custo de troca em saúde) × ticket médio $600/mês = $21.600 LTV; MRR meta de $30k com 50 hospitais no plano médio nos primeiros 18 meses; relação LTV:CAC saudável de ~7:1.",
+    "stack_sugerida": "Backend: Python (FastAPI) ou Node.js (NestJS) para API REST; PostgreSQL como banco principal; Redis para cache e locks de reserva de estoque; RabbitMQ ou AWS SQS para fila de eventos assíncronos; workers em Python/Celery para processamento de alertas e reconciliação. Frontend web: React/Next.js. Mobile: React Native ou Flutter para suporte offline-first em leitura de código de barras/RFID. Infra: AWS ou GCP com containers (ECS/Cloud Run) para escalar API e workers independentemente; S3/Cloud Storage para documentos; observabilidade com Grafana/Prometheus ou Datadog."
+  }
+}

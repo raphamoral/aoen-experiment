@@ -1,0 +1,47 @@
+{
+  "id": 7,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Software de modelagem 3D para marceneiros projetarem móveis sob medida com cortes precisos",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:38+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza o motor de modelagem paramétrica com regras de marcenaria (juntas, encaixes, folgas, fita de borda) e o motor de otimização de corte cuja função objetivo combina custo de chapa, veio da madeira e regras de fabricação, e justifica por que eles não existem de forma genérica no mercado (itens 02, 03 e 04).",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A cadeia de valor parte da necessidade do marceneiro e chega à entrega ao cliente final, e a dor central (precisão e aproveitamento de material) está explícita, mas faltam segmentação (marceneiro autônomo versus marcenaria industrial), dimensionamento de mercado e análise de concorrentes já estabelecidos no setor de projeto e plano de corte.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Estão previstos editor web, empacotamento desktop via Electron para periféricos CNC, APIs REST/GraphQL por contexto, SDK de plugins para máquinas de terceiros e exportações em vários formatos (G-code, DXF, SVG, STEP), mas não há interface para o chão de fábrica (mobile ou tablet para a lista de corte) nem para aprovação pelo cliente final.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Catálogo de materiais, integração com fornecedores e plugins de dialetos CNC indicam alguma extensibilidade, mas a proposta não descreve como cada cliente configura sem código regras de precificação, margens, folgas padrão, parâmetros de máquina ou bibliotecas de módulos próprios, e os plugins exigem desenvolvimento.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "A otimização de corte roda em workers assíncronos com fila (SQS/RabbitMQ), autoscaling e spot instances, e a renderização 3D é delegada ao cliente via WebGL, o que isola bem a computação cara do caminho síncrono da API (itens 10 e 13).",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Há custo fixo detalhado (~$420/mês) e custo unitário por otimização (~$0,021) com projeção por cliente, porém faltam mecanismos explícitos de controle, como cotas por plano, limites de tempo de CPU por job, custo dos usuários Free e o crescimento do Auth0 por usuário ativo.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "O modelo freemium em camadas (Free, Pro $29, Business $79, Enterprise) está bem alinhado às funcionalidades centrais, mas o LTV:CAC de 13:1 é otimista, pois calcula o LTV sobre receita e não sobre margem e ignora a conversão do Free e o custo de suporte.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Bounded contexts bem delimitados, eventos de domínio assíncronos, camada anticorrupção e arquitetura de plugins para CNC permitem evoluir partes isoladamente, embora não se trate o versionamento do modelo paramétrico e dos projetos salvos, nem a eventual migração para kernel B-rep (OpenCascade).",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Classificação estratégica, decisões construir/comprar, contextos, topologia de times e stack reforçam-se mutuamente (o nesting é ao mesmo tempo diferencial, subsistema complicado e worker isolado), com pequenas tensões como a parceria Design↔Orçamento entre streams que se dizem independentes e a ACL genérica para Conta/Assinatura.",
+      "nota": 8
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": 17,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca gráfica para renderizar gráficos estatísticos interativos em aplicações desktop",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:34:26+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do usuário (cientista de dados, analista, engenheiro desenvolvendo app desktop) de exibir dados estatísticos de forma interativa e performática -> escolha de biblioteca gráfica -> integração com framework desktop (Qt, Electron, .NET, Java Swing/JavaFX) -> renderização de gráficos (linha, dispersão, histograma, boxplot, heatmap) -> interatividade (zoom, pan, tooltip, seleção, brushing) -> exportação/compartilhamento de visualizações -> valor final: decisão orientada a dados dentro do app desktop do cliente",
+    "wardley_map": {
+      "necessidade_de_visualizacao_interativa": "produto (necessidade bem compreendida no mercado)",
+      "motor_de_renderizacao_grafica_(canvas/GPU)": "commodity (OpenGL, Vulkan, Skia, Direct2D já maduros)",
+      "layout_e_calculo_de_escalas_estatisticas": "sob medida (core da biblioteca, precisa ser otimizado e flexível)",
+      "modelo_de_interatividade_(eventos,_zoom,_brushing)": "sob medida (diferencial competitivo)",
+      "tipos_de_grafico_estatistico_(boxplot,_violin,_heatmap)": "produto -> sob medida (alguns são commodity, outros exigem customização estatística)",
+      "binding_para_frameworks_desktop_(Qt,_.NET,_Electron)": "sob medida (adaptadores específicos por plataforma)",
+      "exportacao_de_imagem/vetorial_(PNG,_SVG,_PDF)": "commodity (bibliotecas existentes como Cairo, Skia)",
+      "infraestrutura_de_build_multiplataforma": "produto (CMake, Conan, vcpkg já resolvem isso)",
+      "documentacao_e_exemplos": "produto (gerado com ferramentas padrão, mas precisa de curadoria)"
+    },
+    "build_buy_decisions": {
+      "construir": "motor de layout estatístico, sistema de escalas/eixos, modelo de interatividade e eventos, API pública e bindings por linguagem/framework - são o diferencial competitivo",
+      "comprar_ou_usar_oss": "motor de renderização gráfica de baixo nível (Skia ou Direct2D/OpenGL via biblioteca existente), bibliotecas de exportação vetorial (Cairo), sistema de build (CMake/vcpkg) - evita reinventar commodity",
+      "commodity": "rasterização, antialiasing, gerenciamento de fontes, formatos de exportação de imagem padrão - já resolvidos por terceiros maduros, não geram vantagem competitiva"
+    },
+    "core_domain": "Motor de cálculo e layout estatístico com modelo de interatividade de alta performance — é o que diferencia a biblioteca de alternativas genéricas e justifica investimento próprio; renderização bruta e exportação de arquivos são subdomínios de suporte",
+    "bounded_contexts": {
+      "renderizacao_grafica": "linguagem: canvas, camada, primitiva, surface, dirty-region, frame",
+      "modelo_estatistico": "linguagem: dataset, escala, eixo, bin, agregação, série, transformação",
+      "interatividade": "linguagem: evento, hit-test, seleção, brush, zoom, tooltip, viewport",
+      "integracao_com_framework_desktop": "linguagem: widget, handle nativo, ciclo de vida, binding, host window",
+      "exportacao_e_temas": "linguagem: estilo, paleta, exportação, formato, template visual"
+    },
+    "context_mapping": {
+      "renderizacao_grafica_com_modelo_estatistico": "cliente-fornecedor: modelo estatístico consome a renderização como serviço, define o que precisa ser desenhado",
+      "interatividade_com_renderizacao_grafica": "parceria: evoluem juntas pois hit-testing depende de detalhes de layout renderizado",
+      "integracao_com_framework_desktop_com_core": "camada anticorrupção: cada binding (Qt, .NET, Electron) traduz a API nativa do framework para o modelo interno da biblioteca, isolando o core de particularidades de cada plataforma",
+      "exportacao_e_temas_com_renderizacao_grafica": "cliente-fornecedor: exportação consome a saída já renderizada"
+    },
+    "team_topologies": {
+      "time_de_fluxo_core_de_graficos": "dono do motor estatístico e API pública de gráficos (core domain)",
+      "time_de_plataforma_renderizacao": "fornece motor de renderização/exportação como serviço interno reutilizável para o time de fluxo",
+      "time_subsistema_complicado_bindings_nativos": "especialistas em integração profunda com Qt/C++, .NET e Electron, isolando complexidade de interop nativo",
+      "time_de_habilitacao_dx_e_documentacao": "apoia adoção da biblioteca, exemplos, onboarding e migração de outras libs, temporário por engajamento"
+    },
+    "cognitive_load": "Cada time tem fronteira estreita: o time core só pensa em modelo estatístico e interatividade, sem se preocupar com detalhes de rasterização; o time de plataforma de renderização abstrai detalhes gráficos de baixo nível atrás de uma API estável; o subsistema complicado isola a complexidade de bindings nativos para que o core não precise conhecer APIs específicas de cada framework desktop; o time de habilitação atua por tempo limitado para não virar dependência permanente",
+    "interaction_modes": {
+      "core_com_plataforma_renderizacao": "X-as-a-Service: core consome renderização via API estável, sem precisar entender internals",
+      "core_com_subsistema_bindings": "X-as-a-Service na maior parte do tempo, com colaboração pontual em mudanças de contrato de API",
+      "habilitacao_com_demais_times": "facilitação: ajuda times consumidores externos e internos a adotar a biblioteca, depois retrai"
+    },
+    "flow_optimization": "O fluxo de valor é otimizado isolando o core estatístico de detalhes de renderização e de plataforma nativa via APIs estáveis, permitindo releases independentes do motor de layout. Gargalo principal: mudanças que cruzam a camada anticorrupção dos bindings nativos (exigem coordenação com múltiplos frameworks desktop simultaneamente) e testes de compatibilidade multiplataforma, que podem atrasar releases",
+    "independent_streams": "O core de gráficos evolui independentemente dos bindings porque a API pública é versionada e estável; o motor de renderização é tratado como plataforma interna consumível por múltiplos consumidores (core, exportação) sem acoplamento direto; novos tipos de gráfico estatístico podem ser adicionados sem alterar os bindings nativos, pois ambos dependem apenas do contrato de API público",
+    "interfaces": [
+      "API pública C++/Rust do core (criação de gráficos, séries, escalas)",
+      "Binding para Qt/C++ (QWidget)",
+      "Binding para .NET (WPF/WinForms control)",
+      "Binding para Electron/JS (canvas/WebGL bridge)",
+      "API de temas e estilos",
+      "API de exportação (PNG, SVG, PDF)",
+      "API de eventos de interatividade (zoom, pan, seleção, tooltip callbacks)"
+    ],
+    "escalabilidade": "Como é uma biblioteca embarcada (não um serviço SaaS), escalabilidade é técnica, não de infraestrutura: otimização de renderização para grandes datasets (downsampling, virtualização de pontos, uso de GPU), suporte a múltiplas plataformas via CI matricial, e crescimento da base de desenvolvedores é atendido por documentação, exemplos e canal de suporte da comunidade/empresa",
+    "custo_infra_estimado": "Hospedagem de site/docs: $20/mês (Vercel/Netlify), CI/CD multiplataforma (Windows/Mac/Linux runners): $150/mês (GitHub Actions minutos pagos), CDN para assets de documentação: $10/mês, Registro de pacotes (npm/NuGet/vcpkg): custo incluído nas plataformas, hospedagem de telemetria de uso opcional (analytics anônimo): $30/mês. Total aproximado: $210/mês",
+    "custo_por_cliente": "Biblioteca é distribuída como pacote (não SaaS), então não há custo operacional por 'cliente' em runtime — o custo recai sobre o desenvolvedor da biblioteca em CI/build. Custo marginal por download/instalação via CDN de pacotes é próximo de zero (absorvido pelos registries públicos como npm/NuGet). Se houver telemetria opcional de erros/uso: ~$0.0001/evento de telemetria, cliente com 1000 usuários finais/mês gerando 10k eventos = $1/mês",
+    "monetizacao": "Modelo open-core: versão community gratuita (MIT/Apache) com gráficos básicos para adoção ampla; tier Pro ($299/ano por desenvolvedor ou $1.500/ano por equipe de até 10) com gráficos estatísticos avançados (violin plot, heatmap interativo, 3D), suporte prioritário e temas corporativos; tier Enterprise (sob consulta, a partir de $10.000/ano) com SLA, suporte a bindings customizados e licenciamento para redistribuição. Métricas: CAC baixo via adoção orgânica open-source (~$50/lead via conteúdo técnico), LTV estimado de $4.500 em 3 anos para cliente Pro, MRR alvo inicial de $15.000 com 50 licenças Pro ativas",
+    "stack_sugerida": "Core em C++ (performance e portabilidade) ou Rust (segurança de memória), motor de renderização via Skia (2D) com opção de backend Vulkan/Metal/DirectX para GPU, bindings gerados via SWIG/cxbridge para Qt (C++), interop P/Invoke para .NET, e WASM/N-API para Electron/Node, build system CMake + vcpkg/Conan para gestão de dependências multiplataforma, CI com GitHub Actions (matriz Windows/macOS/Linux), documentação com Docusaurus hospedada em Vercel"
+  }
+}

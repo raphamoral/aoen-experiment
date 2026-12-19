@@ -1,0 +1,27 @@
+{
+  "id": 14,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Metrônomo e afinador musical para músicos praticarem instrumentos sem depender de conexão",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:33:58+00:00",
+  "resposta": {
+    "o_que_construir": "Um aplicativo mobile (iOS/Android) de metrônomo e afinador musical que funciona 100% offline, usando o microfone do dispositivo para detectar afinação em tempo real e um motor de áudio local para gerar pulsos de metrônomo precisos, sem necessidade de internet.",
+    "como_comecar": "Validar o core de áudio: implementar primeiro o motor do metrônomo (timing preciso, baixa latência) e o algoritmo de detecção de pitch (ex: autocorrelação ou YIN) usando o microfone, testando em um protótipo mínimo em uma única plataforma antes de expandir para UI completa e multiplataforma.",
+    "tecnologias": "Linguagem nativa por plataforma para controle fino de áudio: Swift + AVAudioEngine (iOS) e Kotlin + Oboe/AAudio (Android), ou alternativa cross-platform como Flutter com plugins nativos de áudio em C++ via FFI para o motor de DSP compartilhado (detecção de pitch e clock do metrônomo).",
+    "banco_dados": "Sem backend remoto; persistência local via armazenamento leve embutido no dispositivo (SQLite ou arquivos de preferências/UserDefaults/SharedPreferences) para salvar configurações do usuário, BPMs favoritos, afinações customizadas e histórico de prática.",
+    "interfaces": [
+      "Tela principal do metrônomo (BPM, compasso, subdivisões, tap tempo)",
+      "Tela do afinador (visualização de agulha/ponteiro e indicador de cents)",
+      "Tela de configurações (afinações alternativas, sons, vibração, temas)",
+      "Tela de favoritos/presets salvos",
+      "Widget opcional para acesso rápido (tela de bloqueio/home screen)"
+    ],
+    "usuarios": "Músicos amadores e profissionais, estudantes de música e professores que precisam praticar instrumentos em qualquer lugar (ensaios, estúdios, locais sem sinal) sem depender de internet.",
+    "escalabilidade": "Como o produto roda inteiramente no dispositivo, a escalabilidade é mínima no sentido de infraestrutura de servidor; o foco é em desempenho local (otimização de bateria, baixa latência de áudio, suporte a diversos modelos de dispositivos) e não em escala de usuários simultâneos.",
+    "custos": "Custos operacionais muito baixos pois não há servidores, banco de dados remoto ou APIs pagas; os principais custos são taxas de publicação nas lojas (Apple Developer Program, Google Play), eventualmente serviços de crash analytics/telemetria opcional e manutenção de desenvolvimento.",
+    "monetizacao": "Modelo freemium: versão gratuita com metrônomo e afinador básicos, e versão paga única (ou assinatura) desbloqueando recursos avançados como afinações alternativas, temas visuais, estatísticas de prática e remoção de anúncios; alternativamente anúncios discretos na versão gratuita.",
+    "stack_sugerida": "Flutter (Dart) para UI multiplataforma + módulo nativo em C++/Rust para o motor de DSP (detecção de pitch via YIN/autocorrelação e clock de metrônomo de alta precisão), integrado via FFI, com persistência local em SQLite (sqflite) ou Hive, e sem dependência de backend."
+  }
+}

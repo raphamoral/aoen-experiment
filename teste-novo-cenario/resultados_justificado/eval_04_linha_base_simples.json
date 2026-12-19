@@ -1,0 +1,47 @@
+{
+  "id": 4,
+  "tipo": "jogo digital",
+  "ideia": "Jogo narrativo de investigação onde o jogador interroga suspeitos em uma cidade noir",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:08:56+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta identifica o núcleo de diálogo (dialogue engine) com árvore de interrogatório, sistema de evidências e montagem de teoria do caso como foco do protótipo, mas não detalha o que o torna tecnicamente distinto de soluções prontas como Ink ou Yarn Spinner.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Define o público como fãs de point-and-click, visual novels e detetive noir, adultos interessados em escolhas narrativas, porém sem análise de concorrentes ou proposta de valor explícita frente a títulos similares.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê cliente desktop via Steam, consoles pós-lançamento, port mobile futuro e um painel interno de autoria para escritores/designers, cobrindo contextos de jogador e de produção.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Diálogos, pistas e casos em arquivos estruturados (JSON/SQLite) e ferramentas de autoria como Ink/Yarn permitem criar conteúdo sem código, embora não haja menção a configurações de dificuldade, acessibilidade ou parametrização de mecânicas.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta mantém o jogo local e restringe o backend a serviços serverless opcionais, o que separa o jogo da infraestrutura, mas não discute isolamento de processamento pesado como pipeline de assets, dublagem ou build.",
+      "nota": 5
+    },
+    "consideracao_custo": {
+      "justificativa": "Reconhece que os custos se concentram em desenvolvimento, arte, dublagem e taxas de plataforma, com custos operacionais baixos limitados a backend opcional e CDN, mas não propõe estratégias concretas para controlar o custo de produção de conteúdo.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Propõe venda premium com DLCs de novos casos/cidades ou freemium com primeiro caso gratuito, modelos viáveis e alinhados à estrutura episódica do jogo.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O vertical slice de um caso completo, o formato de dados desacoplado e a escala via conteúdo (mais casos, DLCs) permitem crescer sem reescrever, embora a indecisão entre Unity e Godot e entre Ink e Yarn adie decisões estruturais.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "Single-player offline, dados locais empacotados, backend apenas opcional, custos operacionais baixos e monetização por casos adicionais se reforçam mutuamente de forma consistente.",
+      "nota": 8
+    }
+  }
+}

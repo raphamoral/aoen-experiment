@@ -1,0 +1,42 @@
+{
+  "id": 10,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Dicionário de línguas indígenas brasileiras com pronúncia em áudio e tradução offline",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:35:32+00:00",
+  "resposta": {
+    "fase1_core": "Motor de busca léxica offline que casa um termo/frase em uma língua indígena (ou português) contra uma base lexical estruturada e retorna tradução + áudio de pronúncia nativa, funcionando sem conexão. O diferencial não é o app, é o corpus linguístico validado (entradas lexicais + transcrição fonética + gravações de falantes nativos) e o pipeline que empacota isso em pacotes offline sincronizáveis. Fluxo abstrato: entrada (termo/áudio de busca) → transformação (lookup no léxico + recuperação do áudio associado) → saída (tradução + pronúncia reproduzível offline).",
+    "fase1_mercado": "Três segmentos: (1) comunidades indígenas e falantes/aprendizes interessados em revitalização linguística, muitas vezes em áreas sem internet; (2) pesquisadores, linguistas e instituições acadêmicas; (3) instituições culturais/governamentais (FUNAI, museus, secretarias de educação, ONGs de preservação cultural) e turismo educativo.",
+    "fase1_extensivel": "Sim. O core não pode depender de um único provedor de TTS ou de um único formato de armazenamento de áudio. A base lexical é mantida em formato aberto (SQLite/JSON versionado), os áudios são abstraídos atrás de uma interface de 'AudioProvider' (gravação humana hoje, podendo incorporar síntese de voz treinada por língua no futuro), permitindo trocar fornecedor de storage, engine de busca fonética ou motor de sincronização sem reescrever o núcleo.",
+    "fase2_interfaces": [
+      "App mobile offline-first (Android/iOS)",
+      "Aplicação web para pesquisadores e instituições",
+      "API/SDK para integração em plataformas educacionais e governamentais",
+      "Modo quiosque/totem para museus e centros culturais",
+      "Ferramenta desktop para documentação linguística em campo"
+    ],
+    "fase2_justificativa_mercado": "Mobile offline abre o mercado de comunidades indígenas e usuários em áreas sem conectividade — sem offline, esse mercado inteiro fica inacessível. Web abre o mercado acadêmico/institucional que precisa de edição colaborativa e relatórios. API/SDK abre o mercado B2B (escolas, governos, ONGs) que querem embutir o dicionário em seus próprios sistemas sem reconstruir nada. Quiosque abre o mercado de turismo cultural e museus. Desktop abre o mercado de linguistas fazendo trabalho de campo e cadastro de novas línguas/dialetos.",
+    "fase2_service_layer": "Toda a lógica de busca, tradução, empacotamento offline e versionamento do léxico vive em um serviço central (API interna) consumido por todas as interfaces. Mobile e desktop consomem essa API para sincronizar pacotes locais; web e quiosque consomem em tempo real; o SDK é apenas um wrapper fino sobre os mesmos endpoints. Nenhuma interface contém regra de negócio — apenas apresentação e cache local.",
+    "fase3_fluxo_fixo": "Busca de termo → resolução no léxico (fuzzy match + variantes dialetais) → recuperação da tradução e do áudio associado → empacotamento em formato offline → entrega/sincronização ao cliente. Esse fluxo é idêntico para qualquer língua, cliente ou interface.",
+    "fase3_parametros_configuraveis": [
+      "Língua(s) indígena(s) e dialeto/variante regional incluídos no pacote",
+      "Idioma(s) de destino da tradução (pt, en, es, etc.)",
+      "Tamanho/escopo do pacote offline (básico, completo, temático)",
+      "Voz/locutor de referência por língua",
+      "Branding e white-label para instituições (logo, cores, nome)",
+      "Nível de acesso (público geral, comunidade, pesquisador, admin)",
+      "Frequência de sincronização/atualização do pacote"
+    ],
+    "fase3_novo_cliente": "Onboardar um museu, escola ou ONG = criar um registro de configuração (línguas incluídas, branding, nível de acesso, SLA de atualização) via painel administrativo. Nenhuma linha de código nova é escrita; o mesmo serviço central gera o pacote customizado a partir dos parâmetros.",
+    "fase4_core_isolado": "O pipeline de processamento de áudio (normalização, compressão, geração de variantes de qualidade) e o compilador de pacotes offline (montagem do bundle léxico+áudio por configuração de cliente) rodam como workers assíncronos atrás de uma fila (ex.: SQS/Redis Queue), disparados por eventos de atualização de conteúdo — totalmente separados da API de servimento em tempo real. Se o worker cair, a busca e a entrega de pacotes já gerados continuam funcionando.",
+    "fase4_custo_infra_estimado": "Servidor/API (VPS 2vCPU/4GB): $40/mês; Banco de dados gerenciado (PostgreSQL): $25/mês; CDN para distribuição de áudio (Cloudflare): $15/mês; Armazenamento de áudio (S3, ~50GB): $10/mês; Fila + workers de processamento (SQS + instância pequena): $15/mês; Banda estimada (200GB/mês de downloads de pacotes): $20/mês. Total estimado: ~$125/mês para até ~5.000 usuários ativos mensais.",
+    "fase4_custo_por_cliente": "Download de pacote offline completo (~150MB comprimido) = $0.003 (storage proporcional) + $0.012 (transferência via CDN) = $0.015/download. Usuário médio faz 1 download inicial + 2 atualizações incrementais/mês ≈ $0.045/usuário/mês. Cliente institucional via API (10.000 consultas/mês, cache ativo) ≈ $0.0005/consulta × 10.000 = $5/mês + suporte.",
+    "fase4_margem_por_cliente": "B2C freemium: custo ≈ $0.05/usuário/mês vs. receita $0 (free) ou $2/mês (premium) → margem de ~$1,95/usuário premium; sustentável com conversão acima de 5%. B2B institucional: custo ≈ $5-15/mês/cliente vs. licença de $200-500/mês → margem acima de 95%, viável via grants, editais culturais e contratos com governos/ONGs.",
+    "fase4_continuidade": "A API de busca/servimento é stateless e lê apenas pacotes já compilados e cacheados em CDN; o pipeline de geração de áudio/pacotes roda isolado em workers. Se o worker ou a fila falhar, usuários continuam buscando e baixando pacotes já publicados — apenas novas atualizações de conteúdo ficam pausadas até o worker voltar.",
+    "fase4_manutencao": "Como o AudioProvider e o compilador de pacotes são módulos isolados por contrato (interface), é possível trocar a engine de processamento de áudio ou o serviço de storage sem tocar na API de busca nem derrubar o app — basta apontar o worker para a nova implementação e reprocessar a fila pendente.",
+    "monetizacao": "Modelo híbrido: (1) App B2C freemium — gratuito com anúncios/doações, plano Premium $2-3/mês ou $20/ano com todos os pacotes offline, sem anúncios e vozes extras; (2) Licenciamento institucional B2B — museus/escolas/ONGs pagam $200-500/mês por acesso white-label via API/kiosk, com SLA de atualização; (3) Grants e parcerias com governo (FUNAI, Ministério da Cultura) financiando expansão de línguas cadastradas. Métricas-chave: MRR alvo inicial $3-5k (mix de premium + 5-10 contratos institucionais); CAC baixo no B2C (orgânico/comunidades + parcerias culturais, <$1/usuário); LTV B2C ≈ $15-20 (retenção ~8 meses); LTV B2B alto (~$3-6k por contrato anual, baixa rotatividade por dependência institucional).",
+    "stack_sugerida": "Mobile/offline-first: Flutter ou React Native com SQLite local + sincronização incremental. Backend/Service Layer: Node.js ou Python (FastAPI) expondo API REST/GraphQL. Banco: PostgreSQL (léxico + metadados) gerenciado (RDS/Cloud SQL). Áudio: arquivos Opus/AAC comprimidos, armazenados em S3/R2, distribuídos via CDN (Cloudflare). Processamento assíncrono: fila (SQS/Redis) + workers (Python/FFmpeg) para compressão de áudio e compilação de pacotes offline. Web: Next.js para interface de pesquisadores/instituições. Observabilidade: logs e métricas de custo por cliente via tags de billing na infraestrutura."
+  }
+}

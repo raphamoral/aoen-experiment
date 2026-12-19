@@ -1,0 +1,47 @@
+{
+  "id": 21,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema embarcado de semáforo urbano que ajusta tempos conforme fluxo de veículos",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:47+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta aponta com clareza o algoritmo de otimização adaptativa de tempos com coordenação inter-cruzamentos como núcleo (item_04) e o reforça no build-vs-buy (item_03), mas o ML preditivo, classificado como 'gênese', fica pouco separado do core e não há detalhe sobre o que torna o algoritmo superior às soluções adaptativas já existentes no mercado.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define o cliente B2G (prefeituras e órgãos de trânsito via licitação), a cadeia de valor do cidadão ao órgão (item_01) e a proposta de redução de congestionamento e acidentes, mas não analisa concorrentes nem o porte do mercado endereçável.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Lista sete interfaces distintas no item_12 (NTCIP com a central, sensores, MQTT de telemetria, relés de atuação, V2X entre semáforos, OTA e painel web para operadores), cobrindo os contextos de máquina, operação e manutenção.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona 'plano de tempo', 'plano de contingência' e planos comerciais por nível, mas não prevê explicitamente parametrização por município sem código, como limites de ciclo, regras de prioridade ou tempos mínimos de pedestre configuráveis via painel.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa a decisão de tempo real no edge (item_13), com controlador autônomo e telemetria assíncrona, da agregação elástica na nuvem com Kafka e TimescaleDB, mas não separa o treino de ML (pesado) da inferência TFLite embarcada nem trata o custo de processar vídeo de câmeras.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha os custos de edge e nuvem (item_14) e calcula cerca de $10,88 por cruzamento/mês (item_15), com aritmética consistente, porém omite o Kafka e o IoT Core da conta, subestima o armazenamento de vídeo ($100/mês para 1000 cruzamentos) e não propõe mecanismos de controle de custo.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe planos escalonados por cruzamento ($25, $45 e $70/mês), MRR de $40k, CAC e LTV em contratos plurianuais, com margem bruta clara sobre o custo de cerca de $10,88, mas não contabiliza a recuperação do CAPEX de hardware ($800-1500) nem o custo de manutenção de campo e certificação.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "OTA para atualizar o algoritmo sem recertificar hardware, camada anticorrupção sobre o NTCIP e particionamento por corredor favorecem a evolução incremental, e a proposta reconhece honestamente o gargalo da recertificação de mudanças no algoritmo (item_10), embora não proponha como mitigá-lo, por exemplo com um núcleo de segurança certificado separado (monitor de conflito) da lógica adaptativa.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "Mapa de valor, bounded contexts, topologia de times e interações se alinham bem (core → times de fluxo, sensores → subsistema complicado, infra → plataforma), mas há tensões: o firmware básico é classificado como 'produto comprado' enquanto a stack prevê C/C++ próprio sobre FreeRTOS/Zephyr, o ML 'gênese/experimental' é vendido como plano premium e componentes da stack (Kafka, IoT Core) não aparecem nos custos.",
+      "nota": 7
+    }
+  }
+}

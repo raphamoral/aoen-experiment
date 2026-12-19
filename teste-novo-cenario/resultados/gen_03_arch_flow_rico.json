@@ -1,0 +1,42 @@
+{
+  "id": 3,
+  "tipo": "jogo digital",
+  "ideia": "Estratégia por turnos ambientada em guerras navais do século dezoito com frotas customizáveis",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:29:15+00:00",
+  "resposta": {
+    "value_chain": "Jogador quer viver fantasias de comando naval do século XVIII -> precisa descobrir e entrar em partidas -> montar e customizar frota dentro de regras de era/nação -> jogar batalhas por turnos com física/tática naval -> progredir e desbloquear navios/módulos -> compartilhar e competir socialmente. Componentes: Matchmaking, Fleet Builder, Ship/Module Catalog, Turn-Based Combat Engine, Physics/Wind Simulation, Progression & Economy, Social/Clans, Replay & Spectate, Anti-cheat, Billing/Monetização.",
+    "wardley_map": "Gênese: Sistema de física de vento/vela e balanço de combate naval (diferencial competitivo). Sob medida: Motor de combate por turnos, Fleet Builder/customização, Balanceamento de progressão e economia. Produto: Matchmaking, Social/Clans, Replay/Spectate, Anti-cheat de terceiros. Commodity: Autenticação, Hospedagem/CDN, Banco de dados, Billing/pagamentos, Analytics, Chat de texto.",
+    "build_buy_decisions": "Construir: Combat Engine por turnos, simulação de vento/vela, Fleet Builder e sistema de balanceamento (core differentiator, não existe no mercado pronto). Comprar: Anti-cheat (ex. EasyAntiCheat), Billing (Stripe/plataformas de loja), Auth (Auth0/Firebase Auth), Analytics (Amplitude/Mixpanel), Push notifications. Usar como commodity: Cloud compute (AWS/GCP), CDN (Cloudflare), Object storage (S3), banco relacional gerenciado (RDS/Postgres).",
+    "core_domain": "Combat Resolution & Naval Physics (turnos, vento, ângulo de disparo, dano, afundamento) — é o que gera a experiência tática única; justifica investimento sob medida porque é a vantagem competitiva do produto e não pode ser terceirizado sem perder diferenciação.",
+    "bounded_contexts": {
+      "Fleet Building": "Linguagem: Navio, Casco, Mastro, Canhão, Tripulação, Slot, Loadout, Classe de navio, Era/Nação.",
+      "Combat": "Linguagem: Turno, Fase de Movimento, Fase de Disparo, Vento, Bordo, Alcance, Dano Estrutural, Moral, Afundamento.",
+      "Progression & Economy": "Linguagem: Nível, XP, Ouro/Dobrão, Blueprint, Desbloqueio, Pacote, Temporada.",
+      "Matchmaking": "Linguagem: Fila, Rating/ELO, Sala, Região, Lobby.",
+      "Social/Clans": "Linguagem: Clã, Convite, Aliança, Ranking, Torneio.",
+      "Identity & Billing": "Linguagem: Conta, Assinatura, SKU, Transação, Wallet."
+    },
+    "context_mapping": "Fleet Building -> Combat: Cliente-Fornecedor (Combat consome Loadout validado do Fleet Building). Combat -> Progression & Economy: Parceria (resultado de batalha alimenta XP/economia, contratos evoluem juntos). Matchmaking -> Combat: Cliente-Fornecedor (Matchmaking entrega sala pronta para Combat iniciar). Identity & Billing é Fornecedor genérico (X-as-a-Service) para todos via camada anticorrupção, isolando domínio de pagamento de regras de negócio naval. Social/Clans -> Progression: Parceria para rankings de temporada.",
+    "team_topologies": "Time de Fluxo 'Combat & Physics' (dono do Core Domain), Time de Fluxo 'Fleet Builder & Progression', Time de Fluxo 'Social & Competitivo' (matchmaking, clãs, torneios). Time de Plataforma: infraestrutura de jogo (netcode, deploy, observabilidade, SDK de dados). Subsistema Complicado: motor de física naval/vento (exige expertise matemática isolada). Time Habilitador: UX de game design e balanceamento, apoiando os times de fluxo temporariamente.",
+    "cognitive_load": "Combat & Physics delega a complexidade matemática ao Subsistema Complicado via API clara, mantendo seu próprio escopo em regras de turno e integração. Plataforma absorve preocupações de infraestrutura (deploy, scaling, logging) para que times de fluxo foquem só em domínio de jogo. Fleet Builder não reimplementa regras de combate, apenas consome contratos publicados, reduzindo carga intrínseca.",
+    "interaction_modes": "Combat & Physics com Subsistema Complicado: Colaboração intensa no início, migrando para X-as-a-Service (API de simulação) quando estável. Times de Fluxo com Plataforma: X-as-a-Service (self-service de deploy/observabilidade). Time Habilitador com times de Fluxo: Facilitação temporária em sprints de balanceamento de game design.",
+    "flow_optimization": "Fluxo otimizado isolando o motor de combate como serviço com contrato estável, permitindo que Fleet Builder e Progression evoluam em paralelo sem bloquear o Core Domain. Gargalo principal: mudanças no modelo de física impactam Combat e exigem rebalanceamento constante do Fleet Builder; mitigado com testes de contrato e feature flags para rollout gradual de balanceamento.",
+    "independent_streams": "Fleet Building publica eventos de Loadout versionados; Combat consome via contrato assíncrono sem acoplamento direto a código. Progression escuta eventos de resultado de batalha via message broker, sem chamadas síncronas ao Combat. Isso permite deploys independentes e releases desacoplados por stream de valor.",
+    "interfaces": [
+      "API REST/gRPC: Fleet Builder -> Combat (Loadout Contract)",
+      "WebSocket: Cliente <-> Combat Engine (turnos em tempo real)",
+      "Event Bus (Kafka/SNS-SQS): Combat -> Progression & Economy (resultado de batalha)",
+      "API Matchmaking -> Combat (criação de sala)",
+      "SDK de Billing (Stripe/Store APIs) -> Economy",
+      "API Social/Clans -> Progression (rankings)"
+    ],
+    "escalabilidade": "Escala horizontal de salas de combate via containers stateless orquestrados (Kubernetes/ECS), sharding de matchmaking por região, cache distribuído (Redis) para estado de sessão, banco de progressão particionado por usuário, CDN para assets 3D/texturas, e filas assíncronas para absorver picos de eventos de fim de batalha.",
+    "custo_infra_estimado": "Servidores de jogo (containers por sala): $400/mês (baseline, ~20 instâncias autoscale); Banco de dados (RDS Postgres multi-AZ): $150/mês; Redis gerenciado (ElastiCache): $60/mês; CDN (Cloudflare) para assets: $40/mês; Armazenamento S3 (replays, assets): $25/mês; Message broker (SQS/Kafka gerenciado): $50/mês; Observabilidade (Datadog/Grafana Cloud): $80/mês. Total estimado: ~$805/mês para base inicial de ~5 mil usuários ativos.",
+    "custo_por_cliente": "Cada partida (sessão de combate) = $0.004 (compute container) + $0.0008 (banda WebSocket) + $0.0005 (eventos/fila) + $0.0002 (storage replay) = $0.0055/partida. Jogador com 60 partidas/mês = $0.33/mês de custo de infra direto por usuário ativo.",
+    "monetizacao": "Modelo freemium com battle pass sazonal. Free: acesso limitado a navios básicos. Plano Premium (Comandante): $7.99/mês, acesso a navios exclusivos e XP boost. Battle Pass temporada: $9.99 a cada 8 semanas. Microtransações de cosméticos de navio: $1.99 a $14.99. Métricas-alvo: ARPU $4/mês, LTV estimado em $35 (ciclo médio de 9 meses de retenção), CAC alvo abaixo de $12 via UA orgânica/comunidade, MRR projetado com 10 mil MAU e 8% conversão paga = ~$3.200/mês inicial.",
+    "stack_sugerida": "Backend: Node.js/TypeScript ou Go para serviços de domínio, com motor de física em C++/Rust compilado para WebAssembly ou servidor dedicado. Comunicação em tempo real: WebSocket com fallback (Colyseus ou servidor custom). Banco: PostgreSQL (dados transacionais) + Redis (sessão/cache). Mensageria: Kafka ou SNS/SQS. Frontend/Cliente: Unity (multiplataforma, 3D naval) ou Godot para indie scope menor. Infra: Kubernetes/ECS na AWS ou GCP, Cloudflare CDN, Terraform para IaC, Datadog/Grafana para observabilidade."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 12,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Calculadora de trilhas que registra rotas por GPS e mostra altimetria do percurso",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:41+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o motor de processamento GPS com correção de altimetria combinando GPS e DEM, que é claro e bem delimitado, mas é uma técnica já oferecida por Strava, Garmin e Komoot, o que enfraquece o caráter diferenciador.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica trilheiros, ciclistas de montanha, corredores de trail e operadoras de turismo, com mercado inicial amador/intermediário e expansão para ecoturismo e federações, mas não analisa concorrentes consolidados nem explica por que o usuário trocaria de app.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê app mobile, web app, API pública e painel B2B, e o item_05 justifica cada um pelo mercado que abre (uso em campo, análise pós-trilha, integração B2B2C e operadoras de maior ticket).",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista provedor de elevação, unidades, sensibilidade do filtro, formato de exportação, white-label e limites por plano, e o item_09 descreve onboarding B2B por registro de configuração e B2C self-service sem alteração de código.",
+      "nota": 9
+    },
+    "isolamento_processamento": {
+      "justificativa": "O cálculo de altimetria roda em worker assíncrono atrás de fila SQS/RabbitMQ, desacoplado da API de ingestão e com escala independente, embora o item_06 centralize toda a lógica no backend e deixe sem resposta o cálculo de métricas ao vivo no mobile offline.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura (~$185/mês) e o custo por trilha (~$0,007) e aponta DEM local como forma de zerar o custo de API, mas rateia a infra por 1.000 usuários quando o dimensionamento cita 5.000 e não estima o custo dos usuários Free.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "O freemium com Free, Pro a $5,99 e B2B de $49 a $199 tem metas de MRR coerentes com 2.500 assinantes e 20 contas, mas o LTV:CAC de 9:1 usa receita bruta e uma retenção de 18 meses sem fundamento, e anúncios em app de trilha geram pouca receita.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "As abstrações de Provedor de Elevação e de fonte de GPS, somadas ao worker isolado atrás da fila, permitem trocar algoritmo, provedor ou linguagem (Python para Rust) com deploy blue-green e sem derrubar a API.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "A fila, o worker isolado, os provedores abstraídos e os limites por plano se reforçam mutuamente, mas há atritos: o custo assume 20 trilhas/mês contra um limite Free de 3, o B2B aparece como $49 no item_13 e $49-199 no item_16, e o app offline-first convive com lógica exclusivamente no servidor.",
+      "nota": 7
+    }
+  }
+}

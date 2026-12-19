@@ -1,0 +1,47 @@
+{
+  "id": 27,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de gestão de frota interno para monitorar manutenção e rotas de caminhões",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:10+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta descreve funcionalidades amplas (manutenção, rotas, combustível, alertas) e cita 'manutenção preditiva' no item_09, mas não define um núcleo tecnológico próprio, delegando o rastreamento a provedores como Geotab/Omnilink.",
+      "nota": 5
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica claramente os usuários internos (gestores, oficina, motoristas, financeiro, diretoria) e a proposta de valor de redução de custos e inatividade, além de esboçar um possível SaaS externo.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê dashboard web administrativo, app mobile para motoristas, painel de oficina, API para ERP e relatórios exportáveis, cobrindo bem os contextos de uso distintos.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona 'alertas automáticos' mas não prevê regras, limiares, planos de manutenção ou fluxos configuráveis sem código, nem modelo multi-tenant.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola a ingestão de telemetria em filas RabbitMQ/SQS e separa dados históricos em TimescaleDB/data warehouse, embora não detalhe workers dedicados para relatórios ou otimização de rotas.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista custos de nuvem, banda de telemetria, hardware GPS/OBD-II, APIs de terceiros e equipe, mas não propõe estratégias concretas de controle além do MVP incremental e cache.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Por ser interno, justifica o valor via redução de custos operacionais e sugere SaaS por veículo/mês caso vire produto externo, o que é coerente mas pouco desenvolvido.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "O MVP manual antes de integrar GPS, a modularização por domínio e a possibilidade de migrar para Kubernetes conforme a frota cresce permitem evolução incremental sem reescrita.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As escolhas (PostGIS para rotas, TimescaleDB para telemetria, filas para eventos, mobile para checklist) se reforçam, mas há indecisão entre NestJS/Django, REST/GraphQL e microsserviços/monólito modular, e Kubernetes pode ser excessivo para um MVP interno.",
+      "nota": 7
+    }
+  }
+}

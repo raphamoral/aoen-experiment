@@ -1,0 +1,88 @@
+{
+  "id": 14,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Metrônomo e afinador musical para músicos praticarem instrumentos sem depender de conexão",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:38:57+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do usuário (praticar instrumento com precisão rítmica e afinação correta, em qualquer lugar, sem internet) → Captura de áudio/input (microfone ou tap) → Motor de processamento de sinal (DSP) local → Motor de metrônomo (geração de pulso/click) → Interface de feedback visual/sonoro → Persistência local de presets e sessões → Camada opcional de sincronização em nuvem quando houver conexão",
+    "wardley_map": {
+      "captura_de_audio_microfone": "commodity (APIs nativas de SO para áudio já maduras)",
+      "motor_dsp_deteccao_de_pitch": "sob medida (algoritmo de afinação precisa e de baixa latência é diferencial competitivo, ainda em evolução para instrumentos variados)",
+      "motor_de_metronomo_clock_preciso": "produto (lógica relativamente padronizada, mas requer ajuste fino de timing sob medida)",
+      "interface_ui_ux": "produto (padrões de UI mobile bem estabelecidos)",
+      "armazenamento_local_presets": "commodity (storage local/SQLite já maduro)",
+      "sincronizacao_cloud_opcional": "produto (serviços gerenciados de sync existem prontos)",
+      "autenticacao_usuario": "commodity (Auth-as-a-Service maduro)",
+      "billing_assinaturas": "commodity (serviços de pagamento in-app maduros)",
+      "deteccao_de_tom_multi_instrumento_avancada": "gênese (ex: afinação por timbre/instrumentos exóticos com ML ainda experimental)"
+    },
+    "build_buy_decisions": {
+      "construir": "Motor DSP de detecção de pitch e motor de clock do metrônomo — são o core domain, precisam de baixa latência offline e são o diferencial de produto",
+      "comprar": "Autenticação, billing/assinaturas, sincronização em nuvem (ex: Firebase, RevenueCat) — commodities maduras, não geram vantagem competitiva",
+      "usar_como_commodity": "APIs nativas de áudio do SO (AVAudioEngine/Oboe), storage local (SQLite/Core Data), frameworks de UI nativos"
+    },
+    "core_domain": "Motor de processamento de áudio offline (detecção de pitch em tempo real + clock de metrônomo de alta precisão) — é o que justifica investimento sob medida porque a precisão e a latência mínima sem dependência de rede são a proposta de valor central do produto",
+    "bounded_contexts": [
+      {
+        "contexto": "Afinação (Tuning)",
+        "linguagem_ubiqua": "nota, frequência (Hz), cents de desvio, afinação padrão (A440), timbre, instrumento, sensibilidade de captação"
+      },
+      {
+        "contexto": "Metrônomo (Timing)",
+        "linguagem_ubiqua": "BPM, compasso, subdivisão, acento, click, tap tempo, groove"
+      },
+      {
+        "contexto": "Perfil e Preferências (Practice Profile)",
+        "linguagem_ubiqua": "preset, sessão de prática, instrumento favorito, histórico, meta de prática"
+      },
+      {
+        "contexto": "Conta e Monetização (Account)",
+        "linguagem_ubiqua": "assinatura, plano, trial, usuário, dispositivo licenciado"
+      },
+      {
+        "contexto": "Sincronização (Sync)",
+        "linguagem_ubiqua": "dispositivo, conflito de merge, estado offline, fila de sincronização"
+      }
+    ],
+    "context_mapping": {
+      "afinacao_metronomo": "parceria — ambos compartilham o motor de áudio de baixo nível, evoluem juntos, mas mantêm modelos de domínio separados",
+      "perfil_vs_afinacao_metronomo": "cliente-fornecedor — Perfil consome dados de presets definidos pelos contextos de Afinação/Metrônomo",
+      "conta_vs_sync": "cliente-fornecedor — Sync depende do contexto de Conta para saber quais dados sincronizar por usuário",
+      "sync_vs_servicos_externos": "camada anticorrupção — tradução entre o modelo de domínio interno e o SDK do provedor de sync (ex: Firebase) para evitar vazamento de conceitos externos",
+      "billing_vs_servico_externo": "camada anticorrupção — isola o domínio de Conta das APIs específicas de billing (App Store/Play/RevenueCat)"
+    },
+    "team_topologies": {
+      "time_de_fluxo_audio_core": "Stream-aligned team dono do domínio de Afinação + Metrônomo (core domain), entrega ponta a ponta a experiência de prática",
+      "time_de_fluxo_conta_monetizacao": "Stream-aligned team dono de assinaturas, trial e billing",
+      "time_de_plataforma_mobile": "Platform team provendo infraestrutura de build, CI/CD, telemetria offline-first e SDKs internos de áudio reutilizáveis entre iOS/Android",
+      "time_subsistema_complicado_dsp": "Complicated-subsystem team especializado em algoritmos de detecção de pitch (sinal digital, FFT, filtros), que serve o time de fluxo de áudio como biblioteca interna",
+      "time_de_habilitacao_ux_audio": "Enabling team temporário para ajudar os times de fluxo a adotar boas práticas de UX de áudio em tempo real e acessibilidade"
+    },
+    "cognitive_load": "O time de fluxo de áudio core não implementa os algoritmos de DSP diretamente — consome a biblioteca do time de subsistema complicado via interface bem definida, reduzindo carga de domínio matemático. O time de plataforma abstrai diferenças entre iOS/Android em uma API única de áudio offline, para que os times de fluxo não precisem conhecer detalhes de AVAudioEngine/Oboe. O time de conta/monetização não lida com áudio, apenas com domínio de billing e perfil.",
+    "interaction_modes": {
+      "fluxo_audio_core_com_subsistema_dsp": "X-as-a-Service — consome a biblioteca de DSP como um serviço interno com API estável, sem necessidade de colaboração constante",
+      "fluxo_audio_core_com_plataforma": "X-as-a-Service — consome SDKs de plataforma (build, telemetria, abstração de áudio nativo)",
+      "habilitacao_ux_audio_com_times_de_fluxo": "facilitação — engajamento temporário até os times internalizarem práticas de UX de áudio",
+      "fluxo_conta_com_fluxo_audio_core": "colaboração pontual — para definir quais features de áudio são gated por plano pago"
+    },
+    "flow_optimization": "O fluxo de valor é otimizado isolando o core domain (áudio offline) de preocupações de infraestrutura (sync, billing, auth), que são tratadas como commodities compradas. O principal gargalo potencial é o time de subsistema complicado de DSP, que pode virar ponto único de contenção se múltiplos times de fluxo dependerem dele simultaneamente — mitigado por versionamento estável da biblioteca e contratos de API claros (camada anticorrupção) para desacoplar releases.",
+    "independent_streams": "Os fluxos de Afinação/Metrônomo e de Conta/Monetização podem evoluir e lançar de forma independente porque a feature core funciona 100% offline sem dependência de billing ativo (modo trial local), e o gating de features pagas é feito via flag de licença local verificada periodicamente, não via chamada síncrona entre os dois domínios.",
+    "interfaces": [
+      "API interna de DSP (detecção de pitch) consumida pelo contexto de Afinação",
+      "API interna de clock de alta precisão consumida pelo contexto de Metrônomo",
+      "SDK de abstração de áudio nativo (plataforma) usado pelos times de fluxo",
+      "API de licenciamento local (verificação offline de assinatura)",
+      "Webhook/SDK do provedor de billing (App Store/Play/RevenueCat) via camada anticorrupção",
+      "API de sincronização opcional (Firebase ou similar) via camada anticorrupção",
+      "Interface de exportação/importação local de presets (arquivo ou backup manual)"
+    ],
+    "escalabilidade": "Como o processamento core (afinação e metrônomo) roda 100% no dispositivo do usuário, a escalabilidade do produto não depende de infraestrutura de servidor para a experiência principal — escala linearmente com o número de downloads sem custo marginal de computação. Apenas os serviços periféricos (sync opcional, billing, analytics) precisam escalar horizontalmente, e esses já são serviços gerenciados (Firebase/RevenueCat) que escalam automaticamente por design.",
+    "custo_infra_estimado": "Hospedagem de sync (Firebase Firestore, plano Blaze): ~$25/mês até 50k usuários ativos leves. Auth gerenciado (Firebase Auth): incluso no plano. Billing (RevenueCat): grátis até $2.5k MTR, depois ~1% da receita. Analytics/crash reporting (Firebase Crashlytics + Analytics): grátis. CDN para assets estáticos (ícones de instrumentos, sons de click): Cloudflare/S3 ~$5/mês. Total estimado inicial: ~$30-40/mês para até dezenas de milhares de usuários, pois o core do produto não usa servidor.",
+    "custo_por_cliente": "Como não há chamada de IA/servidor no fluxo principal (áudio processado localmente), o custo variável por cliente é quase zero. Custo real por usuário ativo: sync opcional = ~$0.0001/usuário/mês (Firestore reads/writes mínimos) + billing fee = 1% da receita gerada por esse usuário (só se pagante). Cliente gratuito sem sync: custo ≈ $0/mês. Cliente pago com sync ativo em 2 dispositivos: ~$0.001 (storage) + $0.0003 (reads) + 1% de $4.99 (fee RevenueCat) ≈ $0.05/mês — margem muito alta pois o core roda no dispositivo do próprio usuário.",
+    "monetizacao": "Modelo freemium com assinatura: Tier Grátis (metrônomo básico + afinador com anúncios, sem sync); Tier Pro $4.99/mês ou $29.99/ano (sem anúncios, presets ilimitados, múltiplos instrumentos de afinação, sync entre dispositivos, exportação de histórico); Tier Músico Profissional $59.99/ano (afinação multi-instrumento avançada, modos de metrônomo polirrítmicos, suporte prioritário). Métricas-alvo: CAC estimado $1-3 via ASO orgânico/store (produto de nicho com boa retenção orgânica), LTV estimado $18-25 considerando churn anual de ~40% em apps de utilidade musical, MRR projetado com meta de 5% de conversão free-to-paid sobre base ativa.",
+    "stack_sugerida": "Mobile: Kotlin Multiplatform ou Flutter para lógica de negócio compartilhada, com módulos nativos (Swift/AVAudioEngine no iOS, Kotlin/Oboe no Android) para o motor de DSP crítico em latência. Processamento de sinal: biblioteca própria em C++ compartilhada via FFI (ex: usando técnicas de FFT/autocorrelação, baseada em algoritmos tipo YIN ou similar). Storage local: SQLite/Room (Android) e Core Data (iOS) ou SQLDelight multiplataforma. Sync opcional: Firebase Firestore + Firebase Auth. Billing: RevenueCat sobre StoreKit/Play Billing. Analytics: Firebase Analytics + Crashlytics. CI/CD: Fastlane + GitHub Actions/Bitrise."
+  }
+}

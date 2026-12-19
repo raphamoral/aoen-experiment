@@ -1,0 +1,47 @@
+{
+  "id": 23,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Software de bomba de infusão hospitalar que regula dosagem de medicamentos intravenosos",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:20+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o motor de cálculo e validação de dosagem, que combina prescrição, perfil do paciente (peso, idade, função renal/hepática), biblioteca com soft/hard limits e monitoramento contínuo de pressão, fluxo, ar e oclusão; é um diferenciador claro e bem justificado, embora seja um requisito comum a todas as bombas 'smart' do mercado e não algo exclusivo.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica hospitais de médio/grande porte (UTI, centro cirúrgico, oncologia) como mercado primário, separa comprador (farmácia clínica/engenharia biomédica) de usuário (enfermagem) e aponta home infusion como mercado futuro, mas não dimensiona o mercado nem trata da concorrência com fabricantes estabelecidos.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Lista seis interfaces (painel embarcado, console de farmácia, dashboard de UTI, app médico, gateway HL7v2/FHIR e canal para engenharia clínica) e liga cada uma a um comprador ou influenciador; falta definir limites de segurança para o app de 'revisão remota de prescrição e alarmes'.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê drug library por hospital e faixa etária, soft limits configuráveis contra hard limits fixos, protocolos por unidade, permissões de override por papel e mapeamento EHR via template, com onboarding 'sem alterar uma linha do core', o que preserva a certificação.",
+      "nota": 10
+    },
+    "isolamento_processamento": {
+      "justificativa": "O loop de controle roda em RTOS dedicado com watchdog de hardware e fica fisicamente separado de UI e rede via IPC, enquanto telemetria e sync seguem por fila assíncrona; isso isola o caminho crítico, embora o item_06 descreva o 'Dosage Safety Service' como serviço único via API sem deixar claro que ele é embarcado.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha o custo fixo de cloud (≈$520/mês para ~500 bombas), o custo variável (≈$1,60/bomba, dominado pela sync EHR a $0,05/transação) e reconhece os custos fixos altos de conformidade e suporte 24/7, mas não os quantifica nem propõe alavancas concretas para reduzi-los.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "O modelo híbrido combina venda ou leasing de hardware com SaaS em tiers ($30, $60 e Enterprise com setup de $5-20k) e discute LTV, CAC e um break-even de 800-1000 bombas; há uma pequena inconsistência entre os $50/bomba do item_13 e os tiers do item_16.",
+      "nota": 9
+    },
+    "evolucao": {
+      "justificativa": "A HAL permite trocar fornecedores de hardware, a drug library é plugável, versionada e assinada, e o staged rollout segue a IEC 62304 sem troca forçada em bomba ativa; isso sustenta a evolução sem reescrita, mas não trata de patches de segurança urgentes nem do impacto regulatório de mudanças na biblioteca.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "Core isolado, clientes finos, configuração sem código, cloud não crítica (item_14) e rollout controlado se reforçam mutuamente, com uma ambiguidade entre o 'serviço único via API interna' do item_06 e o core embarcado autônomo dos itens 10 e 14, além da divergência de preços entre os itens 13 e 16.",
+      "nota": 8
+    }
+  }
+}

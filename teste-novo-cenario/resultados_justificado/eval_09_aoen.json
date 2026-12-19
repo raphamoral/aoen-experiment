@@ -1,0 +1,47 @@
+{
+  "id": 9,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Ferramenta de desenho técnico para engenheiros civis criarem plantas arquitetônicas detalhadas",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:32+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um motor paramétrico com semântica de construção civil (paredes, vigas, pilares) que valida normas NBR durante o desenho, o que se distingue de um CAD genérico, embora não detalhe como as regras normativas seriam modeladas computacionalmente.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define bem o público (autônomos e escritórios de 1-20 pessoas no Brasil que acham AutoCAD/Revit caros e complexos) e a dor de custo e treinamento, mas não dimensiona o mercado nem trata da barreira de troca imposta pelo DWG como padrão de fato.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê Web, Desktop, Mobile, API/Plugin e Portal do cliente, cada uma ligada a um contexto de uso e a um mercado específico; ainda assim, cinco interfaces é escopo excessivo para um produto inicial, e a proposta não define a ordem de entrega.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Normas, carimbos, templates de prancha, workflow de aprovação e formatos por plano ficam em um registro de configuração lido pelo fluxo fixo, mas a afirmação de que normas municipais serão carregadas automaticamente sem código novo subestima o esforço de codificar códigos de obras heterogêneos como dados.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "GeometryEngine, validação de normas e geração de pranchas rodam em workers separados com fila Redis/SQS e retorno via webhook, e a proposta descreve a degradação graciosa quando o worker cai, mas não explica como a edição interativa em tempo real convive com o processamento assíncrono.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infra fixa (~$160/mês) e o custo por operação ($0,023/prancha, ~$3,84/cliente), porém o valor fixo é otimista para sustentar cinco interfaces, e o cálculo usa 80 pranchas/mês, acima do limite de 50 do plano Starter, além de omitir suporte, licenciamento de bibliotecas DWG (ex.: ODA) e manutenção das bases normativas.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Os três tiers ($19/$49/$149+) se diferenciam por usuários, municípios, formatos e volume, e as métricas de LTV:CAC estão explícitas, mas o CAC de $80 é otimista para B2B vertical e o LTV não desconta a margem bruta.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A abstração do GeometryEngine, os conversores de formato como plugins, a Service Layer única consumida por todas as interfaces e o deploy blue-green via contrato de fila permitem trocar componentes sem reescrever a lógica de negócio.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "Service layer, fila, configuração por dados e tiers de plano se reforçam mutuamente, mas há tensões: a stack cita 'engine WebGL customizado' rodando em workers Python/C++, o reaproveitamento do editor Canvas no React Native/Flutter não é trivial, e a premissa de volume do cálculo de custo contradiz o limite do Starter.",
+      "nota": 7
+    }
+  }
+}

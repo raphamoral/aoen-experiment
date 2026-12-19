@@ -1,0 +1,47 @@
+{
+  "id": 13,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Aplicativo de identificação de plantas e fungos comestíveis por fotos armazenadas localmente",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:45+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo a 'identificação de espécie combinada com avaliação de risco de toxicidade/edibilidade' (item_04), classificada como gênese/sob medida no item_02 e sustentada por contextos, times dedicados e o motor de risco com lookalikes; é um diferenciador claro e bem justificado pelo risco de vida.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta parte da necessidade de 'saber com segurança se uma planta/fungo é comestível ou tóxico' (item_01) e cita aquisição orgânica em app stores (item_16), mas não segmenta o público (forrageadores, micólogos amadores, educação), não analisa concorrentes (PlantNet, iNaturalist, Picture This) e não discute o risco jurídico como fator de mercado.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê apenas um app mobile em Flutter/React Native (item_17), com APIs internas e SDKs (item_12), sem interface web, painel para especialistas revisores, API pública para parceiros ou modo offline diferenciado como interface própria.",
+      "nota": 3
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona apenas 'feature flags e serviço de entitlement' para monetização (item_11) e 'nível de certeza mínimo aceitável' como termo de linguagem (item_05), sem prever configuração sem código de limiares de confiança, regiões, conjuntos de espécies ou regras por perfil de usuário.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola bem o processamento pesado: inferência on-device, 'fallback de inferência em nuvem dimensionado sob demanda' (item_13), treino num pipeline MLOps separado e revisão humana em 'fila assíncrona que não bloqueia o resultado imediato' (item_10).",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos de infraestrutura (item_14) e custo marginal por cliente (item_15), mas a soma informada (≈$0,012) não confere com o total declarado de '$0,03-0,05', e omite os maiores custos reais: remuneração dos especialistas revisores, curadoria da base de toxicidade e treino de modelos com GPU.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Define freemium com 3 identificações/dia e anúncios e Premium de $4,99/mês com métricas de LTV:CAC (item_16), porém o 'ARPU blended ~$2/mês' é incompatível com conversão de 3-5% a $4,99, o LTV mistura ARPU blended com churn de pagantes e anúncios num app de segurança alimentar trazem riscos de credibilidade.",
+      "nota": 5
+    },
+    "evolucao": {
+      "justificativa": "A proposta favorece evolução independente via 'versionamento e camada anticorrupção', 'pacotes versionados independentes do app' e 'testes de contrato entre contextos' (item_11), além de rollout de modelos em estágios (item_10) e Open Host Service do MLOps (item_06).",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Há alinhamento forte entre domínio central, contextos delimitados, topologia de times e plano local-first, mas surgem tensões: identificação e edibilidade aparecem como 'parceria' no item_06 e como liberáveis de forma independente no item_11, e as contas de custo e ARPU não se fecham.",
+      "nota": 7
+    }
+  }
+}

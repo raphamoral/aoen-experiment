@@ -1,0 +1,28 @@
+{
+  "id": 6,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Programa de edição de vídeo voltado para montagem de documentários em múltiplas faixas",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:34:51+00:00",
+  "resposta": {
+    "o_que_construir": "Um editor de vídeo não-linear (NLE) especializado em documentários, com suporte a múltiplas faixas de vídeo/áudio, timeline avançada, organização de material bruto (rushes), transcrição automática, marcação de entrevistas, sincronização multicâmera, e exportação para formatos de distribuição (streaming, broadcast, cinema).",
+    "como_comecar": "Começar com um protótipo focado no core: motor de timeline multi-faixa (modelo de dados de clipes/tracks/efeitos) e um player de preview sincronizado. Validar com um MVP desktop rodando edição básica (cortar, mover, sobrepor faixas) antes de adicionar transcrição automática, colaboração e exportação avançada.",
+    "tecnologias": "C++ ou Rust para o motor de processamento de vídeo/áudio (decodificação, compositing, renderização), usando FFmpeg/libav como base. Interface com framework nativo multiplataforma (Qt ou Electron+Rust via Tauri). GPU acceleration (Vulkan/Metal/CUDA) para preview em tempo real e renderização final. IA para transcrição (Whisper) e detecção de cenas/silêncio.",
+    "banco_dados": "Projetos salvos localmente em formato de arquivo estruturado (SQLite embutido ou JSON/XML versionado) contendo metadados da timeline, referências a mídia (não os arquivos brutos). Para versão colaborativa/cloud, um banco relacional (PostgreSQL) para metadados de projeto, usuários e permissões, com armazenamento de mídia em object storage (S3-compatible).",
+    "interfaces": [
+      "Aplicativo desktop (Windows/macOS/Linux)",
+      "Timeline multi-faixa com visualização de ondas de áudio e thumbnails",
+      "Biblioteca de mídia (bins) com tags, transcrição e busca",
+      "Preview em tempo real com monitor de cor/áudio",
+      "Painel de exportação/renderização",
+      "Modo colaborativo (web companion opcional para revisão/comentários)"
+    ],
+    "usuarios": "Editores de vídeo profissionais, documentaristas, jornalistas multimídia, estúdios de produção e freelancers que trabalham com grandes volumes de material bruto e múltiplas fontes de áudio/vídeo.",
+    "escalabilidade": "Sim: separar processamento pesado (renderização, transcrição, transcodificação) em workers assíncronos que podem rodar localmente ou em cloud (para projetos grandes). Cache de proxies de baixa resolução para edição fluida em máquinas modestas. Arquitetura de plugins para efeitos/codecs sem inchar o core.",
+    "custos": "Custos principais: desenvolvimento do motor de vídeo (alto investimento em engenharia especializada), licenciamento de codecs (H.264/HEVC patent pools), infraestrutura cloud opcional (transcodificação, storage, colaboração), suporte e manutenção multiplataforma.",
+    "monetizacao": "Licença perpetua ou assinatura (SaaS) por usuário/estúdio, com tiers (indie vs. estúdio); add-ons pagos como plugins de efeitos, templates de documentário, transcrição/IA premium, e armazenamento/colaboração em nuvem.",
+    "stack_sugerida": "Core: C++/Rust + FFmpeg + Vulkan/Metal. UI: Qt (ou Tauri+Rust+React para parte de colaboração web). Banco local: SQLite. Backend cloud (opcional): PostgreSQL + S3-compatible storage + Node.js/Go API. IA: Whisper (transcrição) + modelos de detecção de cena/silêncio em Python/ONNX integrados via bindings nativos."
+  }
+}

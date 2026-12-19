@@ -1,0 +1,47 @@
+{
+  "id": 20,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de geladeira industrial que controla temperatura e alerta falhas de refrigeração",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:08:25+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o controle de refrigeração e a detecção preditiva de falhas como domínio central (item_04). Separa claramente o que comprar (RTOS, sensores, broker MQTT) do que construir, com base no conhecimento de engenharia térmica e nos padrões de falha (item_03).",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta parte da dor do operador de planta, que precisa manter a cadeia de frio, cumprir HACCP e evitar perda de produto (item_01), e segmenta os planos por valor entregue (item_16). Porém não analisa concorrentes, tamanho de mercado nem verticais específicas (farmacêutica, alimentos, varejo).",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "O item_12 lista sete interfaces para contextos distintos: painel físico local, MQTT/HTTP, REST para dashboard, webhook/SMS/push, OTA, integração com ERP/compliance e barramento Modbus/BACnet para sistemas prediais.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta cita setpoint, histerese e thresholds (itens 05 e 09) e um plano Enterprise 'customizado' (item_16). Não prevê, porém, configuração por cliente sem código, como regras de alerta editáveis, perfis de produto, políticas de escalonamento ou parametrização remota via dashboard.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Os modelos preditivos rodam em batch na nuvem e devolvem apenas 'resultados leves' ao dispositivo (item_13). A ingestão passa por filas e stream (Kafka/Kinesis), e a complexidade matemática fica no Subsistema Complicado (item_07), enquanto o firmware mantém o controle autônomo offline.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "A proposta detalha custos de infraestrutura (item_14) e custo por unidade (item_15). Os números se contradizem: $260-360/mês para ~1000 unidades dá cerca de $0,30/unidade, contra ~$14/unidade no item_15, e o custo de $0,0003/msg é irrealista para MQTT. As alavancas de controle se limitam a 'buffer/compressão'.",
+      "nota": 5
+    },
+    "monetizacao": {
+      "justificativa": "O modelo hardware + SaaS em três planos (item_16) é viável para B2B industrial e inclui MRR, CAC e payback. Porém o LTV de $1.872 é receita bruta, não margem, e o plano Básico de $19 contra $14 de custo teria margem de apenas ~26%, o que não é discutido.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Contratos de API estáveis via Telemetria, OTA com ciclos de release separados, algoritmo de detecção versionado como módulo consumível (item_11) e camadas anticorrupção para ERP e nuvem (item_06) permitem evoluir sem reescrever.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A cadeia necessidade → domínio central → bounded contexts → times (Controle Embarcado, Plataforma, Subsistema Complicado) → fluxos independentes é bem amarrada (itens 01, 05, 07 e 11). A coerência é enfraquecida pela contradição de custos entre os itens 14 e 15, que contamina o cálculo de margem do item_16.",
+      "nota": 7
+    }
+  }
+}

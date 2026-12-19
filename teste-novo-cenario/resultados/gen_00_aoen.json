@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "tipo": "jogo digital",
+  "ideia": "Quebra-cabeça de lógica espacial onde o jogador dobra estruturas 3D para resolver níveis",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:27:57+00:00",
+  "resposta": {
+    "fase1_core": "Motor de simulação de dobradura 3D (origami/net-folding engine): dado um sólido desdobrado em malha 2D com dobradiças, o núcleo calcula se uma sequência de dobras resulta em uma estrutura 3D válida (sem colisão, faces fechadas corretamente) e se ela satisfaz o objetivo do nível. O diferenciador não é o visual, é o solver/validador de geometria + o gerador procedural de níveis solucionáveis.",
+    "fase1_mercado": "Jogadores casuais-médios de puzzle de lógica espacial (perfil Monument Valley / The Witness / Rubik's), 16-45 anos, em mobile e PC, dispostos a pagar por puzzle premium bem desenhado. Mercado secundário: educação STEM (geometria espacial) para escolas/edtech.",
+    "fase1_extensivel": "Sim. O core é definido como contrato abstrato 'Estrutura Dobrável' (grafo de faces + dobradiças + regras de colisão), independente do motor gráfico. Pode rodar em Unity, Unreal, ou motor próprio em WebGL/Rust; o solver de validação é uma lib isolada (ex: C++/Rust compilada para WASM) consumida por qualquer frontend gráfico, evitando lock-in em engine única.",
+    "fase2_interfaces": [
+      "Mobile (iOS/Android) - touch, sessões curtas",
+      "Web (WebGL/WASM) - demo viral, distribuição via navegador/redes sociais",
+      "PC/Steam (Windows/Mac/Linux) - sessões longas, níveis complexos, mouse+teclado",
+      "Tablet educacional (modo escola, com professor/turma)",
+      "VR (Quest) - manipulação espacial em 3D real"
+    ],
+    "fase2_justificativa_mercado": "Mobile abre o mercado casual de maior volume (monetização via IAP/ads). Web abre aquisição viral de baixo atrito (sem instalação, usado em marketing e embeds). PC/Steam abre o mercado hardcore disposto a pagar preço cheio por puzzle premium com DLCs de níveis. Tablet educacional abre receita B2B2C via licenciamento escolar. VR abre nicho de alto ticket onde a dobradura espacial é a killer feature nativa do meio.",
+    "fase2_service_layer": "Uma API/SDK de 'Puzzle Service' expõe: carregarNivel(id), validarDobra(sequênciaDeMovimentos), calcularEstado3D(), verificarSolução(), progressoDoJogador(). Cada interface (mobile, web, PC, VR) consome esse serviço via chamadas locais (lib compartilhada) ou remotas (API REST/gRPC para progresso/cloud save), nunca reimplementando a lógica de validação de dobra — apenas renderização e input.",
+    "fase3_fluxo_fixo": "O fluxo é sempre: carregar definição do nível (malha + dobradiças + objetivo) → jogador aplica sequência de dobras → motor valida geometria/colisão a cada passo → compara estado final com condição de vitória → registra progresso/pontuação. Esse pipeline nunca muda entre clientes.",
+    "fase3_parametros_configuraveis": [
+      "Pacote de níveis (JSON com geometria, dobradiças, condição de vitória)",
+      "Tema visual/skin (cores, texturas, trilha sonora) por marca white-label",
+      "Dificuldade e número de dobras permitidas por nível",
+      "Modo de monetização ativo (ads, IAP, assinatura, licença B2B)",
+      "Idioma e localização de textos/tutoriais",
+      "Branding para parceiros educacionais ou white-label (logo, nome do app)",
+      "Limites de tempo/sessão para modo escolar vs modo casual"
+    ],
+    "fase3_novo_cliente": "Um novo cliente (ex: editora educacional, marca de white-label, parceiro de licenciamento) recebe um arquivo de configuração (JSON/YAML) com seu pacote de níveis, tema visual e regras de negócio, sem alteração de código-fonte. O app lê a config na inicialização e se comporta de acordo — permitindo lançar dezenas de 'produtos' (ex: 'Puzzle Geometria Escola X', 'Puzzle Marca Y') a partir da mesma base.",
+    "fase4_core_isolado": "O solver de validação geométrica e o gerador procedural de níveis rodam como um worker/serviço separado (ex: processo Rust/C++ compilado, exposto via fila de jobs — Redis/SQS). Clientes enviam a sequência de dobras; o worker processa de forma assíncrona e escalável horizontalmente, independente do backend de contas/progresso e do frontend do jogo.",
+    "fase4_custo_infra_estimado": "Servidor de API/backend (Node/Go em container): $25/mês (ex: Fly.io/Render). Banco (Postgres gerenciado, progresso e contas): $20/mês. Fila de jobs (Redis): $10/mês. CDN para assets (texturas, pacotes de níveis): $15/mês. Armazenamento (S3 para níveis/skins): $5/mês. Banda estimada (baixo volume inicial): $10/mês. Total infraestrutura base: ~$85/mês para suportar dezenas de milhares de usuários leves.",
+    "fase4_custo_por_cliente": "Validação de nível no solver (CPU, não IA cara) = $0.0005/chamada. Armazenamento de progresso = $0.0002/usuário/mês. CDN para carregar pacote de níveis (média 2MB/sessão, 10 sessões/mês) = $0.001/usuário/mês. Custo total estimado por usuário ativo mensal (MAU) ≈ $0.01 a $0.02/mês (jogo leve, sem IA generativa no core). Cliente B2B (escola com 500 alunos) ≈ $5-10/mês de custo de infra.",
+    "fase4_margem_por_cliente": "Plano Premium único (mobile/PC) $4,99 pontual, custo de infra por usuário vitalício ≈ $0,10-0,20 (poucas sessões de validação). Margem bruta >95%. Plano B2B educacional: licença escolar $199/ano por turma de até 30 alunos, custo de infra ≈ $6/ano → margem >97%. Negócio é altamente sustentável pois o core não depende de GPU/IA cara, apenas CPU leve.",
+    "fase4_continuidade": "O frontend do jogo roda offline-first: a lógica de dobra/validação crítica é embarcada localmente (WASM/lib nativa) para o modo single-player, então uma falha no backend de nuvem (progresso, leaderboard, geração de níveis novos) não impede o jogador de jogar níveis já baixados. Apenas sincronização de nuvem, geração de níveis dinâmicos e multiplayer dependem do serviço remoto.",
+    "fase4_manutencao": "O solver é compilado como módulo independente com interface estável (API de validação de dobra). Pode-se trocar a implementação (ex: de Rust puro para uma versão otimizada em WASM/SIMD, ou até reescrever o algoritmo de colisão) sem alterar os clientes, desde que a interface de entrada/saída (malha + sequência → válido/estado 3D) seja preservada — deploy via feature flag/versionamento de worker sem downtime.",
+    "monetizacao": "Modelo híbrido por canal: Mobile — freemium com ads (eCPM médio) + IAP de pacotes de níveis ($0,99-$2,99) + remoção de ads ($2,99). PC/Steam — preço único $9,99-$14,99 + DLCs de pacotes temáticos $2,99 cada. B2B Educacional — licença anual por turma $199/ano ou por escola $999/ano (até 20 turmas). Métricas-alvo: CAC mobile ≈ $0,50-1,00 via ads orgânicas/viral web; LTV mobile ≈ $3-5; MRR inicial projetado com 10k MAU e 3% conversão IAP ≈ $1.500-2.000/mês; B2B tem CAC maior (venda direta, $200-400) mas LTV de $600+ (3 anos de renovação), payback em <1 ano.",
+    "stack_sugerida": "Core solver: Rust (compilado para WASM para web/mobile embed, e nativo para PC/servidor). Engine gráfica: Unity (C#) para mobile/PC/VR, ou Godot como alternativa open-source sem royalties. Web: WASM do core + Three.js/Babylon.js para render, ou export WebGL do Unity. Backend: Node.js/Go + PostgreSQL para contas/progresso, Redis para fila de validação assíncrona em escala. Infra: containers em Fly.io/Render/AWS Fargate, CDN via Cloudflare, armazenamento S3/R2 para pacotes de níveis e skins."
+  }
+}

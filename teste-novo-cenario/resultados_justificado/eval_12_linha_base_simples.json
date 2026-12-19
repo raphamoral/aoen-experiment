@@ -1,0 +1,47 @@
+{
+  "id": 12,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Calculadora de trilhas que registra rotas por GPS e mostra altimetria do percurso",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:08:57+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o núcleo como gravação GPS offline-first com cálculo de distância/elevação e gráfico de altimetria, complementado por correção via SRTM quando o GPS não fornecer altitude confiável, mas isso é funcionalidade comum no mercado (Strava, Wikiloc, AllTrails) sem um diferencial técnico explícito.",
+      "nota": 5
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica público claro (trilheiros, ciclistas, trail runners, montanhistas) e propõe validar o MVP com usuários reais, mas não analisa concorrentes nem explicita por que o usuário trocaria de app.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê app mobile para gravação em campo, dashboard web para histórico/estatísticas/exportação GPX/KML e API para integração com wearables (Garmin, Strava), cobrindo contextos de uso distintos.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta não menciona nenhum mecanismo de configuração sem código (perfis de atividade, unidades, limiares de suavização de elevação, feature flags ou planos configuráveis), limitando-se à divisão free/premium.",
+      "nota": 2
+    },
+    "isolamento_processamento": {
+      "justificativa": "Faz cálculo local no dispositivo e serve tiles de mapa/elevação via CDN e object storage, mas não isola explicitamente processamentos pesados como correção de elevação SRTM, geração de exports ou ingestão de wearables em workers/filas separados.",
+      "nota": 5
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista custos de hospedagem, banco geoespacial, tiles (alertando que Mapbox é caro e sugerindo OSM self-hosted), dados de elevação e push, e reconhece crescimento por usuários ativos, embora sem estimativas nem limites por plano.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Propõe freemium com registro local gratuito e premium para sync ilimitado, mapas offline, estatísticas avançadas, exportação e mapas topográficos, alinhando o pago às features que geram custo, além de parcerias futuras com marcas outdoor.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O caminho MVP local com SQLite, depois backend stateless com PostGIS e API REST/GraphQL, permite adicionar sync, social e wearables incrementalmente sem reescrever o núcleo de gravação.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Offline-first com SQLite, MapLibre/OSM para conter custo de tiles, PostGIS para dados geoespaciais e premium atrelado a sync/mapas offline se reforçam mutuamente, com pequenas indefinições (Flutter ou React Native, NestJS ou FastAPI, REST ou GraphQL).",
+      "nota": 8
+    }
+  }
+}

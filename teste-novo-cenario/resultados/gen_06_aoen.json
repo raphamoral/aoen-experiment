@@ -1,0 +1,41 @@
+{
+  "id": 6,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Programa de edição de vídeo voltado para montagem de documentários em múltiplas faixas",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:38:07+00:00",
+  "resposta": {
+    "fase1_core": "Motor de montagem multi-faixa com timeline não-linear otimizada para narrativa documental: sincronização automática de áudio/vídeo/legendas em N faixas, versionamento de cortes (como 'commits' de edição) e metadados semânticos por clipe (transcrição, marcadores de tema, entrevistados) que permitem busca e remontagem rápida de grandes volumes de material bruto.",
+    "fase1_mercado": "Documentaristas independentes, equipes de produção de documentários (2-15 pessoas), jornalismo investigativo audiovisual e estúdios de streaming que produzem docsséries — usuários que lidam com dezenas de horas de footage bruto e precisam de organização narrativa, não apenas corte técnico.",
+    "fase1_extensivel": "Sim. O motor de renderização/codec é abstraído atrás de uma interface de 'Media Engine' (ex: FFmpeg como padrão, mas substituível por engines de hardware GPU específicas ou SDKs de terceiros). A transcrição/indexação semântica usa um adapter de 'Transcription Provider' (Whisper local, API cloud, ou motor proprietário), evitando lock-in de fornecedor único.",
+    "fase2_interfaces": [
+      "Desktop app (Windows/Mac/Linux) - edição pesada offline",
+      "Web app colaborativo - revisão e aprovação remota (clientes, produtores executivos)",
+      "Mobile app (iOS/Android) - captação de campo com upload e marcação de clipes",
+      "API/CLI - integração com pipelines de estúdios e automação de transcodificação em lote"
+    ],
+    "fase2_justificativa_mercado": "Desktop abre o mercado de editores profissionais que exigem performance local. Web abre o mercado de produtoras que precisam de aprovação multi-stakeholder sem instalar software pesado (produtores, clientes, financiadores). Mobile abre o mercado de jornalistas/documentaristas em campo que precisam logar e marcar footage no momento da captura. API/CLI abre o mercado de estúdios maiores que já têm pipeline de pós-produção e querem integrar a ferramenta sem trocar toda a infraestrutura.",
+    "fase2_service_layer": "Toda lógica de negócio (gerenciamento de projetos, versionamento de timeline, indexação de metadados, fila de renderização, permissões de colaboração) vive em uma camada de serviços (API REST/gRPC) independente de UI. Desktop, Web e Mobile consomem os mesmos serviços; o Desktop app roda um 'local engine' que sincroniza com o service layer para trabalho offline-first.",
+    "fase3_fluxo_fixo": "Pipeline fixo: Ingestão de mídia → Extração de metadados/transcrição → Indexação em timeline multi-faixa → Edição/versionamento de cortes → Renderização/Export → Entrega (download, link, integração com plataforma de distribuição).",
+    "fase3_parametros_configuraveis": [
+      "Formatos de export permitidos por plano (resolução, codec, bitrate)",
+      "Provedor de transcrição (idiomas suportados, precisão vs custo)",
+      "Limites de armazenamento e retenção de footage bruto por cliente",
+      "Número de faixas simultâneas e colaboradores por projeto",
+      "Templates de narrativa/estrutura (entrevista, observacional, ensaio)",
+      "Integrações de distribuição (YouTube, Vimeo, plataformas de streaming parceiras)",
+      "Política de branding/whitelabel para estúdios"
+    ],
+    "fase3_novo_cliente": "Onboarding cria um registro de 'workspace' com configuração de plano (JSON/config no banco), sem deploy de código novo. Limites de storage, faixas, integrações e provedor de transcrição são lidos dinamicamente do workspace config no runtime do service layer.",
+    "fase4_core_isolado": "O motor de transcodificação/renderização e o motor de transcrição semântica rodam como workers assíncronos isolados (containers separados), consumindo de uma fila (ex: SQS/RabbitMQ). O service layer principal (API, metadados, colaboração) nunca bloqueia nem compartilha processo com esses workers — se o worker de renderização cair, o usuário continua editando a timeline normalmente.",
+    "fase4_custo_infra_estimado": "Servidor API (service layer): $80/mês (ex: instância EC2 t3.medium ou equivalente). Banco de dados (Postgres gerenciado): $50/mês. Fila de mensagens (SQS/RabbitMQ gerenciado): $15/mês. Workers de renderização (GPU spot instances, escaláveis): $200/mês baseline (picos sob demanda). Armazenamento de mídia bruta (S3): $0.023/GB/mês. CDN para entrega de proxies/previews: $40/mês. Total baseline estimado: ~$385/mês antes de escalar com clientes.",
+    "fase4_custo_por_cliente": "Transcrição (API externa, ex: Whisper cloud): $0.006/minuto de áudio. Renderização GPU: $0.02/minuto de vídeo processado. Armazenamento: 1h de footage bruto 4K ≈ 40GB × $0.023/GB = $0.92/mês por projeto armazenado. Exemplo cliente médio: 10h de footage/mês (600min) = Transcrição $3.60 + Renderização (exports, ~3h finais = 180min) $3.60 + Storage (400GB) $9.20 = ~$16.40/mês de custo direto por cliente ativo.",
+    "fase4_margem_por_cliente": "Plano Pro a $49/mês - custo direto $16.40/mês = margem bruta de $32.60/mês (~66%). Sustentável, mas margem aperta com clientes de alto volume de footage; necessário cap de storage/transcrição por tier ou cobrança de overage para proteger a margem em uso intensivo.",
+    "fase4_continuidade": "Workers de renderização/transcrição são stateless e desacoplados via fila; falha de um worker não afeta o service layer nem a persistência de projetos. Jobs falhos voltam para a fila com retry/backoff, e o usuário vê status assíncrono ('processando') sem travar a aplicação principal.",
+    "fase4_manutencao": "Como o Media Engine e o Transcription Provider são acessados via interface/adapter (Fase 1), é possível trocar o provedor por trás (ex: migrar de FFmpeg self-hosted para um serviço de transcodificação cloud, ou trocar Whisper por outro STT) atualizando apenas a implementação do adapter e fazendo deploy rolling dos workers, sem alterar o service layer nem a API pública.",
+    "monetizacao": "Modelo SaaS por assinatura com tiers: Starter $19/mês (5h footage/mês, 1 usuário, exports HD) — Pro $49/mês (20h footage/mês, 5 colaboradores, exports 4K, integrações de distribuição) — Studio $199/mês (100h footage/mês, usuários ilimitados, whitelabel, API/CLI, suporte prioritário) + overage de $0.05/minuto de footage excedente. Métricas-alvo: CAC estimado $80 (marketing para documentaristas via comunidades/festivais), LTV alvo $600+ (retenção média 12+ meses em plano Pro), MRR crescendo via upsell de Starter→Pro conforme volume de produção aumenta.",
+    "stack_sugerida": "Backend: Node.js/TypeScript ou Python (FastAPI) para service layer; PostgreSQL para metadados/projetos; Redis para cache/sessões; SQS ou RabbitMQ para filas; workers de renderização em containers (Docker) com FFmpeg + GPU (NVENC); Whisper/API de transcrição plugável. Frontend Web: React/Next.js. Desktop: Electron ou app nativo com engine local em C++/Rust para performance de timeline. Mobile: React Native ou Flutter. Infra: AWS (EC2/ECS, S3, CloudFront, RDS) ou equivalente GCP."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 23,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Software de bomba de infusão hospitalar que regula dosagem de medicamentos intravenosos",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:18+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o 'controle de dosagem em tempo real e o subsistema de segurança/alarmes (closed-loop control + watchdog independente)', classificado como IEC 62304 Classe C e isolado de UI, conectividade e nuvem, o que é claro e bem justificado; porém DERS e closed-loop são padrão de mercado em bombas inteligentes, então falta explicitar o que diferencia o produto dos concorrentes.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Mapeia bem os usuários (enfermagem, farmácia clínica, engenharia clínica, prescritores e reguladores), os contextos (UTI, centro cirúrgico, home care, hospitais públicos e privados) e o problema de 'erros de dosagem manual', mas não traz tamanho de mercado, concorrentes nem posicionamento competitivo.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Lista nove interfaces que cobrem contextos distintos: touchscreen e botões físicos à beira do leito, HL7/FHIR com EHR, leitor BCMA, porta USB de serviço, integração com chamada de enfermagem, dashboard web de frota e canal OTA assinado.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê biblioteca de medicamentos, limites por unidade clínica, idioma, endpoints de EHR, políticas de rede e região regulatória 'por perfis de configuração versionados e assinados (não por ramificação de código)', com aprovação do comitê de farmácia antes do deploy.",
+      "nota": 9
+    },
+    "isolamento_processamento": {
+      "justificativa": "Distingue corretamente o laço de controle 'leve computacionalmente mas crítico em tempo' do processamento custoso de analytics e manutenção preditiva, que roda 'em lote/assíncrono na nuvem, sem qualquer impacto no laço de segurança', e garante operação standalone do dispositivo.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos de backend (cerca de $860/mês para até ~1000 dispositivos) e unitários (~$0.04/dispositivo/mês), mas os números são inconsistentes entre si (o total implica ~$0.86/dispositivo), não cobrem o custo relevante de certificação, V&V e hardware, e há poucas estratégias explícitas de controle de custo.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe um modelo híbrido viável e típico do setor: venda ou leasing de hardware, licença de $30-50/dispositivo/mês, SaaS em camadas Básico/Pro/Enterprise e contratos de suporte regulatório, com MRR, LTV sobre 7-10 anos e CAC via licitações de 6-18 meses.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A modularização em sete subsistemas, os perfis de configuração versionados, o firmware OTA assinado com rollback e o controle de mudanças sob ISO 13485/IEC 62304 permitem evoluir sem reescrever, embora não se discuta abstração de hardware nem o custo de recertificação quando o núcleo Classe C muda.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam: o isolamento de risco do item 05 sustenta o fail-safe do item 10, o fluxo assíncrono do item 04, a operação standalone e a manutenção do PHI no perímetro hospitalar; há apenas pequenas inconsistências, como 'milhares de dispositivos por hospital' e os números de custo divergentes.",
+      "nota": 9
+    }
+  }
+}

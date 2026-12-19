@@ -1,0 +1,47 @@
+{
+  "id": 16,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Utilitário de linha de comando que compara estruturas de bancos de dados entre ambientes",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:32+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define claramente como núcleo o 'motor de comparação e reconciliação de schemas (diff semântico que entende equivalências entre tipos... e gera migrações seguras)', classifica-o como sob medida e coloca conectores e parsing como commodity, mas não explica o que diferencia esse motor de ferramentas existentes como Atlas, Liquibase diff ou migra.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta parte da necessidade de 'garantir paridade de schema entre ambientes dev/staging/prod e evitar falhas de deploy' e reconhece que o problema é 'commodity', mas não analisa concorrentes nem define um segmento-alvo além de usuários free e planos Team/Enterprise.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "A proposta prevê CLI com stdin/stdout e exit codes, formatos JSON/HTML/texto/SARIF, integração com GitHub Actions e GitLab CI, Plugin API e um futuro modo SaaS com dashboard, cobrindo uso local, em pipelines e enterprise.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta inclui 'arquivo de configuração (YAML/TOML) para perfis de conexão e regras de exclusão', allowlist/denylist e regras de comparação customizáveis, o que permite ajustar o comportamento por cliente sem escrever código.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta executa o CLI 'na máquina do usuário', isola parsing e normalização como subsistema complicado e prevê para o SaaS 'workers stateless atrás de uma fila (SQS/Redis)', mas não aborda o custo da introspecção em bancos grandes de produção.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "A proposta detalha o custo de infraestrutura por fase (de '$0-5/mês' no CLI a cerca de $85/mês no SaaS) e o custo unitário de '~$0.0035/comparação', mas não descreve mecanismos de controle como limites por plano ou quotas.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "A proposta define um modelo open-core com tiers Pro $19, Team $99 e Enterprise, além de métricas de conversão de 2-5%; porém cobrar no Pro por 'suporte a mais SGBDs' conflita com conectores vindos da comunidade OSS, e um LTV de $500-1500 parece baixo para Team/Enterprise.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A proposta se apoia em interfaces estáveis (Connector, DiffRule, OutputFormatter, MigrationGenerator), conectores como plugins isolados e uma 'camada de tipos canônicos intermediária', o que permite crescer de CLI para SaaS sem reescrever o núcleo.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Os contextos, as interfaces e a topologia de times se reforçam bem, mas há inconsistências técnicas: o item_03 cita drivers Node (pg, mysql2, node-oracledb), enquanto o item_17 escolhe Go com sqlglot, que é uma biblioteca Python, e o suporte NoSQL classificado como 'gênese' não reaparece no restante da proposta.",
+      "nota": 6
+    }
+  }
+}

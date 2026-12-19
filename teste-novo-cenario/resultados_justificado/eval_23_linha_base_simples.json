@@ -1,0 +1,47 @@
+{
+  "id": 23,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Software de bomba de infusão hospitalar que regula dosagem de medicamentos intravenosos",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:28+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um controle de dosagem crítico e certificável (IEC 62304 Classe C) em RTOS com MISRA-C, redundância de sensores de vazão/pressão, watchdog de hardware e DERS, mas esses elementos são o padrão regulatório do setor e nenhum ponto é apontado como diferencial frente aos concorrentes.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica hospitais como clientes, mapeia stakeholders (enfermagem, farmácia clínica, engenharia clínica, médicos, regulatório) e mercados regulatórios (FDA, ANVISA, CE-MDR), porém não explicita proposta de valor competitiva, segmentação ou tamanho de mercado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê seis interfaces distintas por contexto de uso (touchscreen com dupla confirmação, biblioteca de medicamentos da farmácia, integração HL7/FHIR com EHR/CPOE, painel central de enfermagem, manutenção/calibração e porta segura de firmware), cada uma alinhada a um perfil de usuário.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "A biblioteca de drogas (DERS) com limites de dose atualizáveis pela farmácia clínica e distribuída via fleet management com versionamento e rollback permite configuração por hospital sem código, embora não detalhe perfis por unidade clínica, regras de alarme ou fluxos configuráveis.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa o núcleo crítico de dosagem da camada de UI/conectividade via particionamento de memória (MMU/hypervisor tipo 1) e mantém a operação offline independente da rede, mas a combinação de 'Qt for MCU' com MMU/hypervisor seL4 sobre QNX/VxWorks é tecnicamente inconsistente, e o isolamento visa criticidade, não processamento pesado.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Identifica corretamente que os custos são dominados por certificação, V&V, vigilância pós-mercado, hardware e suporte 24/7, mas não propõe estratégias para controlá-los, como reaproveitar a certificação do núcleo isolado ou usar componentes SOUP pré-certificados.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe um modelo viável e típico do setor que combina venda/leasing do equipamento, contratos de manutenção com SLA, licenciamento da biblioteca de drogas e dos módulos EHR, e analytics/gestão de frota como receita recorrente.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O particionamento núcleo/interface, a atualização segura de firmware com assinatura e a gestão de frota com versionamento e rollback permitem evoluir UI, integrações e biblioteca sem recertificar o núcleo, mas faltam estratégia de versionamento de APIs e um plano para mudanças regulatórias no núcleo.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (segurança regulatória leva a isolamento crítico, que permite operação offline, que reduz custo de nuvem e sustenta a gestão de frota), mas há inconsistências técnicas pontuais, como Qt for MCU junto a hypervisor seL4, opções alternativas de RTOS sem escolha definida e a sugestão de Rust ou C++ sem critério.",
+      "nota": 7
+    }
+  }
+}

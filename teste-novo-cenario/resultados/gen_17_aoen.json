@@ -1,0 +1,43 @@
+{
+  "id": 17,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca gráfica para renderizar gráficos estatísticos interativos em aplicações desktop",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:39:49+00:00",
+  "resposta": {
+    "fase1_core": "Motor de renderização gráfica interativa que transforma datasets estatísticos (séries, tabelas, agregações) em visualizações de alta performance (linha, dispersão, barra, histograma, boxplot, heatmap) com interação nativa (zoom, pan, brushing, tooltip, seleção) em tempo real, mesmo com grandes volumes de pontos (milhões) via downsampling/LOD automático. O diferencial não é 'desenhar gráfico', é manter fluidez interativa com grandes volumes de dados em contexto desktop (sem depender de rede/servidor).",
+    "fase1_mercado": "Desenvolvedores que constroem aplicações desktop com necessidade de visualização estatística embutida: cientistas de dados/engenheiros Python criando ferramentas internas, fabricantes de software industrial/científico (C++), equipes enterprise .NET/Java construindo dashboards internos (BI, trading, monitoramento industrial, laboratórios).",
+    "fase1_extensivel": "Sim. O core de renderização é desacoplado do backend gráfico via uma interface abstrata (IRenderBackend) que pode ser implementada em OpenGL, Vulkan, Metal, DirectX ou um renderer de software puro (fallback). Isso evita lock-in em uma única API gráfica/fornecedor de GPU e permite trocar o backend conforme a plataforma sem reescrever a lógica de layout/interação.",
+    "fase2_interfaces": [
+      "Binding Python (API estilo matplotlib/pandas, integração com PyQt/PySide/Tkinter)",
+      "Binding C++ nativo (Qt, wxWidgets, GLFW)",
+      "Binding .NET (WPF, WinForms, Avalonia)",
+      "Binding Java (Swing, JavaFX)",
+      "Export WASM/Web (para quem quer embutir o mesmo motor em app híbrido/Electron)"
+    ],
+    "fase2_justificativa_mercado": "Python abre o mercado de data science/ML (maior volume de devs, mas sensível a preço); C++ abre o mercado industrial/científico de alta performance e baixa latência (clientes dispostos a pagar mais por SLA/performance); .NET abre o mercado enterprise Windows (financeiro, ERP) com orçamento de licenciamento maior; Java abre enterprise cross-platform (bancos, seguradoras) com contratos longos; WASM abre um mercado emergente de apps híbridas sem exigir reescrita do core.",
+    "fase2_service_layer": "O core é compilado como biblioteca nativa com ABI C estável (chart_create, chart_set_data, chart_render, chart_on_event). Cada binding de linguagem é apenas uma camada fina de tradução de tipos/objetos para essa API C — toda lógica de parsing de dados, cálculo estatístico, layout e gerenciamento de estado do gráfico vive no core, nunca duplicada nos bindings.",
+    "fase3_fluxo_fixo": "Pipeline fixo: ingestão de dados -> validação/normalização -> transformação estatística (agregação, binning, downsampling) -> cálculo de layout (escalas, eixos, posições) -> rasterização via backend gráfico -> loop de eventos de interação (input do usuário -> recomputar estado -> redraw parcial).",
+    "fase3_parametros_configuraveis": [
+      "Tipo de gráfico (linha, barra, dispersão, histograma, boxplot, heatmap)",
+      "Tema visual (cores, fontes, dark/light)",
+      "Tipo de eixo (linear, log, categórico, data/hora)",
+      "Nível de interatividade habilitado (zoom/pan/seleção ligados ou não)",
+      "Limite de pontos antes de downsampling automático",
+      "Resolução/DPI de renderização",
+      "Formato de exportação (PNG, SVG, PDF)",
+      "Feature flags de licença (watermark, número máximo de séries, backends disponíveis)"
+    ],
+    "fase3_novo_cliente": "Cliente compra uma licença (chave de ativação) e configura o comportamento via arquivo de tema/config JSON ou chamadas de API de configuração — nenhuma linha de código nova é escrita pela engenharia; a diferenciação entre free/pro/enterprise é resolvida por flags de licença lidas em runtime.",
+    "fase4_core_isolado": "O cálculo pesado (agregação estatística de grandes datasets e downsampling) roda em worker thread separado da thread de UI/renderização, comunicando-se por fila de mensagens (producer/consumer com buffer duplo); em cenários de dataset extremo, pode ser delegado a um subprocesso dedicado (modelo similar ao processo de GPU do Chromium), para que um crash no processamento não derrube a aplicação host.",
+    "fase4_custo_infra_estimado": "Infra é majoritariamente para distribuição e licenciamento, não para processamento por cliente (é uma biblioteca local, não SaaS): Servidor de licenciamento/ativação: $20/mês (VPS pequena); CDN para distribuição de binários/releases: $15/mês; Storage de releases (S3): $5/mês; Hospedagem de docs/site: $5/mês; CI/build multiplataforma (GitHub Actions/runners): $50/mês. Total estimado: ~$95/mês.",
+    "fase4_custo_por_cliente": "Não há custo de inferência por operação (processamento ocorre no desktop do cliente). Custo real por cliente é de verificação de licença + banda de download: validação de licença ≈ $0.0005/chamada (compute mínimo no servidor), download do binário (~20MB) via CDN ≈ $0.0002 (a $0.01/GB). Custo mensal por cliente ativo (1 validação/dia + 1 atualização/mês) ≈ $0.016/mês. Custo dominante real é suporte/engenharia amortizado, não infraestrutura.",
+    "fase4_margem_por_cliente": "Licença Indie/Pro a $199/ano (~$16,58/mês) menos custo de infra (~$0,02/mês) = margem de ~99,9%. Mesmo somando custo de suporte amortizado (estimado $1-2/cliente/mês em escala), a margem permanece acima de 85-90%. Modelo altamente sustentável porque o custo marginal por cliente é quase zero (processamento ocorre no hardware do próprio cliente).",
+    "fase4_continuidade": "A thread/processo de cálculo estatístico roda isolado da thread de UI; se o worker travar, a UI principal detecta timeout, descarta o resultado parcial e reinicia o worker sem fechar a aplicação do cliente. O servidor de licenciamento tem modo offline-grace (cache de licença válida por N dias) para que indisponibilidade do servidor não impeça o uso da biblioteca.",
+    "fase4_manutencao": "O backend de renderização (OpenGL/Vulkan/Metal/DirectX) é plugável via IRenderBackend; trocar a tecnologia gráfica subjacente (ex.: migrar de OpenGL legado para Vulkan) não exige mudança na API pública nem nos bindings, apenas uma nova implementação da interface, permitindo rollout gradual por plataforma sem quebrar clientes existentes.",
+    "monetizacao": "Modelo de licenciamento por assinatura/seat, não SaaS por uso: Tier Community (grátis, com watermark, 1 tipo de gráfico, sem suporte) para aquisição/adoção; Tier Pro ($199/dev/ano ou $25/dev/mês) com todos os tipos de gráfico, exportação, sem watermark; Tier Enterprise (a partir de $5.000/ano, licenciamento por site/volume, SLA, suporte dedicado, acesso a binários com otimizações específicas). Métricas: MRR somando assinaturas Pro+Enterprise; LTV estimado em 3-4 anos de retenção média (~$600-800 por cliente Pro); CAC via conteúdo técnico/documentação/open-source community edition como funil (CAC alvo < $150 para Pro, via marketing de conteúdo em vez de vendas diretas).",
+    "stack_sugerida": "Core em C++17/20 (performance e portabilidade), abstração de backend via bgfx ou implementação própria sobre OpenGL/Vulkan/Metal/DirectX; bindings via pybind11 (Python), P/Invoke ou SWIG (.NET), JNI (Java); CI multiplataforma com GitHub Actions; distribuição via CDN (Cloudflare) e gerenciadores de pacote nativos (pip, NuGet, Maven); servidor de licenciamento leve em Go ou Node.js; documentação com Sphinx ou Docusaurus."
+  }
+}

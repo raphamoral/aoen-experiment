@@ -1,0 +1,47 @@
+{
+  "id": 14,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Metrônomo e afinador musical para músicos praticarem instrumentos sem depender de conexão",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:29+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define claramente como núcleo o motor de áudio offline, com detecção de pitch de baixa latência e clock de alta precisão (item_04), e o classifica como 'construir' (item_03); porém o item_02 trata o metrônomo como 'produto', o que enfraquece a tese de que ele é diferencial.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta enuncia a necessidade do músico de praticar 'em qualquer lugar, sem internet' e a chama de 'produto de nicho com boa retenção orgânica', mas não analisa concorrentes num mercado saturado de afinadores gratuitos nem segmenta o público (iniciantes, professores, profissionais).",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "A proposta prevê entrada por microfone ou tap e exportação/importação de presets (item_12), mas fica restrita ao app mobile iOS/Android, sem considerar smartwatch, desktop/plugin, web, pedal Bluetooth ou MIDI, que são contextos de uso relevantes para músicos.",
+      "nota": 4
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta permite configurar presets, afinação padrão (A440), sensibilidade de captação, compasso e subdivisão, e faz gating por 'flag de licença local', mas não prevê configuração remota ou feature flags para alterar comportamento sem novo release.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta isola o processamento pesado num motor DSP em C++ local, consumido via FFI e 'API interna estável', separado dos serviços periféricos (sync, billing, auth) que ficam atrás de camadas anticorrupção.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "A proposta estima custos mensais (~$30-40) e por usuário (≈$0,05 para pagante com sync), sustentando que o core roda no dispositivo, mas omite o custo de manter cinco times especializados e não define mecanismos de controle, como limites de uso do Firestore.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "A proposta define um freemium com anúncios e dois tiers pagos ($4.99/mês, $29.99/ano e $59.99/ano), com metas de CAC, LTV, churn e conversão de 5%, mas a receita de anúncios não é quantificada e a meta de conversão é otimista para o segmento.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A proposta favorece a evolução com contextos delimitados, camadas anticorrupção para Firebase e RevenueCat, versionamento estável da biblioteca DSP e releases independentes via licença local, mas deixa em aberto a escolha entre KMP e Flutter, decisão difícil de reverter.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "A proposta é coerente no eixo offline-first, com DSP local, licença local, sync opcional e custo marginal próximo de zero, mas tem inconsistências: o DSP é descrito ora em Swift/Kotlin nativo, ora em C++ via FFI, e a estrutura de cinco times é desproporcional a um produto com custo operacional de ~$40/mês.",
+      "nota": 7
+    }
+  }
+}

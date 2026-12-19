@@ -1,0 +1,47 @@
+{
+  "id": 17,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca gráfica para renderizar gráficos estatísticos interativos em aplicações desktop",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:49+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com precisão que o diferencial 'não é desenhar gráfico', e sim manter fluidez interativa com milhões de pontos via downsampling/LOD automático em contexto desktop sem servidor, embora não cite concorrentes que já ocupam esse nicho (ex.: SciChart, LightningChart, pyqtgraph/VisPy) nem explique por que a abordagem supera a deles.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Segmenta bem os públicos (Python data science, C++ industrial/científico, .NET e Java enterprise) e associa cada um a disposição de pagamento e tipo de contrato, mas não faz análise competitiva nem dimensiona o mercado, e ignora que o público Python tem fortes alternativas gratuitas.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê bindings para Python, C++, .NET, Java e export WASM, todos como camadas finas sobre uma ABI C estável que concentra a lógica no core, o que é a abordagem correta, embora a amplitude seja ambiciosa e o WASM exija backends web (WebGL/WebGPU) que não aparecem na lista de IRenderBackend.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista eixos claros de configuração (tipo de gráfico, tema, eixos, interatividade, limiar de downsampling, DPI, exportação) via JSON/API e diferencia tiers por feature flags de licença em runtime sem trabalho de engenharia, embora 'configuração sem código' seja relativa num produto cujo cliente é desenvolvedor e cuja integração sempre exige código.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa agregação/downsampling em worker thread com fila producer/consumer e buffer duplo, com opção de subprocesso no estilo Chromium, mas a afirmação de que um worker travado é reiniciado 'sem fechar a aplicação' só vale para timeouts, pois um crash nativo (segfault) numa thread in-process derruba o host, e apenas o subprocesso, tratado como opcional, oferece isolamento real.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infra (~$95/mês) e o custo marginal por cliente (~$0,016/mês), reconhecendo corretamente que o custo dominante é suporte/engenharia, mas não quantifica esse custo dominante (manter 5 bindings × múltiplos backends × 3 SOs), e o valor de $1-2/cliente/mês de suporte parece subestimado.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Estrutura tiers Community/Pro ($199/ano)/Enterprise (a partir de $5.000/ano) com métricas de MRR, LTV de ~$600-800 e CAC alvo < $150 via conteúdo, um modelo coerente com bibliotecas comerciais, porém um Community limitado a 1 tipo de gráfico e com watermark é um funil fraco, contradiz a menção a uma 'open-source community edition' e compete mal com alternativas gratuitas no mercado Python.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A ABI C estável com bindings finos e o IRenderBackend plugável permitem trocar a tecnologia gráfica (ex.: OpenGL para Vulkan) e adicionar linguagens sem alterar a API pública, mas a proposta não aborda versionamento da ABI nem extensibilidade para novos tipos de gráfico, e os 'binários com otimizações específicas' do Enterprise podem fragmentar as builds.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (processamento local → custo marginal quase zero → licenciamento por seat com alta margem; core único em C++ com ABI C → muitos bindings sem duplicação; backend plugável → portabilidade), com tensões pontuais entre a superfície enorme de manutenção (5 bindings, 4+ backends) e a estrutura de custo enxuta, e entre o funil open-source citado e o tier gratuito restrito.",
+      "nota": 8
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": 16,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Utilitário de linha de comando que compara estruturas de bancos de dados entre ambientes",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:35:35+00:00",
+  "resposta": {
+    "o_que_construir": "Um utilitário de linha de comando (CLI) que conecta-se a dois ou mais bancos de dados (ex: produção, staging, dev), extrai metadados de esquema (tabelas, colunas, tipos, índices, constraints, chaves estrangeiras, views, procedures) e gera um relatório de diferenças (diff) entre ambientes, podendo opcionalmente gerar scripts SQL de migração para sincronizar os esquemas.",
+    "como_comecar": "Começar com um MVP focado em um único SGBD (ex: PostgreSQL), implementando: 1) conexão e introspecção via queries ao information_schema/catálogo; 2) normalização dos metadados em uma estrutura interna comum; 3) algoritmo de comparação (diff) entre duas estruturas; 4) saída formatada no terminal. Validar com bancos reais pequenos antes de expandir para múltiplos SGBDs.",
+    "tecnologias": "Linguagem com bom suporte a CLI e bibliotecas de banco de dados: Go (binário único, performático, ótimo para CLIs distribuídos) ou Python (prototipagem rápida, bibliotecas maduras como SQLAlchemy). Para parsing/diff estrutural, usar comparação de árvores/objetos (ex: deepdiff em Python, ou implementação própria em Go). Biblioteca de CLI: Cobra (Go) ou Click/Typer (Python).",
+    "banco_dados": "A ferramenta em si não precisa de banco de dados próprio para operação básica — ela lê metadados diretamente dos bancos-alvo. Para funcionalidades avançadas (histórico de comparações, cache de snapshots, agendamento), pode usar um banco local leve como SQLite armazenado no diretório do usuário (~/.schema-diff/).",
+    "interfaces": [
+      "CLI principal (comandos: compare, snapshot, migrate, export)",
+      "Arquivo de configuração YAML/TOML para definir conexões de ambientes",
+      "Saída em múltiplos formatos: texto colorido no terminal, JSON, HTML, Markdown",
+      "Geração opcional de script SQL de migração",
+      "Possível dashboard web opcional (fase futura) para visualização de diffs"
+    ],
+    "usuarios": "Engenheiros de banco de dados, DevOps/SRE, desenvolvedores backend e equipes de QA que precisam garantir paridade de esquema entre ambientes (dev/staging/produção) antes de deploys ou para auditoria e debugging.",
+    "escalabilidade": "Escala é mais sobre robustez do que throughput: suportar múltiplos SGBDs (PostgreSQL, MySQL, SQL Server, Oracle) via arquitetura de adaptadores/plugins; lidar com schemas grandes (milhares de tabelas) usando queries otimizadas e processamento incremental/paralelo; permitir execução em pipelines CI/CD com saída machine-readable (JSON/exit codes) para integração automatizada.",
+    "custos": "Baixo custo operacional pois é uma ferramenta client-side/CLI sem infraestrutura própria obrigatória — custo recai sobre o usuário final (conexões aos próprios bancos). Custos existiriam apenas se houver versão SaaS/hospedada (ex: dashboard web, histórico centralizado), implicando servidores, banco de dados próprio e armazenamento de credenciais com segurança reforçada.",
+    "monetizacao": "Modelo open-core: versão CLI básica open-source/gratuita para adoção e comunidade; versão Pro/Enterprise paga com recursos avançados como suporte a SGBDs adicionais, geração automática de migrations, integração CI/CD nativa, relatórios HTML avançados, suporte técnico e SSO/governança para times grandes. Alternativa: licença anual por equipe ou SaaS complementar (dashboard colaborativo) por assinatura.",
+    "stack_sugerida": "Linguagem: Go (binário único, fácil distribuição cross-platform). CLI framework: Cobra + Viper (config). Drivers de banco: database/sql com drivers específicos (lib/pq ou pgx para Postgres, go-sql-driver/mysql, go-mssqldb). Armazenamento local: SQLite (modernc.org/sqlite). Testes: testcontainers-go para testar contra bancos reais em containers. Distribuição: binários via GitHub Releases + Homebrew/Scoop. CI/CD: GitHub Actions."
+  }
+}

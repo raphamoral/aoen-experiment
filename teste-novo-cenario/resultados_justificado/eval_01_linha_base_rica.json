@@ -1,0 +1,47 @@
+{
+  "id": 1,
+  "tipo": "jogo digital",
+  "ideia": "Simulador de fazenda medieval onde o jogador gerencia colheitas, clima e comércio local",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:57+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege o World Simulation Engine, que integra clima, crescimento e economia num tick único, como núcleo central, mas isso é a arquitetura padrão do gênero e não detalha o que tornaria a 'economia mais rica' tecnicamente distinta (modelo de oferta/demanda, NPCs com estoque) além da função CalculateMarketPrice.",
+      "nota": 6
+    },
+    "visao_mercado": {
+      "justificativa": "Define o público (16-45 anos, casual/midcore, fãs de Stardew Valley e Harvest Moon), a plataforma inicial (Steam), sessões de 20min a 2h e a proposta de valor (tema medieval com clima e economia mais profundos), embora sem dimensionar o mercado nem analisar a concorrência saturada do nicho.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê PC/Mac/Linux com mobile e consoles futuros, input por teclado/mouse, gamepad e touch, além de um painel interno de telemetria, mas não detalha como a UI se adapta a contextos tão distintos como touch versus desktop.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "Usa arquitetura orientada a dados (ScriptableObjects/config files) para balancear economia e clima sem recompilar, além de modding via configurações expostas, o que atende bem ao critério para um jogo single-player, ainda que a configurabilidade seja voltada à equipe e não por cliente.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o custo com simulação em camadas (tick completo só para parcelas próximas, simplificada offscreen), geração procedural em batches assíncronos fora da main thread e todo o processamento no cliente, sem custo de servidor.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Estima $55-95/mês de infraestrutura e cerca de $0.001-0.01 por jogador com cálculos explícitos de S3 e Lambda, mas mistura EC2 t3.small com Lambda serverless, ignora que o Steam Cloud gratuito tornaria o backend próprio desnecessário e omite custos dominantes como desenvolvimento, marketing e a taxa de 30% das lojas.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O modelo premium a $14.99-19.99 com DLCs, sem pay-to-win, é viável e adequado ao gênero, mas o LTV de $22-28 com apenas 15-20% de conversão para DLC é aritmeticamente inflado, não desconta a taxa das lojas, e o CAC de $1-3 por instalação paga é otimista.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "O versionamento de saves com migração automática, a separação entre lógica e engine, o event bus tipado e o design data-driven favorecem a evolução, porém o modo cooperativo citado em item_01 exigiria simulação determinística ou autoridade de servidor, algo que a proposta não prepara e só reconhece em item_13.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões se conectam bem (simulação local, backend leve, custos baixos, venda premium), mas há inconsistências: ScriptableObjects apontados como armazenamento de save em runtime, EC2 versus Lambda, Steam Cloud versus serviço próprio, e cooperativo prometido sem suporte arquitetural.",
+      "nota": 7
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": 3,
+  "tipo": "jogo digital",
+  "ideia": "Estratégia por turnos ambientada em guerras navais do século dezoito com frotas customizáveis",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:40:04+00:00",
+  "resposta": {
+    "o_que_construir": "Um jogo de estratégia por turnos multiplayer ambientado em guerras navais do século XVIII, com sistema de criação e customização de frotas (tipos de navio, armamento, tripulação, upgrades), batalhas táticas em grid/hexágono, progressão de campanha e modo PvP ranqueado.",
+    "como_comecar": "Protótipo jogável single-player focado no core loop de combate (turnos, movimento, tiro, vento/clima) e no editor básico de frota, validando regras de jogo e diversão antes de investir em multiplayer, progressão e monetização.",
+    "tecnologias": "Motor de jogo (Unity ou Godot) para cliente multiplataforma com renderização 2D/3D leve; backend em Node.js ou Go para lógica de partidas e matchmaking; WebSockets para sincronização em tempo real por turno; containers Docker para deploy.",
+    "banco_dados": "PostgreSQL para dados relacionais persistentes (contas, frotas, progressão, transações) e Redis para estado efêmero de partidas em andamento e filas de matchmaking; armazenamento de assets estáticos (sprites, sons) em object storage (S3-compatible).",
+    "interfaces": [
+      "Cliente desktop (Windows/macOS/Linux)",
+      "Cliente mobile (iOS/Android)",
+      "Painel web de gerenciamento de conta e loja",
+      "API REST/WebSocket para comunicação cliente-servidor",
+      "Painel administrativo interno (moderação, economia, métricas)"
+    ],
+    "usuarios": "Jogadores casuais e competitivos de estratégia/tática, fãs de temática naval histórica, e jogadores de jogos de tabuleiro digitais buscando profundidade de customização.",
+    "escalabilidade": "Arquitetura de servidores de partida stateless atrás de matchmaking distribuído, escalonamento horizontal via orquestração de containers (Kubernetes), cache em Redis para reduzir carga no banco, e separação de serviços (autenticação, partidas, economia) para escalar independentemente conforme demanda.",
+    "custos": "Principais custos em infraestrutura de servidores (compute para sessões de partida, banco de dados gerenciado), armazenamento de assets, CDN para distribuição de clientes e atualizações, além de custos de publicação em lojas (taxas das app stores) e suporte/moderação.",
+    "monetizacao": "Modelo free-to-play com compra do jogo base ou freemium; monetização via cosméticos de navios/frotas, passe de temporada, expansões de campanha histórica, e eventualmente torneios pagos; evitar pay-to-win mantendo progressão competitiva baseada em habilidade.",
+    "stack_sugerida": "Cliente: Unity (C#) ou Godot (GDScript/C#); Backend: Node.js com TypeScript (ou Go) + WebSockets; Banco: PostgreSQL + Redis; Infra: Docker + Kubernetes em provedor cloud (AWS/GCP); CDN para assets e builds; CI/CD via GitHub Actions."
+  }
+}

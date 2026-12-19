@@ -1,0 +1,29 @@
+{
+  "id": 5,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Editor de partituras musicais para compositores transcreverem e imprimirem peças orquestrais completas",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:37:23+00:00",
+  "resposta": {
+    "o_que_construir": "Um editor de partituras musicais desktop/web para composição e transcrição de peças orquestrais completas, com suporte a múltiplos instrumentos, notação avançada (dinâmicas, articulações, compassos irregulares, transposição automática), extração de partes individuais e impressão/exportação em PDF de alta qualidade.",
+    "como_comecar": "Prototipar o motor de renderização de notação musical (engraving engine) com um modelo de dados simples (uma pauta, um instrumento), validar a experiência de entrada de notas (mouse/teclado/MIDI) e a exportação para PDF antes de expandir para partituras orquestrais completas com múltiplos instrumentos e extração de partes.",
+    "tecnologias": "C++ ou Rust para o motor de renderização e layout musical (desempenho crítico para engraving); formato de dados baseado em MusicXML/MEI para interoperabilidade; biblioteca de renderização vetorial (Skia ou Cairo) para tela e PDF; camada de UI em Qt (desktop) ou Electron/Tauri; suporte a MIDI (entrada de teclado/controlador) e reprodução de áudio via SoundFont/VST.",
+    "banco_dados": "Arquivos de projeto locais em formato próprio (compactado, baseado em XML/MusicXML) salvos no sistema de arquivos do usuário; banco de dados embarcado (SQLite) para metadados, histórico de versões, preferências e cache; sincronização opcional via armazenamento em nuvem (object storage tipo S3) para backup e colaboração.",
+    "interfaces": [
+      "Aplicativo desktop (Windows/macOS/Linux)",
+      "Editor de partitura com visualização em página e modo contínuo",
+      "Painel de instrumentos/orquestra (mixer e seleção de instrumentos)",
+      "Exportação/impressão (PDF, MusicXML, MIDI, áudio)",
+      "Modo de extração e visualização de partes individuais",
+      "Entrada via MIDI/teclado/mouse",
+      "Eventualmente app web/cloud para colaboração e visualização"
+    ],
+    "usuarios": "Compositores e arranjadores profissionais e estudantes, copistas musicais, maestros e regentes, editoras musicais, orquestras e conservatórios.",
+    "escalabilidade": "Escala principalmente em complexidade da partitura (centenas de compassos x dezenas de instrumentos), não em tráfego de usuários simultâneos; otimizar com renderização incremental/virtualizada (apenas páginas visíveis), cache de layout, processamento assíncrono para extração de partes e exportação em lote; se houver colaboração em nuvem, usar backend com filas e processamento distribuído para renderização de PDFs grandes.",
+    "custos": "Custos concentrados em desenvolvimento do motor de engraving (alto custo de engenharia especializada), licenciamento de fontes musicais (SMuFL) e SoundFonts, infraestrutura de distribuição/atualização de software, e opcionalmente armazenamento/sincronização em nuvem para versões colaborativas; baixo custo operacional se for puramente desktop/offline.",
+    "monetizacao": "Licença perpetua ou assinatura (SaaS) por usuário/estúdio, com níveis diferenciados (básico para estudantes, profissional para orquestras completas e extração ilimitada de partes); add-ons como bibliotecas de sons/instrumentos premium, templates orquestrais, e plano educacional institucional.",
+    "stack_sugerida": "Motor core em C++/Rust com Skia para renderização; formato de dados MusicXML/MEI; UI em Qt (desktop nativo multiplataforma) ou Tauri+Rust para menor footprint; SQLite para metadados locais; biblioteca de áudio (FluidSynth) para reprodução MIDI; backend opcional em Node.js/Go com PostgreSQL e S3 para versão colaborativa em nuvem."
+  }
+}

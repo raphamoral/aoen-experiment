@@ -1,0 +1,44 @@
+{
+  "id": 27,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de gestão de frota interno para monitorar manutenção e rotas de caminhões",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:30:12+00:00",
+  "resposta": {
+    "value_chain": "Gestor de frota precisa garantir disponibilidade e segurança dos caminhões -> necessita visibilidade de localização e estado dos veículos -> necessita rastreamento GPS em tempo real -> necessita histórico e agendamento de manutenção -> necessita otimização de rotas -> necessita alertas e relatórios -> componentes: ingestão de telemetria, motor de rastreamento, módulo de manutenção, motor de roteirização, motor de alertas, dashboards/relatórios",
+    "wardley_map": "Ingestão de dados de telemetria (GPS/OBD): commodity (hardware/protocolos padronizados); Rastreamento em tempo real (mapa, geolocalização): produto (Google Maps/Mapbox); Motor de roteirização/otimização: sob medida (regras específicas da frota, restrições de carga e rotas); Gestão de manutenção preventiva/corretiva: sob medida (core domain); Alertas e notificações: produto (serviços de push/SMS/email); Autenticação e usuários: commodity (Auth0/Cognito); Armazenamento de dados/histórico: commodity (banco gerenciado); Dashboards/BI: produto (ferramentas de BI) com customização sob medida nas métricas de frota",
+    "build_buy_decisions": "Construir: motor de regras de manutenção preditiva/preventiva e motor de roteirização customizado (diferencial competitivo e regras de negócio específicas); Comprar: mapas e geolocalização (Mapbox/Google Maps), autenticação (Auth0), notificações (Twilio/SendGrid), telemetria via dispositivos OBD-II/GPS de terceiros; Usar como commodity: banco de dados gerenciado (Postgres/RDS), infraestrutura cloud, object storage, filas de mensagens (SQS/RabbitMQ gerenciado)",
+    "core_domain": "Gestão de Manutenção Preditiva e Otimização de Rotas - é onde a empresa pode criar diferenciação real (reduzir custo de manutenção e combustível, evitar paradas não planejadas), justificando investimento sob medida; o resto é suporte ou genérico",
+    "bounded_contexts": {
+      "Telemetria e Rastreamento": "Linguagem ubíqua: veículo, posição, velocidade, odômetro, evento de ignição, geofence",
+      "Manutenção": "Linguagem ubíqua: ordem de serviço, plano de manutenção, peça, revisão, defeito, vida útil do componente",
+      "Roteirização": "Linguagem ubíqua: rota, parada, janela de entrega, restrição de carga, ETA, desvio",
+      "Alertas e Notificações": "Linguagem ubíqua: regra de alerta, gatilho, destinatário, severidade, canal",
+      "Gestão de Motoristas": "Linguagem ubíqua: motorista, habilitação (CNH), jornada, escala, ocorrência",
+      "Identidade e Acesso": "Linguagem ubíqua: usuário, papel, permissão, organização, sessão"
+    },
+    "context_mapping": "Telemetria e Rastreamento é fornecedor (upstream) para Manutenção, Roteirização e Alertas via Cliente-Fornecedor, pois esses contextos consomem dados de posição/uso; Manutenção e Roteirização mantêm relação de Parceria pois ambos influenciam decisões operacionais em conjunto (ex: desviar rota para oficina); Identidade e Acesso é consumido por todos via camada Anticorrupção (ACL) para isolar modelo de permissões; integração com dispositivos de telemetria de terceiros usa ACL para traduzir protocolos proprietários (J1939, OBD-II) em modelo de domínio interno",
+    "team_topologies": "Time de Fluxo 'Manutenção' (dono do core domain de manutenção preditiva); Time de Fluxo 'Roteirização' (dono da otimização de rotas); Time de Plataforma (provê ingestão de telemetria, autenticação, infraestrutura e observabilidade como self-service); Time de Subsistema Complicado (integração com protocolos de hardware GPS/OBD de múltiplos fabricantes); Time de Habilitação (apoia os times de fluxo em práticas de ML/otimização e DevOps nos primeiros meses)",
+    "cognitive_load": "Cada time de fluxo foca em um único bounded context (Manutenção ou Roteirização), delegando infraestrutura, autenticação e ingestão de dados brutos ao time de Plataforma via APIs self-service; o Subsistema Complicado isola a complexidade de protocolos de hardware para que os times de fluxo só consumam eventos já normalizados; uso de contratos claros (eventos de domínio) reduz necessidade de conhecimento cruzado entre times",
+    "interaction_modes": "Plataforma oferece X-as-a-Service (telemetria normalizada, auth, infra) para os times de fluxo; Subsistema Complicado também atua como X-as-a-Service fornecendo dados de telemetria tratados; Habilitação atua via Facilitação temporária com os times de fluxo para adoção de técnicas de roteirização/ML; Manutenção e Roteirização colaboram pontualmente (Colaboração) em cenários de decisão conjunta (ex: manutenção preventiva alterando rota)",
+    "flow_optimization": "Fluxo de valor otimizado ao desacoplar ingestão de dados (plataforma) da lógica de negócio (times de fluxo), permitindo deploys independentes; gargalo potencial na integração com múltiplos fabricantes de hardware, mitigado isolando essa complexidade no time de Subsistema Complicado; gargalo secundário no acesso a dados históricos em grande volume, mitigado com arquitetura orientada a eventos e read models otimizados por contexto (CQRS)",
+    "independent_streams": "Manutenção e Roteirização publicam e consomem eventos de domínio (ex: VeiculoPosicaoAtualizada, OrdemServicoCriada) via barramento de eventos, evitando chamadas síncronas diretas entre si; cada time possui seu próprio banco de dados e pode evoluir seu modelo sem afetar o outro, comunicando-se apenas por contratos de eventos versionados",
+    "interfaces": [
+      "API REST para cadastro e consulta de veículos",
+      "API de ingestão de telemetria (webhook/MQTT para dispositivos GPS/OBD)",
+      "API de roteirização (consulta/otimização de rotas)",
+      "API de manutenção (ordens de serviço, planos preventivos)",
+      "Barramento de eventos (Kafka/SQS) para integração entre contextos",
+      "Dashboard web para gestores de frota",
+      "App mobile para motoristas (check-in de rota, alertas)",
+      "Webhook de alertas para integração com SMS/email/push"
+    ],
+    "escalabilidade": "Arquitetura orientada a eventos permite escalar ingestão de telemetria horizontalmente (partições por veículo/frota); serviços de Manutenção e Roteirização escalam independentemente por serem bounded contexts separados; uso de filas (Kafka/SQS) absorve picos de dados de GPS; cache de rotas e read models otimizados reduzem carga no banco principal à medida que o número de frotas cresce; multi-tenancy por organização isola dados e permite crescimento por cliente sem impacto cruzado",
+    "custo_infra_estimado": "Servidor (ECS/containers para 3 serviços): $120/mês; Banco gerenciado (RDS Postgres): $60/mês; Fila de mensagens (SQS/Kafka gerenciado): $40/mês; Storage de histórico de telemetria (S3): $20/mês; CDN para dashboard web: $10/mês; Mapas/geolocalização (Mapbox, uso moderado): $50/mês; Autenticação (Auth0 tier inicial): $25/mês; Total estimado: ~$325/mês para operação inicial (até ~50 veículos)",
+    "custo_por_cliente": "Por veículo monitorado: telemetria (1 ping/min = ~43.200 eventos/mês) = $0.008 (ingestão/storage) + $0.01 (consulta de mapa/roteirização) + $0.002 (processamento) = $0.02/veículo/dia ≈ $0.60/veículo/mês; Cliente com frota de 20 caminhões = ~$12/mês em custo direto de infraestrutura variável, excluindo custo fixo de plataforma",
+    "monetizacao": "Modelo SaaS B2B por assinatura, cobrado por veículo monitorado: Plano Básico $15/veículo/mês (rastreamento + alertas); Plano Pro $30/veículo/mês (+ manutenção preditiva + relatórios avançados); Plano Enterprise $50/veículo/mês (+ roteirização otimizada + API dedicada + suporte prioritário); Exemplo: frota de 20 caminhões no Pro = $600/mês de MRR; LTV estimado (churn ~3%/mês, ticket médio $600) ≈ $20.000; CAC alvo abaixo de $2.000 para payback em ~3-4 meses",
+    "stack_sugerida": "Backend: Node.js/TypeScript ou Go para serviços de domínio; Mensageria: Kafka ou AWS SQS/SNS; Banco: PostgreSQL (RDS) com extensão PostGIS para dados geoespaciais; Cache: Redis; Frontend: React + TypeScript; Mobile: React Native; Infra: AWS (ECS/Fargate), Terraform para IaC; Observabilidade: Datadog ou Grafana/Prometheus; Mapas: Mapbox ou Google Maps Platform; Auth: Auth0 ou AWS Cognito; CI/CD: GitHub Actions"
+  }
+}

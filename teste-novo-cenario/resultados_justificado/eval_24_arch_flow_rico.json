@@ -1,0 +1,47 @@
+{
+  "id": 24,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema de controle embarcado em colheitadeira agrícola que otimiza velocidade de corte",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:03+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta identifica com clareza o 'motor de otimização de velocidade de corte em tempo real' como único componente de vantagem competitiva, classificado como gênese/sob medida no mapa e mantido como 'Construir' no item_03.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "O item_01 parte da necessidade do produtor (maximizar colheita, reduzir perdas e combustível) e o item_16 define um canal B2B2C via OEMs/distribuidores, mas não analisa concorrentes, tamanho de mercado nem segmentação por perfil de produtor.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "O item_12 prevê seis interfaces para contextos distintos: CAN/ISOBUS para a máquina, HMI touchscreen para o operador, telemetria MQTT/HTTPS, APIs de gestão agrícola, OTA e o dashboard de frota em React.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta menciona apenas 'calibração por cultura' e tiers de assinatura, sem prever parametrização por cliente sem código, como limiares de perda, metas de throughput ou perfis por talhão.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "O retreinamento de ML fica em GPU sob demanda na nuvem, separado da inferência leve on-device (TFLite Micro), e a matemática pesada é isolada no subsistema complicado de 'Fusão de Sensores e Teoria de Controle'.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Os itens 14 e 15 detalham custos por serviço (~$730/mês) e por máquina (~$16-21/mês, dominado pela conectividade), mas omitem Kubernetes e Kafka, citados no item_17, e propõem poucas alavancas explícitas de controle além de serverless e GPU sob demanda.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O item_16 combina hardware/royalty com SaaS em três tiers ($49/$149/$399) acima do custo unitário de ~$21, mas deixa ambígua a relação entre cobrança mensal e 'cobrança sazonal concentrada na safra' e não estima LTV/CAC numericamente.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A camada anticorrupção para CAN/ISOBUS e APIs externas, os contratos de eventos de telemetria, a Plataforma Embarcada com APIs estáveis e o OTA com rollout escalonado permitem evoluir o algoritmo e as integrações sem reescrita.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Mapa de valor, build/buy, bounded contexts e topologia de times se reforçam bem, porém há tensões: 'ingestão serverless' versus Kubernetes/Kafka, fusão com ML descrita como de 'baixa frequência de mudança' apesar do retreinamento periódico, e ML on-device sem tratamento explícito sob a ISO 25119.",
+      "nota": 7
+    }
+  }
+}

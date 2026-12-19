@@ -1,0 +1,40 @@
+{
+  "id": 12,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Calculadora de trilhas que registra rotas por GPS e mostra altimetria do percurso",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:36:35+00:00",
+  "resposta": {
+    "fase1_core": "Motor de processamento de trilhas GPS: ingestão de pontos de coordenadas (lat/long/altitude/timestamp), suavização de ruído de sinal, cálculo de métricas (distância, ganho/perda de elevação, inclinação, velocidade) e geração de perfil altimétrico do percurso. O diferenciador é a qualidade do algoritmo de correção de altimetria (GPS puro é impreciso em elevação) combinando dados de GPS com modelos de elevação de terreno (DEM) para maior precisão.",
+    "fase1_mercado": "Trilheiros, ciclistas de montanha, corredores de trail running e guias/operadoras de turismo de aventura que precisam registrar e analisar percursos em terreno irregular. Mercado inicial: atletas amadores e intermediários de esportes outdoor; expansão futura: operadoras de ecoturismo e federações esportivas.",
+    "fase1_extensivel": "Sim. O core abstrai a fonte de dados de elevação atrás de uma interface de 'Provedor de Elevação' — pode usar GPS bruto, APIs de terceiros (Open-Elevation, Mapbox, Google Elevation API) ou modelos DEM locais (SRTM) de forma intercambiável. Também abstrai a fonte de GPS (dispositivo próprio, Strava, Garmin, arquivo GPX importado), evitando lock-in em um único fornecedor de hardware ou dados.",
+    "fase2_interfaces": [
+      "App mobile (Android/iOS) com GPS nativo para registro em tempo real",
+      "Web app para upload/análise de arquivos GPX/KML e visualização de trilhas",
+      "API pública para integração com smartwatches e apps terceiros (Garmin, Strava, Komoot)",
+      "Painel web para operadoras de turismo (B2B) com mapas de trilhas para clientes"
+    ],
+    "fase2_justificativa_mercado": "Mobile abre o mercado de uso em campo (maior volume, uso real durante a trilha). Web abre o mercado de planejamento/análise pós-trilha e usuários que já têm dados de outros dispositivos. API abre o mercado B2B2C de integração com ecossistemas existentes (Garmin/Strava já têm base instalada). Painel B2B abre o mercado de operadoras de turismo que precisam oferecer trilhas documentadas a clientes, um segmento de maior ticket médio.",
+    "fase2_service_layer": "Toda lógica de cálculo de distância, altimetria e suavização fica em uma camada de serviços (TrailAnalysisService) exposta via API REST/gRPC interna. Mobile, Web e integrações externas são apenas clientes que enviam pontos GPS ou arquivos e consomem o resultado processado — nenhuma interface implementa lógica de negócio própria, apenas renderização e captura de dados.",
+    "fase3_fluxo_fixo": "Fluxo fixo: (1) receber pontos GPS brutos → (2) filtrar outliers e suavizar ruído → (3) enriquecer com dados de elevação do provedor configurado → (4) calcular métricas agregadas (distância, elevação, inclinação, tempo) → (5) persistir trilha processada → (6) gerar visualização (gráfico de altimetria + mapa).",
+    "fase3_parametros_configuraveis": [
+      "Provedor de dados de elevação (GPS bruto, API externa, DEM local)",
+      "Unidades de medida (métrico/imperial)",
+      "Nível de suavização do sinal GPS (sensibilidade do filtro)",
+      "Formato de exportação (GPX, KML, PDF, imagem)",
+      "Branding/white-label para clientes B2B (logo, cores, domínio)",
+      "Limites de uso por plano (nº de trilhas/mês, tamanho de arquivo, retenção de histórico)"
+    ],
+    "fase3_novo_cliente": "Novo cliente B2B (operadora de turismo) recebe um registro de configuração com seu branding, domínio, provedor de elevação preferido e limites de plano — sem alteração de código. Para o app mobile/web B2C, onboarding é self-service via cadastro e escolha de plano, também sem intervenção de engenharia.",
+    "fase4_core_isolado": "O cálculo de altimetria/geoprocessamento roda como worker assíncrono separado (fila de mensagens, ex: RabbitMQ/SQS), desacoplado da API de recebimento de dados. Upload de trilha enfileira um job; o worker processa e grava resultado no banco; cliente recebe notificação/polling quando pronto. Isso permite escalar workers de processamento independentemente da camada de API.",
+    "fase4_custo_infra_estimado": "Servidor API (ECS/Fargate pequeno): $40/mês; Workers de processamento (auto-scaling, 2-5 instâncias): $60/mês; Banco de dados (RDS Postgres + PostGIS): $35/mês; Fila (SQS/RabbitMQ gerenciado): $10/mês; Armazenamento de arquivos GPX/imagens (S3): $15/mês; CDN para mapas/imagens (CloudFront): $10/mês; Banda estimada: $15/mês. Total estimado: ~$185/mês para carga inicial (até ~5.000 usuários ativos).",
+    "fase4_custo_por_cliente": "Por trilha processada: API de elevação externa (se usada) = $0.002/consulta × ~200 pontos amostrados = $0.004 (ou $0 se usar DEM local já licenciado); armazenamento do arquivo GPX + imagem do perfil ≈ $0.001/trilha; CPU do worker (processamento ~2s) ≈ $0.0015/trilha. Custo total ≈ $0.007/trilha processada. Usuário médio com 20 trilhas/mês = $0.14/mês em custo direto de processamento. Somando overhead de infra fixa rateado (~$185/mês ÷ 1.000 usuários ativos) = $0.185/usuário/mês. Custo total por usuário ≈ $0.33/mês.",
+    "fase4_margem_por_cliente": "Plano Free (anúncios, $0 receita) → margem negativa, sustentado por conversão. Plano Pro ($5,99/mês) − custo ($0,33/mês) = margem de ~$5,66/cliente (~94%). Plano B2B ($49/mês por operadora, uso moderado) − custo estimado ($3-5/mês) = margem de ~$44-46/cliente (~90%). Negócio é altamente sustentável nos planos pagos; o desafio é a taxa de conversão do free para pago.",
+    "fase4_continuidade": "Se o worker de processamento de altimetria falhar, a API de ingestão continua aceitando e enfileirando trilhas normalmente — elas ficam na fila até o worker se recuperar, sem perda de dados nem indisponibilidade da interface do usuário. App mobile continua funcionando para registro de GPS mesmo sem processamento concluído.",
+    "fase4_manutencao": "Como o worker é um processo isolado atrás da fila, é possível trocar o algoritmo/provedor de elevação ou até a linguagem do worker (ex: migrar de Python para Rust para performance) fazendo deploy gradual (blue-green) sem jamais tirar a API principal do ar — a fila absorve o tempo de transição.",
+    "monetizacao": "Modelo freemium com tiers: Free (3 trilhas/mês, anúncios, sem exportação) — gera topo de funil; Pro ($5,99/mês ou $49,90/ano) — trilhas ilimitadas, exportação GPX/PDF, histórico completo, sem anúncios; Team/B2B white-label ($49-$199/mês por operadora, conforme nº de guias e trilhas) — branding próprio, painel multi-usuário, API dedicada. Métricas-alvo: CAC estimado $8-12 via marketing orgânico/App Store (SEO de trilhas), LTV Pro ≈ $5,99 × 18 meses médios de retenção = ~$108, LTV:CAC ≈ 9:1 (saudável). MRR-alvo ano 1: $15-25k com ~2.500 assinantes Pro + 20 contas B2B.",
+    "stack_sugerida": "Mobile: React Native ou Flutter (captura GPS nativa, offline-first). Backend API: Node.js/NestJS ou Python/FastAPI. Worker de processamento: Python (NumPy/GeoPandas) ou Go para performance em cálculo geoespacial. Banco: PostgreSQL + extensão PostGIS. Fila: Amazon SQS ou RabbitMQ. Armazenamento: S3 (ou compatível) para arquivos GPX e imagens de perfil altimétrico. CDN: CloudFront. Mapas: Mapbox ou MapLibre (open-source) para evitar lock-in no provedor de mapas."
+  }
+}

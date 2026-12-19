@@ -1,0 +1,47 @@
+{
+  "id": 19,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Framework de testes automatizados para validar comportamento de interfaces gráficas desktop",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:01+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza o motor de automação multiplataforma com localização resiliente de elementos (Win32/UIA, AXUI, AT-SPI) como núcleo a construir e a manter em P&D contínuo, e delega o resto a commodities, mas não detalha a técnica de resiliência (por exemplo, o visual matching ou o fallback de seletores).",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Diz que 'não há solução madura unificada para desktop' e define tiers e métricas, mas não cita concorrentes diretos (TestComplete, Ranorex, Squish, Appium/WinAppDriver) nem segmenta o cliente-alvo (ISVs, setores regulados, tamanho de time).",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê API pública do Engine, SDKs em Python/Java/TypeScript, CLI, dashboard React, API/eventos de relatório, plugins de CI/CD e API de licenças, o que cobre os contextos de desenvolvedor, CI e gestão.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Toda a personalização passa por código (DSL/SDK, Page Objects). Não há configuração no-code por cliente, como gravador de testes, políticas de retry e timeout via dashboard, regras de seletores ou feature flags por tenant; apenas os tiers variam limites.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa o 'plano de controle (orquestração, relatórios)' do 'plano de execução (workers)', com fila Redis/RabbitMQ, pool elástico de containers com Xvfb e VMs sob demanda, e guarda as evidências em object storage, o que isola bem a carga pesada.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custo fixo (~$1.100/mês) e unitário (~$0,08–0,10 por execução) e prevê lifecycle policies, mas subestima as VMs macOS (EC2 Mac exige alocação mínima de 24h, cerca de $600+/mês por host, inviável dentro de $500 para 5 workers) e não estima o custo do tier Free.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Os tiers Free/Starter/Pro/Enterprise e o caminho open-source → SaaS são viáveis, mas o Starter de $49 com até 1.000 execuções pode custar ~$80–100 em infraestrutura (margem negativa), e o LTV de $2.400 usa receita bruta sem margem, o que infla a razão LTV/CAC de 8x.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Testes de contrato, versionamento semântico da API do Engine, contrato de eventos assíncronos entre Execution e Reporting, drivers nativos por SO atrás de gRPC e uma camada anticorrupção para Identity permitem evoluir partes isoladamente sem reescrever.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A cadeia necessidade → evolução → build/buy → bounded contexts → topologia de times (complicated-subsystem para o Engine) → interações é consistente, mas a economia não fecha (preço do Starter abaixo do custo unitário declarado, custo de macOS irreal), e a camada anticorrupção entre Reporting e CI/CD está pouco justificada.",
+      "nota": 7
+    }
+  }
+}

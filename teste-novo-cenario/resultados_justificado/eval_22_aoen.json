@@ -1,0 +1,47 @@
+{
+  "id": 22,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de máquina de café que controla moagem, temperatura e tempo de extração",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:00+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um 'modelo de controle adaptativo que ajusta os três parâmetros em malha fechada' com termopar, pressão e vazão, o que é claro e defensável; porém a moagem ocorre antes da extração e não pode ser corrigida em malha fechada dentro do mesmo shot, e não há indicação de como a granulometria em microns seria medida, então o ajuste dela só é viável entre shots.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica corretamente um mercado B2B2C ('o cliente direto é o fabricante/integrador de hardware, o usuário final é o barista ou consumidor doméstico') e separa cafeterias de especialidade, franquias e OEMs domésticos premium, mas não dimensiona o mercado nem discute concorrência ou a resistência de fabricantes a terceirizar firmware crítico.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê cinco interfaces (painel embarcado, app mobile, dashboard web B2B, API/SDK OEM e interface técnica OTA) e o item_05 associa cada uma a um contexto de uso e a uma fonte de receita distinta, como o painel que funciona 'sem depender de rede'.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "O item_09 afirma que um novo OEM recebe um 'arquivo de configuração (JSON/YAML)' e que 'nenhuma linha de código do core é alterada', com oito dimensões configuráveis no item_08, mas isso conflita parcialmente com o item_15, que exige reimplementar o driver da HAL quando o sensor ou o MCU mudam.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa bem o controle em tempo real, que 'roda isolado no firmware embarcado... sem dependência de rede', da analytics pesada em 'workers assíncronos na nuvem, consumindo de uma fila', em um desenho offline-first adequado ao domínio.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura fixa (~$500/mês) e o custo variável por máquina (~$0.34/mês), mas o preço do IoT Core ($0.0001/mensagem) está cerca de 100 vezes acima do real, a afirmação de custo fixo 'independente do número de máquinas' é otimista e faltam custos relevantes como certificação, suporte de campo e manutenção de drivers da HAL por OEM.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "O modelo híbrido (licença de $3.000-$10.000 por modelo, SaaS em tiers de $5/$15/$30 e marketplace de receitas) é coerente com B2B, mas o CAC de '$800-1.500 por fabricante' é irrealista para vendas longas a OEMs, a vida útil de 36 meses subestima máquinas profissionais, e a estimativa de ~94% de margem ignora P&D e suporte.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Propõe OTA 'assinada e versionada, com rollback automático', deploys 'canary por lote' e uma HAL que permite trocar MCU ou sensor 'só reimplementando o driver', o que sustenta a evolução sem reescrita, embora não trate o versionamento do schema de configuração e da API entre firmware e nuvem.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (core no hardware do cliente, que gera margem alta, aliado a offline-first, que garante resiliência, e HAL, que evita lock-in e amplia o mercado OEM), mas há tensões: 'gRPC/REST local no firmware' é pesado para MCU, a malha fechada de moagem é tecnicamente imprecisa e a configurabilidade 'sem código' contradiz a necessidade de drivers HAL.",
+      "nota": 8
+    }
+  }
+}

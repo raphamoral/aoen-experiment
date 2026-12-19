@@ -1,0 +1,47 @@
+{
+  "id": 21,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema embarcado de semáforo urbano que ajusta tempos conforme fluxo de veículos",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:02+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o cálculo dinâmico dos tempos de abertura/fechamento com base em sensores de fluxo e fallback para timing fixo, mas não detalha o algoritmo de otimização (ex.: coordenação entre cruzamentos, onda verde, aprendizado) que o diferenciaria de controladores adaptativos já existentes como SCOOT/SCATS.",
+      "nota": 6
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica o modelo B2G para prefeituras e órgãos de trânsito (CTTU), operadores, equipes de manutenção e beneficiários indiretos, porém não quantifica a proposta de valor (redução de tempo de espera, emissões) nem aborda ciclo de licitação pública e concorrentes.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê painel físico de manutenção no gabinete, dashboard web em tempo real, API REST/MQTT para integração com a central de tráfego e app para equipes de campo, cobrindo bem contextos distintos de uso.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona apenas PostgreSQL 'para configurações' e chave manual de emergência, sem prever parametrização remota de planos semafóricos, limites de tempo de verde/vermelho ou regras por cruzamento/prefeitura sem alterar firmware.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "Adota edge computing onde cada semáforo processa sua lógica localmente com RTOS para determinismo e envia só dados agregados à central via MQTT broker, embora a visão computacional embarcada em ESP32/STM32 seja pouco realista e não haja separação explícita entre o controle crítico de segurança e o processamento de sensores.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista custos de hardware, gabinetes, conectividade, energia, manutenção em campo e nuvem, e indiretamente os controla ao enviar apenas dados agregados, mas não propõe estratégias explícitas de redução nem estimativas de custo por cruzamento.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe venda/licenciamento B2G, contratos recorrentes de SaaS de monitoramento e analytics e venda de dados agregados anonimizados, um modelo viável e diversificado, ainda que sem precificação e com a venda de dados públicos podendo enfrentar barreiras legais em contratos municipais.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "O roteiro de protótipo em ESP32 com sensor único evoluindo para múltiplos cruzamentos, a central em Kubernetes escalável horizontalmente e a integração via MQTT/REST favorecem evolução incremental, porém não há menção a atualização remota de firmware (OTA) nem a abstração de sensores para trocar tecnologias.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As escolhas se reforçam (edge com FreeRTOS, buffer local para operação offline, MQTT sobre LoRaWAN/NB-IoT, TimescaleDB para séries temporais, dashboard via WebSocket), com ressalvas pontuais como a baixa largura de banda do LoRaWAN para telemetria em tempo real e a ausência de requisitos de segurança funcional (detecção de conflito de verdes) e cibersegurança para infraestrutura crítica.",
+      "nota": 7
+    }
+  }
+}

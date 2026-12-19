@@ -1,0 +1,43 @@
+{
+  "id": 23,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Software de bomba de infusão hospitalar que regula dosagem de medicamentos intravenosos",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:30:47+00:00",
+  "resposta": {
+    "fase1_core": "O motor de cálculo e validação de dosagem: algoritmo que recebe prescrição + perfil do paciente (peso, idade, função renal/hepática) + biblioteca de medicamentos com limites de segurança (soft/hard limits), calcula a taxa de infusão segura, e monitora continuamente sensores (pressão, fluxo, detecção de ar/oclusão) para abortar ou ajustar a infusão. Esse é o coração: sem ele, a bomba é só um motor que empurra líquido sem garantia de segurança clínica.",
+    "fase1_mercado": "Hospitais de médio/grande porte (UTI, centro cirúrgico, oncologia) como mercado primário B2B2B — comprador é farmácia clínica/engenharia biomédica, usuário final é enfermagem. Mercado secundário futuro: home infusion/telessaúde (infusão domiciliar monitorada remotamente).",
+    "fase1_extensivel": "Sim. O core de decisão (cálculo de dose + validação de segurança) é desacoplado do hardware via uma Hardware Abstraction Layer (HAL) — motor/atuador, sensores de pressão e bomba física podem ser trocados de fornecedor sem reescrever a lógica clínica. A biblioteca de medicamentos é um módulo plugável e atualizável (versão/assinatura digital) independente do binário do algoritmo de controle, permitindo evolução sem recertificar o core inteiro a cada mudança de protocolo clínico.",
+    "fase2_interfaces": [
+      "Painel físico embarcado na bomba (touch screen à beira do leito)",
+      "Console web para farmácia clínica (gestão da biblioteca de medicamentos e protocolos)",
+      "Dashboard central de monitoramento de UTI (visão agregada de múltiplas bombas)",
+      "App mobile para equipe médica (revisão remota de prescrição e alarmes)",
+      "Gateway de integração EHR/HIS (HL7v2/FHIR) para prescrição eletrônica (CPOE)",
+      "Canal de alertas para engenharia clínica/biomédica (status de bateria, falha de hardware, manutenção preventiva)"
+    ],
+    "fase2_justificativa_mercado": "Cada interface atinge um comprador/influenciador diferente dentro do hospital: a interface embarcada vende para enfermagem (uso diário), o console de farmácia vende para o comitê de farmacovigilância (adoção institucional), o dashboard de UTI vende para gestão de leitos críticos, o app médico abre venda para o corpo clínico, e a integração EHR é pré-requisito para fechar contratos com grandes redes hospitalares que exigem interoperabilidade. Sem essas portas, o produto fica restrito a compra pontual de equipamento, não a contrato institucional recorrente.",
+    "fase2_service_layer": "Toda regra de cálculo de dose, validação contra limites de segurança e auditoria vive em um 'Dosage Safety Service' único, exposto via API interna (determinística e versionada). As interfaces (embarcada, web, mobile, EHR) são clientes finos: apenas coletam input e renderizam estado/alarmes, nunca implementam ou duplicam a lógica de cálculo — isso garante que qualquer novo canal de acesso herda automaticamente as mesmas garantias de segurança clínica.",
+    "fase3_fluxo_fixo": "Prescrição recebida → validação contra perfil do paciente e biblioteca de medicamentos (limites soft/hard) → cálculo da taxa de infusão → confirmação por enfermagem (dupla checagem) → execução controlada pelo atuador → monitoramento contínuo de sensores (fluxo, pressão, ar na linha) → resposta a alarme (pausa/ajuste/escalonamento) → registro imutável em log de auditoria.",
+    "fase3_parametros_configuraveis": [
+      "Biblioteca de medicamentos por hospital/departamento (drug library: doses mín/máx por faixa etária — neonatal, pediátrico, adulto, UTI)",
+      "Limites de alarme (soft limits configuráveis vs hard limits fixos por segurança)",
+      "Protocolos clínicos por unidade (ex: oncologia vs UTI geral)",
+      "Políticas de permissão por papel (quem pode fazer override de alarme soft)",
+      "Unidades de medida e idioma da interface",
+      "Mapeamento de integração EHR específico (HL7v2 vs FHIR, campos customizados)",
+      "Perfil de hardware/atuador conectado (modelo de bomba física)"
+    ],
+    "fase3_novo_cliente": "Onboarding de um novo hospital = importar a biblioteca de medicamentos daquela instituição, configurar perfis de unidade (neonatal, UTI, pediatria), mapear a integração com o EHR local via arquivo de configuração/template, e definir políticas de permissão de equipe — tudo via painel de configuração, sem alterar uma linha do core de cálculo/validação (que permanece auditado e certificado).",
+    "fase4_core_isolado": "O loop de cálculo de dose e controle do atuador roda em processo de tempo real isolado (RTOS dedicado), com watchdog hardware, separado fisicamente do processo de UI/conectividade de rede via IPC. Telemetria, logging e sincronização com nuvem (não críticos) rodam em processo/worker separado e assíncrono (fila local → fila cloud tipo SQS/Kafka); uma falha de rede ou de UI nunca pode travar ou atrasar o loop de controle de infusão.",
+    "fase4_custo_infra_estimado": "Backend cloud de gestão de frota (não embarcado): Servidor/compute (ECS/EC2): $200/mês; RDS Postgres (configurações e metadados, não dados clínicos brutos): $150/mês; Fila gerenciada (SQS/Kafka) para telemetria: $80/mês; S3 para logs de auditoria imutáveis (retenção regulatória de 7+ anos): $40/mês; CDN para dashboards web: $20/mês; Banda de telemetria: $30/mês. Total ≈ $520/mês, suportando até ~500 bombas conectadas.",
+    "fase4_custo_por_cliente": "Por bomba conectada/mês: ingestão de telemetria (~50MB) = $0.01; processamento de eventos na fila = $0.02; armazenamento de log de auditoria (7 anos) = $0.015; sincronização EHR (HL7/FHIR, ~30 transações/mês x $0.05) = $1.50. Total ≈ $1.60/bomba/mês em infra variável. Hospital com 50 bombas = $80/mês de custo de infra (exclui custos fixos de certificação regulatória e suporte clínico 24/7, que não escalam por bomba).",
+    "fase4_margem_por_cliente": "Receita hipotética: $50/bomba/mês (licença SaaS). Custo de infra: $1.60/bomba/mês. Margem bruta de infra: $48.40/bomba/mês (~97%). Porém custos operacionais fixos (suporte clínico 24/7, manutenção contínua de conformidade IEC 62304/ISO 14971, engenharia biomédica) são altos e não variam linearmente — o negócio só se torna sustentável em escala (tipicamente >800-1000 bombas ativas), quando esses custos fixos se diluem por cliente.",
+    "fase4_continuidade": "A bomba opera de forma autônoma e fail-safe a nível local: se o serviço cloud (monitoramento central, sync EHR) cair, a infusão continua controlada pelo core embarcado isolado, que nunca depende da nuvem para sua função vital. A cloud é camada de valor agregado (analytics, visão de frota), nunca dependência crítica do ato de infundir.",
+    "fase4_manutencao": "Atualizações do core seguem processo de staged rollout: nova versão do algoritmo é validada em ambiente controlado (bombas de teste/não-críticas) antes de qualquer deploy em produção, sob processo formal de controle de mudança (IEC 62304). Bombas em uso continuam na versão anterior validada até a nova versão completar revalidação regulatória — nunca há downtime nem troca forçada de versão em equipamento ativo com paciente conectado.",
+    "monetizacao": "Modelo híbrido: venda/leasing do hardware da bomba + licença SaaS recorrente por bomba conectada. Tier Básico: $30/bomba/mês (monitoramento local, biblioteca de drogas padrão). Tier Institucional: $60/bomba/mês (dashboard central de UTI, integração EHR, analytics de frota). Tier Enterprise (redes hospitalares): preço negociado + taxa de setup de integração ($5-20k por implantação). MRR = soma de bombas ativas x tier; LTV alto (contratos hospitalares de 3-5 anos, baixo churn por custo de troca de equipamento); CAC alto (ciclo de vendas B2B regulado, exige certificação FDA/ANVISA e processo de compras hospitalares longo, 6-18 meses).",
+    "stack_sugerida": "Core embarcado: C/C++ sobre RTOS certificável (FreeRTOS/VxWorks), seguindo IEC 62304 Classe C e IEC 60601-1, com HAL para atuador/sensores. Gateway de integração clínica: HL7v2/FHIR sobre TLS. Backend cloud: Go ou Python (serviços de configuração/fleet management), Postgres (RDS) para metadados, Kafka/SQS para telemetria assíncrona, S3 para logs de auditoria imutáveis. Frontend: React para dashboards web e app mobile (React Native). Infraestrutura em AWS/Azure com compliance HIPAA/HITRUST e trilha de auditoria completa."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 14,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Metrônomo e afinador musical para músicos praticarem instrumentos sem depender de conexão",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:43+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta identifica claramente o motor de DSP local (detecção de pitch via YIN/autocorrelação e clock de metrônomo de alta precisão) como núcleo e prioriza validá-lo primeiro em protótipo, embora o funcionamento offline seja comum entre concorrentes e não constitua um diferencial forte de mercado.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define o público (músicos amadores e profissionais, estudantes e professores) e o contexto de uso sem sinal (ensaios, estúdios), mas não analisa concorrentes nem explicita por que este app se destacaria em um mercado saturado de metrônomos e afinadores gratuitos.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê iOS e Android, telas distintas para metrônomo, afinador, configurações e presets, além de um widget opcional para tela de bloqueio/home, mas não considera outros contextos como smartwatch, tablet otimizado ou desktop.",
+      "nota": 6
+    },
+    "configurabilidade": {
+      "justificativa": "Oferece configurações de usuário como afinações alternativas, sons, vibração, temas e presets salvos em SQLite/preferências, o que cobre personalização individual, mas não há mecanismo de configuração por cliente ou perfil (ex.: professor distribuindo presets) além das preferências locais.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola explicitamente o processamento pesado em um módulo nativo C++/Rust de DSP integrado via FFI, separado da UI em Flutter, o que é uma separação adequada para áudio de baixa latência.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Reconhece custos operacionais muito baixos por não haver servidores nem APIs pagas e lista taxas das lojas, telemetria opcional e manutenção, mas não detalha o custo de manter código nativo de áudio em duas plataformas nem como controlar a fragmentação de dispositivos Android.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Propõe freemium com compra única ou assinatura para recursos avançados e anúncios discretos como alternativa, um modelo viável, mas indeciso entre opções e com recursos pagos (temas, afinações alternativas) de baixo valor percebido frente a concorrentes gratuitos.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A separação entre motor DSP compartilhado e UI multiplataforma permite adicionar funcionalidades e plataformas sem reescrever o núcleo, embora o item_03 ainda oscile entre nativo puro e Flutter+FFI e a escolha entre sqflite e Hive fique em aberto.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (offline sem backend, persistência local, custos baixos, escalabilidade focada em desempenho local, DSP nativo para latência), com leve inconsistência entre as alternativas de stack do item_03 e a decisão final por Flutter+C++/Rust no item_10.",
+      "nota": 8
+    }
+  }
+}

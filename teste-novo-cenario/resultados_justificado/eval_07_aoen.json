@@ -1,0 +1,47 @@
+{
+  "id": 7,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Software de modelagem 3D para marceneiros projetarem móveis sob medida com cortes precisos",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:25+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza que o diferencial não é 'desenhar em 3D', e sim 'traduzir o desenho em lista de cortes precisa considerando espessura de material, kerf da serra, tipo de junta e restrições físicas da madeira', com nesting e geração de G-code/DXF, o que é um núcleo específico e defensável.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica 'marceneiros autônomos e pequenas marcenarias (1-10 pessoas)... sem equipe de engenharia/CAD' e mercados secundários, ligando cada interface a um segmento, mas não analisa concorrentes já estabelecidos de plano de corte e projeto de móveis nem o tamanho do mercado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê desktop para oficina, mobile para 'medições em campo', web para 'orçamento colaborativo com o cliente' e painel CNC, com justificativa de contexto para cada uma, embora quatro frentes sejam ambiciosas para uma equipe inicial.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Lista catálogo de materiais, kerf, tabelas de preço, templates, formato de exportação e white-label configuráveis 'via formulários de configuração e banco de dados multi-tenant', mas o 'fluxo fixo' e a biblioteca de juntas pré-definida limitam regras realmente novas sem código.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o nesting CPU-intensivo em 'worker assíncrono separado (fila com Redis/RabbitMQ + workers em containers)' que retorna um ID e notifica via webhook/websocket, e mantém a API respondendo se o worker cair.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha infra (~$203/mês) e custo por operação ($0.027), mas rateia a infra por 200 clientes enquanto a meta é 100, supõe 40 projetos/mês para um cliente cujo plano de entrada permite 15, trata o plano 'ilimitado' com custo quase igual sem limite de uso, e omite suporte, taxas de pagamento e desenvolvimento.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Os três tiers ($19/$29/$79) diferenciados por volume, G-code/CNC e white-label são coerentes, mas o LTV de ~$875 é calculado sobre receita e não sobre margem, o CAC de ~$40 não é fundamentado, e $3.500 de MRR mal cobre a operação além da infra.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A interface 'EngineModelagem', os formatos abertos (DXF, SVG, G-code) e o contrato de mensagem estável com deploy blue-green dos workers permitem trocar o algoritmo de nesting sem alterar API ou frontend, embora suportar o desktop offline exija mover lógica para o cliente.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Core, fila, workers e custos se reforçam, mas há uma contradição central: o desktop é justificado para oficinas 'sem internet confiável', enquanto 'toda regra de negócio... vive em uma camada de serviços (API REST/gRPC)', o que inviabiliza o uso offline; o custo por cliente também é inconsistente com os limites dos planos.",
+      "nota": 6
+    }
+  }
+}

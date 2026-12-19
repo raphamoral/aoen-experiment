@@ -1,0 +1,97 @@
+{
+  "id": 26,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Plataforma interna de escalas de trabalho para gerenciar turnos de funcionários de fábrica",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:38:48+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do supervisor de fábrica em garantir cobertura de turnos (produção 24/7) -> cadastro de funcionários, habilidades e disponibilidade -> geração automática/assistida de escalas respeitando regras trabalhistas -> publicação e notificação de turnos -> troca de turnos entre funcionários (self-service) -> registro de ponto/presença -> conciliação de horas -> exportação para folha de pagamento -> relatórios de absenteísmo e custo de mão de obra para gestão",
+    "wardley_map": {
+      "autenticacao_sso": "commodity",
+      "notificacoes_sms_push_email": "commodity",
+      "infraestrutura_cloud_banco_dados": "commodity",
+      "integracao_folha_pagamento": "produto",
+      "integracao_relogio_ponto_hris": "produto",
+      "dashboard_administrativo": "sob medida",
+      "app_mobile_troca_de_turno": "sob medida",
+      "motor_de_regras_trabalhistas_e_compliance": "sob medida/gênese",
+      "motor_de_otimizacao_de_escalas_constraint_solver": "gênese"
+    },
+    "build_buy_decisions": {
+      "construir": "Motor de geração/otimização de escalas (constraint solving), motor de regras de compliance trabalhista (CLT, acordos sindicais, limites de hora extra), workflow de troca de turnos e aprovações, dashboard de supervisão - são o diferencial competitivo e exigem lógica de domínio muito específica da fábrica",
+      "comprar": "Autenticação/SSO (Auth0/Cognito), envio de notificações (Twilio/SendGrid), conectores de folha de pagamento (iPaaS tipo Workato ou APIs do ERP), relógio de ponto biométrico (fornecedor de hardware já existente)",
+      "usar_como_commodity": "Banco de dados gerenciado (RDS/Aurora), computação (ECS/Fargate), storage (S3), observabilidade (Datadog/CloudWatch), CDN (CloudFront) - infraestrutura padronizada sem valor competitivo em construir do zero"
+    },
+    "core_domain": "Motor de geração e otimização de escalas com compliance trabalhista embutido - é o que diferencia a plataforma de uma simples planilha e o que justifica investimento de engenharia sob medida, pois erros aqui geram passivo trabalhista e paradas de produção",
+    "bounded_contexts": [
+      {
+        "contexto": "Scheduling (Escalas)",
+        "linguagem_ubiqua": "turno, escala, padrão de turno, cobertura, requisito de habilidade, folga, feriado, publicação de escala"
+      },
+      {
+        "contexto": "Workforce Management (Funcionários)",
+        "linguagem_ubiqua": "funcionário, cargo, habilidade, certificação, disponibilidade, afastamento"
+      },
+      {
+        "contexto": "Time & Attendance (Ponto)",
+        "linguagem_ubiqua": "marcação de ponto, jornada realizada, atraso, falta, hora extra"
+      },
+      {
+        "contexto": "Shift Exchange (Troca de Turnos)",
+        "linguagem_ubiqua": "solicitação de troca, aprovação, elegibilidade para troca, histórico de troca"
+      },
+      {
+        "contexto": "Compliance & Labor Rules",
+        "linguagem_ubiqua": "regra, violação, intervalo mínimo, limite semanal, acordo coletivo"
+      },
+      {
+        "contexto": "Payroll Integration",
+        "linguagem_ubiqua": "período de pagamento, rubrica, exportação de folha, fechamento"
+      },
+      {
+        "contexto": "Notifications",
+        "linguagem_ubiqua": "alerta, lembrete, canal, preferência de notificação"
+      }
+    ],
+    "context_mapping": {
+      "scheduling_workforce": "cliente-fornecedor: Scheduling consome dados de Workforce Management (funcionários, habilidades, disponibilidade) como cliente",
+      "scheduling_compliance": "parceria: Scheduling e Compliance evoluem juntos, pois toda geração de escala precisa validar regras em tempo real",
+      "scheduling_time_attendance": "parceria: ambos compartilham o conceito de turno realizado vs. planejado",
+      "scheduling_payroll": "camada anticorrupção: Payroll Integration traduz o modelo de turno/jornada para o modelo de rubricas do sistema de folha externo, evitando contaminação do domínio",
+      "scheduling_notifications": "X-as-a-Service: Notifications é consumido como serviço genérico, sem acoplamento de domínio",
+      "shift_exchange_scheduling": "cliente-fornecedor: Shift Exchange depende do modelo de escala publicada do Scheduling"
+    },
+    "team_topologies": [
+      "Time de fluxo: Scheduling & Roster (dono do core domain)",
+      "Time de fluxo: Self-Service do Funcionário (troca de turnos, app mobile)",
+      "Subsistema complicado: Compliance & Optimization Engine (regras trabalhistas + solver de otimização)",
+      "Time de plataforma: Infraestrutura, autenticação, notificações, observabilidade, CI/CD",
+      "Time habilitador: Arquitetura/DevEx para apoiar os times de fluxo na adoção de DDD e boas práticas, atuação temporária"
+    ],
+    "cognitive_load": "Scheduling foca apenas na geração/publicação de escalas e delega regras complexas de compliance ao subsistema complicado via API clara; Self-Service isola a lógica de troca de turnos sem precisar entender o solver; o time de plataforma absorve toda complexidade de infraestrutura (deploy, autenticação, mensageria) como serviço self-service via templates e IaC, reduzindo carga dos times de fluxo a consumir APIs documentadas",
+    "interaction_modes": {
+      "scheduling_e_compliance_engine": "colaboração, por serem subsistema complicado interdependente do core domain",
+      "times_de_fluxo_e_plataforma": "X-as-a-Service, plataforma oferece APIs/templates self-service",
+      "time_habilitador_e_times_de_fluxo": "facilitação temporária durante a adoção inicial de DDD e setup de bounded contexts",
+      "scheduling_e_payroll": "X-as-a-Service via camada anticorrupção, desacoplado do ciclo de release de Scheduling"
+    },
+    "flow_optimization": "O fluxo de valor (da necessidade de cobertura até a escala publicada) é otimizado mantendo Scheduling como núcleo autônomo que expõe eventos (escala publicada, turno alterado) consumidos de forma assíncrona por Time & Attendance, Notifications e Payroll. O principal gargalo potencial é o motor de compliance/otimização, por exigir conhecimento especializado (operações, trabalhista) - mitigado isolando-o como subsistema complicado com interface estável e testes de contrato para não travar o time de Scheduling",
+    "independent_streams": "Scheduling e Self-Service de Troca de Turnos evoluem como fluxos de valor independentes por se comunicarem via eventos de domínio (escala publicada) e contratos de API versionados, permitindo deploys e roadmaps separados sem bloqueio mútuo; Payroll Integration muda em ciclo próprio (vinculado ao fornecedor externo) isolado via camada anticorrupção",
+    "interfaces": [
+      "API REST/GraphQL interna para escalas e funcionários",
+      "App mobile (iOS/Android) para troca de turnos e consulta de escala",
+      "Dashboard web administrativo para supervisores/RH",
+      "Webhooks de eventos de domínio (escala publicada, turno trocado)",
+      "Conector/API para sistema de folha de pagamento externo",
+      "Integração SSO/SAML com diretório corporativo (Active Directory)",
+      "Integração com relógio de ponto/leitor biométrico"
+    ],
+    "escalabilidade": "Como é uma plataforma interna (uma ou poucas fábricas, dezenas a poucos milhares de funcionários), a escala é vertical/horizontal simples: containers stateless atrás de load balancer, banco relacional único com réplicas de leitura para relatórios, filas assíncronas (SQS/RabbitMQ) para notificações e integrações de folha. Se evoluir para licenciar a múltiplas fábricas/unidades do grupo, migra para multi-tenant com isolamento lógico por unidade fabril e sharding por tenant se necessário",
+    "custo_infra_estimado": "Compute (ECS Fargate/App Runner): $150/mês, RDS Postgres (db.t3.medium + réplica): $120/mês, Redis cache (ElastiCache): $30/mês, S3 storage: $10/mês, CloudFront CDN: $15/mês, Fila SQS: $5/mês, Notificações (Twilio/SendGrid, uso): $50/mês, Observabilidade (Datadog/CloudWatch): $40/mês. Total estimado: ~$420/mês para uma fábrica de até ~1000 funcionários",
+    "custo_por_cliente": "Por funcionário ativo/mês: notificações (SMS crítico ~5 por mês x $0.0075 + push/email quase gratuitos) = ~$0.04; rateio de infraestrutura fixa ($420/mês ÷ 1000 funcionários) = $0.42; total ≈ $0.46/funcionário/mês. Para uma fábrica com 1000 funcionários: custo operacional total ≈ $460/mês",
+    "monetizacao": "Modelo interno de chargeback: cada unidade fabril é cobrada internamente por funcionário ativo cadastrado na plataforma (ex.: R$2 a R$4/funcionário/mês, cobrindo infraestrutura + manutenção), com tiers por porte de fábrica (Pequena até 200 func., Média até 1000, Grande acima de 1000 com desconto por volume). Caso evolua para produto licenciado a outras unidades do grupo ou mercado externo, métricas relevantes: MRR = soma de (funcionários ativos x tarifa por unidade), CAC baixo pois é adoção corporativa top-down, LTV alto pela natureza de sistema operacional crítico (baixo churn uma vez implantado)",
+    "stack_sugerida": "Backend: Node.js/TypeScript ou Kotlin com arquitetura modular por bounded context; motor de otimização em Python/OR-Tools ou solver dedicado (OptaPlanner/Timefold) isolado como serviço; banco: PostgreSQL (RDS/Aurora); cache/filas: Redis + SQS/RabbitMQ; frontend web: React + TypeScript; mobile: React Native ou Flutter; infra: AWS (ECS Fargate, CloudFront, S3), IaC com Terraform; autenticação: Auth0/Cognito com SAML para AD corporativo; observabilidade: Datadog ou OpenTelemetry + Grafana"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 18,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Gerador de dados fictícios para popular bancos de teste com registros realistas",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:36+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o núcleo como geração via schema YAML/JSON com relacionamentos FK e locais (pt-BR), mas apoia-se em Faker.js/Faker-py como base de providers, o que deixa o diferenciador pouco distinto frente a ferramentas existentes.",
+      "nota": 5
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica claramente desenvolvedores, QA, DevOps/CI e arquitetos de dados, com proposta de valor ligada a evitar dados reais de produção por compliance com LGPD/GDPR, embora sem análise de concorrentes.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê CLI, biblioteca/SDK (npm/pip), API REST para CI, dashboard web e plugins para IDEs/DBeaver/DataGrip, cobrindo bem contextos distintos de uso.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Permite definir campos, tipos, regras e relacionamentos via YAML/JSON e templates salvos no dashboard, oferecendo comportamento configurável sem código, ainda que sem detalhar regras de negócio complexas ou distribuições estatísticas.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa a geração pesada em streaming/batch, worker threads e, no SaaS, filas (SQS/RabbitMQ/Redis) com workers horizontais e containers efêmeros, isolando bem o processamento caro.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Aponta custo baixo no CLI sem infraestrutura e identifica compute, storage temporário e banda no SaaS, propondo serverless/containers efêmeros, mas sem limites, quotas ou estimativas concretas.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Propõe modelo open-core com SaaS por assinatura baseada em linhas geradas/mês ou planos por equipe, templates de domínio (saúde/financeiro) e suporte enterprise, um modelo viável e conhecido.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O caminho de MVP CLI/lib stateless para SaaS com Postgres de metadados e S3 permite evoluir reaproveitando o core, embora a menção opcional a Go para CLI sugira possível reescrita parcial.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As escolhas (core TypeScript compartilhado entre CLI, API e dashboard Next.js, filas para jobs, S3 para exports) se reforçam, com leve inconsistência entre a indecisão Node/Python no item 03 e a escolha de TypeScript e Redis vs SQS/RabbitMQ no item 10.",
+      "nota": 7
+    }
+  }
+}

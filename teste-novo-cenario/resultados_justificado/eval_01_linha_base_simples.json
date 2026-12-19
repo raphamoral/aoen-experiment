@@ -1,0 +1,47 @@
+{
+  "id": 1,
+  "tipo": "jogo digital",
+  "ideia": "Simulador de fazenda medieval onde o jogador gerencia colheitas, clima e comércio local",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:29+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta aponta como núcleo os 'módulos de simulação determinísticos' de clima e economia com oferta/demanda e NPCs comerciantes, o que é um diferencial plausível, mas pouco detalhado e próximo de mecânicas já comuns no gênero.",
+      "nota": 6
+    },
+    "visao_mercado": {
+      "justificativa": "Define o público como 'jogadores casuais e fãs de simuladores de fazenda' com interesse em 'ambientação medieval, gestão de recursos e economia', mas não analisa concorrência nem explica por que alguém trocaria títulos consolidados por este.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê 'Cliente de jogo (PC via Steam)', 'Cliente mobile (iOS/Android)', 'Painel web administrativo' e 'API backend', cobrindo bem os contextos de jogador e de operação.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "O 'painel web administrativo (eventos sazonais, balanceamento de economia)' sugere ajuste de parâmetros sem código, mas a proposta não descreve dados externalizados, arquivos de configuração ou suporte a modding.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "Mantém a simulação no cliente e reserva o servidor para um 'backend stateless atrás de load balancer' com 'cache (Redis)' e 'filas para eventos climáticos globais', separando bem o processamento local do compartilhado.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista 'licenças de engine', 'taxas de publicação nas lojas', hospedagem, CDN e marketing, e condiciona o backend a 'apenas se houver' online, mas não traz estimativas nem mecanismos concretos de controle de custo.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Propõe 'compra única (premium)', 'DLCs temáticos' e cosméticos 'sem afetar gameplay (evitar pay-to-win)', modelo coerente com o gênero, embora a variante mobile 'free-to-play com anúncios' conflite um pouco com a proposta premium.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O plano de 'prototipar o core loop' antes de 'clima, economia e progressão', somado a simulação modular e a um backend opcional, permite crescer por camadas, mas a indecisão entre 'Unity ou Godot' adia uma escolha estrutural cara de reverter.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões se conectam de forma lógica (simulação determinística local, backend opcional, save em SQLite com sincronização em PostgreSQL), mas a ambiguidade de engine e a tensão entre 'mercado compartilhado' e um jogo essencialmente single-player enfraquecem a consistência.",
+      "nota": 7
+    }
+  }
+}

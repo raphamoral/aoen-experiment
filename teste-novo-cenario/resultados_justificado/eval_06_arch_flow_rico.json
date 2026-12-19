@@ -1,0 +1,47 @@
+{
+  "id": 6,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Programa de edição de vídeo voltado para montagem de documentários em múltiplas faixas",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:09+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define no item_04 o 'motor de montagem multi-faixa com sincronização de entrevistas/B-roll e organização documental (transcrição-para-clipe)' como núcleo e o reforça nos itens 02 e 03, embora oscile ao também listar a colaboração em tempo real como diferencial competitivo a construir.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta parte da necessidade do documentarista (item_01) e mira a 'comunidade de documentaristas' via marketing de conteúdo (item_16), mas não analisa concorrentes estabelecidos (Premiere, DaVinci Resolve, Avid, Descript) nem explica por que o público migraria.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "A proposta prevê cliente desktop (C++/Qt ou Electron+Rust), APIs públicas, Plugin SDK e playback de proxies via CDN, mas não define interfaces para outros contextos de uso, como revisão web para produtores e clientes ou logging móvel em campo.",
+      "nota": 5
+    },
+    "configurabilidade": {
+      "justificativa": "A configurabilidade se limita a 'presets de export', a planos com limites distintos e a um 'Plugin SDK' que exige código; não há mecanismo para cada cliente ajustar sem código fluxos, templates de projeto, taxonomias de tags ou regras de organização.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta isola explicitamente render e transcodificação em 'farm de render com autoscaling de GPU (spot instances)', filas Kafka/SQS e um time de subsistema complicado (Rendering/Codec Engine), separando-os da API de edição stateless.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Os itens 14 e 15 detalham custo base (~$1.500-3.000/mês) e unitário (~$3,68/projeto), com controles como spot instances e autoscaling, mas há estimativas frágeis: '1h de timeline, GPU ≈ $0,30' parece baixo, MediaConvert cobra por minuto e não por GB, e o custo dos 500GB/2TB de storage prometidos e do tier Free não foi contabilizado.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "O modelo freemium (Free/Pro $29/Studio $99 por seat/Enterprise), com CAC ~$80 e LTV de $600-900, é viável e coerente com upsell e expansão de seats, embora a margem do Pro com 500GB de storage incluído e a conversão do Free não estejam validadas.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Bounded contexts com linguagem própria, contratos estáveis ('schema do modelo de timeline, eventos de asset'), versionamento de API, arquitetura de plugins e release independente por stream favorecem a evolução sem reescrita, mas o acoplamento forte assumido entre Colaboração e Montagem é um ponto de rigidez.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Mapa de valor, build/buy, contextos, topologias de times e interações se reforçam bem, porém há tensões: 'API de edição stateless' versus cliente desktop com timeline local, MediaConvert no custo versus ffmpeg como commodity, colaboração classificada como gênese incerta mas tratada como diferencial a construir, e o ACL para Billing pouco justificado.",
+      "nota": 7
+    }
+  }
+}

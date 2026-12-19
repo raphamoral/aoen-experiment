@@ -1,0 +1,47 @@
+{
+  "id": 11,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Guia de primeiros socorros ilustrado para uso em trilhas e áreas sem sinal",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:44+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como core a curadoria, estruturação e apresentação de conteúdo de primeiros socorros validado medicamente e ilustrado para consumo rápido sob estresse e offline, e alinha a isso o que construir sob medida versus comprar.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica o usuário (pessoa em trilha ou área remota sem sinal), canais orgânicos em comunidades de trilha e parceiros B2B (ONGs, guias, turismo de aventura), mas não dimensiona o mercado nem analisa concorrentes ou alternativas gratuitas.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê apenas o app mobile Flutter, sem interfaces alternativas como web, versão imprimível, wearable ou painel B2B para gestão de licenças, apesar de haver uma API de busca/triagem consumida pela UI.",
+      "nota": 3
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona conteúdo regional, modo família com múltiplos perfis e licenciamento em lote, mas não prevê configuração por cliente B2B sem código, como pacotes customizados, white-label ou protocolos específicos por organização.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Executa busca e exibição localmente no dispositivo, separa a curadoria do ciclo de release do app e isola a validação clínica num pipeline assíncrono, embora o produto quase não tenha processamento pesado a isolar.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha ~$125/mês de infraestrutura e ~$0,005 por cliente ativo, com delta updates e CDN para controlar custos, mas omite o principal custo recorrente: a validação médica e a produção de ilustrações sob medida.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Combina freemium, pagamento único ou mensal e licenciamento B2B ($500/ano por 100 licenças), mas o LTV de $3-5 é baixo frente ao custo de curadoria clínica, e restringir protocolos avançados de emergência ao tier pago gera risco ético e reputacional.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Pacotes de conteúdo versionados, schema de protocolo médico, contrato de versão estável, delta updates e bounded contexts bem delimitados permitem que conteúdo e app evoluam sem reescrita.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "O core em conteúdo, a premissa offline-first, os bounded contexts, a topologia de times, os custos baixos via CDN e o pipeline assíncrono de validação se reforçam, com a única lacuna sendo o custo da curadoria clínica ausente da conta econômica.",
+      "nota": 8
+    }
+  }
+}

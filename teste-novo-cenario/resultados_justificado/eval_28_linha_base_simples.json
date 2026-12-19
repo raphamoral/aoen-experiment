@@ -1,0 +1,47 @@
+{
+  "id": 28,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Ferramenta interna de biblioteca universitária para controlar empréstimos e reservas de livros",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:11+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta descreve um sistema de gestão de 'catálogo, empréstimos, devoluções, reservas, multas' com stack convencional, sem identificar um núcleo tecnológico diferenciador, o que é aceitável para uma ferramenta interna, mas não atende ao critério.",
+      "nota": 3
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica claramente os usuários (bibliotecários, alunos/professores, coordenação) e a proposta de valor como 'redução de custo operacional (eficiência administrativa, menos perdas de livros, menos trabalho manual)', adequada ao contexto interno, embora sem métricas de impacto.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê 'Painel do bibliotecário', 'Portal do usuário', 'API REST para integração com sistema acadêmico' e 'Tela de relatórios', cobrindo contextos distintos, mas sem considerar interfaces como totem de autoatendimento, leitor de código de barras ou mobile.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona levantar 'regras de empréstimo, prazos, multas, perfis de usuário', mas não explicita que essas regras serão parametrizáveis pelo bibliotecário sem alteração de código.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa 'um job agendado para verificar atrasos e enviar notificações' e cita 'cache em consultas de catálogo se necessário', o que isola as poucas cargas assíncronas existentes, embora não trate relatórios como processamento separado.",
+      "nota": 6
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista custos 'baixos a moderados' de hospedagem, banco, armazenamento e manutenção e oferece a opção de 'infraestrutura própria da universidade', mas não detalha estratégias concretas de controle ou estimativas.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Declara corretamente que 'não há monetização direta' por ser ferramenta institucional e enquadra o valor como economia operacional, o que é coerente, mas não apresenta modelo de justificativa orçamentária ou ROI.",
+      "nota": 5
+    },
+    "evolucao": {
+      "justificativa": "Planeja um MVP 'antes de adicionar reservas e notificações' e exige 'separar bem camadas (API, banco, frontend) para permitir crescimento gradual', o que favorece evolução incremental sem reescrita.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam mutuamente: volume 'previsível e moderado' justifica arquitetura simples, 'banco relacional' sustenta a 'integridade transacional em empréstimos/reservas' e o SSO se alinha à integração com o sistema acadêmico.",
+      "nota": 8
+    }
+  }
+}

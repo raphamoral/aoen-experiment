@@ -1,0 +1,47 @@
+{
+  "id": 18,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Gerador de dados fictícios para popular bancos de teste com registros realistas",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:55+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o núcleo como um motor de geração que respeita constraints, foreign keys, distribuições e regras de negócio (CPF válido, CEP coerente com cidade) mantendo integridade referencial, o que é claro e tecnicamente relevante, mas não explica por que seria superior a alternativas já existentes como Mockaroo, Tonic, Gretel ou Faker com scripts próprios.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Define bem o público inicial (times de backend/QA em SaaS B2B com bancos relacionais complexos) e a dor regulatória (LGPD/GDPR), mas não analisa concorrência, tamanho de mercado nem por que esse nicho pagaria em vez de usar bibliotecas gratuitas.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê CLI, SDK, Dashboard, API e plugins de DB/ORM, cada um ligado a um segmento e ticket específico (item_05), porém cinco interfaces desde o início é um escopo ambicioso para um produto inicial e não há priorização de qual construir primeiro.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Lista oito parâmetros configuráveis (schema, locale, volume, regras por coluna, formato, destino, seed, correlação) e afirma que novo cliente não exige código, mas 'regras de negócio' específicas de domínio dificilmente cabem apenas em regex/range/enum, o que deixa uma lacuna entre a promessa e a capacidade real.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa a geração pesada (>100k registros ou com IA) em workers assíncronos consumindo de fila com job_id, storage e webhook/polling, e usa circuit breaker com fallback para Faker puro, isolando bem tanto o custo quanto as falhas.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha infra fixa (~$140/mês) e custo por operação, mas estima $0.015 de API de IA para 10k registros textuais, valor muito abaixo do realista (10k textos via LLM custariam dólares, não centavos), e o overhead ratelado de $0.50/cliente não fecha com $140 fixos até haver centenas de clientes.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Os tiers Free/Starter $15/Pro $49/Enterprise com PLG via CLI/SDK open-source e métricas LTV:CAC são coerentes, mas as margens de 90%+ dependem da estimativa subestimada de custo de IA, e o open-source gratuito pode canibalizar o Starter sem que isso seja discutido.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Arquitetura hexagonal com adapters para provedores de banco e bibliotecas de geração, workers stateless versionados separadamente e deploy blue-green/rolling permitem trocar Faker por IA ou adicionar dialetos sem tocar na API pública.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Serviços de domínio únicos para todas as interfaces, fila isolando custo variável e tiers atrelados a volume/IA se reforçam bem, mas a subestimação do custo de IA no item_12 enfraquece as conclusões de margem do item_13 e a sustentabilidade do plano Pro.",
+      "nota": 7
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 4,
+  "tipo": "jogo digital",
+  "ideia": "Jogo narrativo de investigação onde o jogador interroga suspeitos em uma cidade noir",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:50+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o 'motor de diálogo investigativo com IA generativa' com suspeitos que mentem, se contradizem sob pressão e reagem a evidências, e afirma explicitamente que o 'interrogatório vivo' é o coração do produto, não a ambientação noir, mas o mecanismo de 'raciocínio de consistência' que garante álibis e segredos coerentes não é detalhado além de uma etapa no fluxo.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica um público primário (fãs de Disco Elysium, Her Story e L.A. Noire em PC/mobile) e um secundário B2B (estúdios indie/educacionais licenciando o motor) e conecta cada canal a um segmento no item_05, embora não traga dimensionamento de mercado nem análise de concorrentes que já usam IA em narrativa.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê mobile touch-first para sessões curtas, desktop/Steam para sessões longas, web sem instalação, console futuro e SDK/API B2B, cada um justificado por contexto de uso, porém a stack com Flutter/React Native, Unity/Godot e React implica três frontends distintos, o que multiplica o custo de manutenção para uma equipe inicial.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Caso, suspeitos, evidências, condições de vitória, tema, idioma, dificuldade e branding white-label são definidos via JSON carregado pelo mesmo motor 'sem alterar código', com um editor de casos para designers de narrativa, faltando apenas mencionar validação de consistência do conteúdo criado.",
+      "nota": 9
+    },
+    "isolamento_processamento": {
+      "justificativa": "As chamadas ao LLM rodam em worker assíncrono separado, consumindo uma fila SQS/Redis e retornando por WebSocket/polling, e o item_14 garante que falhas da IA não derrubam auth, save-game ou loja, embora o salto pela fila possa somar latência a um diálogo que precisa parecer fluido.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura fixa (~$115/mês) e o custo variável (~$0.017/turno, $0.68/caso, $3.40/jogador ativo), mas os mecanismos de controle se resumem a uma meta genérica de 'otimização de custo de IA', sem cache, limites de turnos, rate limiting ou modelos mais baratos para turnos simples.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "O modelo híbrido (mobile por caso ou $9.99/mês, desktop premium $14.99-19.99 com DLCs, B2B $500-2000/mês) tem métricas de CAC/LTV/MRR, porém a assinatura de 'casos ilimitados' e a compra única no desktop expõem a margem a custo de IA recorrente e sem teto (rejogadas, usuários intensos), e o próprio item_13 reconhece margem apertada no F2P.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A interface IDialogueEngine com adaptadores, o worker isolado com deploy rolling, a API única para todos os clientes e o conteúdo via JSON permitem trocar provedor, adicionar casos e novos clientes sem reescrever, embora o fluxo 'fixo' do item_07 possa limitar a evolução para mecânicas não lineares.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Core, isolamento, abstração de provedor e configuração se reforçam bem, mas há inconsistências: o item_13 calcula o custo desktop sobre '1-2 casos' enquanto o item_16 vende '5-8 casos', o F2P com margem apertada convive com um CAC de $1.50, e a stack prevê três frontends para uma operação inicial de $115/mês.",
+      "nota": 7
+    }
+  }
+}

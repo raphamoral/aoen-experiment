@@ -1,0 +1,25 @@
+{
+  "id": 8,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Gerenciador de coleções de selos e moedas com catalogação detalhada e fotos",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:40:52+00:00",
+  "resposta": {
+    "o_que_construir": "Um aplicativo para colecionadores catalogarem selos e moedas com informações detalhadas (ano, país, denominação, série, condição, valor estimado, data de aquisição, proveniência) e múltiplas fotos por item (frente/verso), com busca, filtros, organização em álbuns/coleções e relatórios de valor total.",
+    "como_comecar": "Validar o escopo com poucos usuários reais (grupos de colecionadores), definir o modelo de dados (item, coleção, categoria, foto, atributo customizado) e construir um MVP web responsivo com CRUD de itens, upload de fotos e busca básica antes de investir em apps nativos ou recursos avançados.",
+    "tecnologias": "Frontend web em React ou Vue; app mobile em React Native ou Flutter para facilitar fotos via câmera; backend em Node.js (NestJS) ou Python (Django/FastAPI); armazenamento de imagens em serviço de object storage (S3 ou equivalente) com CDN; processamento de imagem (thumbnails, compressão) via biblioteca como sharp ou Pillow.",
+    "banco_dados": "PostgreSQL como banco relacional principal para itens, coleções e metadados (boa flexibilidade com JSONB para atributos customizados por tipo de item); arquivos de imagem ficam em object storage, com apenas a URL/referência salva no banco; cache leve com Redis para buscas e listas frequentes.",
+    "interfaces": [
+      "Aplicativo web responsivo (dashboard de coleções, catalogação, relatórios)",
+      "Aplicativo mobile (captura de fotos, catalogação rápida, consulta offline parcial)",
+      "API REST/GraphQL para integrações futuras (exportação, marketplaces, avaliação de preços)"
+    ],
+    "usuarios": "Colecionadores amadores e profissionais de selos e moedas, numismatas, filatelistas, pequenos negociantes que precisam de inventário organizado, e possivelmente clubes/associações de colecionismo.",
+    "escalabilidade": "Arquitetura inicial monolítica modular (fácil manutenção para equipe pequena), com separação clara de domínios (catálogo, usuários, mídia) permitindo extrair serviços (ex: processamento de imagem, busca) se o volume crescer; uso de object storage e CDN desde o início evita gargalo de armazenamento; índices e busca full-text no Postgres (ou Elasticsearch/Meilisearch se a base crescer muito).",
+    "custos": "Principais custos operacionais: hospedagem do backend, banco de dados gerenciado, armazenamento e banda de imagens (maior custo variável, pois fotos em alta resolução escalam com uso), e eventualmente serviços de avaliação de preços externos (APIs de catálogos numismáticos/filatélicos). Compressão e limites de tamanho/quantidade de foto por plano ajudam a controlar custo.",
+    "monetizacao": "Modelo freemium: plano gratuito com limite de itens/fotos; planos pagos (assinatura mensal/anual) com itens ilimitados, backups, relatórios avançados de valor da coleção, exportação em PDF/CSV e sincronização multi-dispositivo; possível receita adicional via parcerias com catálogos de avaliação (Scott, Krause) ou marketplaces de venda/troca entre colecionadores.",
+    "stack_sugerida": "Backend: Node.js + NestJS (ou Python + Django) com PostgreSQL e Redis; Armazenamento: S3-compatível + CDN; Frontend web: React + TypeScript; Mobile: React Native; Infraestrutura: Docker + CI/CD, hospedado em provedor cloud (AWS/GCP) com escala gerenciada."
+  }
+}

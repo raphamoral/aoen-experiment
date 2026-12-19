@@ -1,0 +1,47 @@
+{
+  "id": 14,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Metrônomo e afinador musical para músicos praticarem instrumentos sem depender de conexão",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:16+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um motor DSP 100% offline com detecção de pitch via FFT/autocorrelação/YIN e pulso de baixa latência, o que está bem delimitado tecnicamente, mas metrônomo e afinador offline são funcionalidades comoditizadas e a proposta não aponta o que tornaria esse motor superior aos concorrentes já existentes.",
+      "nota": 6
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica músicos independentes em contextos sem wifi (ensaios, estúdios, deslocamento) como B2C inicial e expansão B2B2C para escolas, com proposta de valor clara de independência de conexão, embora não analise concorrência nem tamanho de mercado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê mobile nativo, PWA offline, desktop via Tauri e widget white-label embarcável, e o item_05 justifica cada um por segmento de mercado e contexto de uso distintos.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista parâmetros configuráveis relevantes (frequência de referência, temperamento, instrumento, branding, notação, limites por tier) e define onboarding B2B via painel com JSON de configuração consumido pelo app/widget sem novo deploy.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o DSP em AudioWorklet ou thread nativa de alta prioridade separada da UI e coloca sync/analytics em microserviço assíncrono que nunca bloqueia o uso offline, o que é adequado ao fato de o processamento pesado estar no dispositivo.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha infra mínima de ~$50-80/mês e custo marginal de ~$0.001-0.002/usuário por empurrar o processamento para o cliente, mas omite custos relevantes como taxas de app store (15-30%), contas de desenvolvedor, assinatura de código desktop e o custo de manter quatro plataformas.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Define freemium com anúncios, premium a $3.99-4.99/mês e B2B de $49-199/escola, mas as premissas de CAC <$2 e retenção de 8-10 meses são otimistas para apps utilitários, e a margem de 99,9% ignora a comissão das lojas.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A abstração da engine de áudio por plataforma e do algoritmo de pitch atrás da Service Layer permite trocar autocorrelação por YIN ou a lib nativa sem alterar UI nem backend.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A premissa offline-first sustenta de forma consistente custo, resiliência e isolamento, porém há tensões não resolvidas: anúncios no tier gratuito e dashboard de progresso B2B dependem de conectividade, a aplicação de limites por tier offline não é explicada, e não fica claro como o core C++/WASM é compartilhado com o React Native/Flutter.",
+      "nota": 7
+    }
+  }
+}

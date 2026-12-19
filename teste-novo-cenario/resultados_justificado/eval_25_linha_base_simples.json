@@ -1,0 +1,47 @@
+{
+  "id": 25,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de controle de estoque hospitalar para rastrear medicamentos e materiais cirúrgicos",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:55+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta descreve rastreabilidade por lote/validade/setor/paciente, leitura de código de barras/RFID e logs de auditoria imutáveis para compliance ANVISA, mas isso compõe um conjunto de funcionalidades esperadas do domínio, sem destacar um núcleo tecnológico que diferencie claramente o produto de concorrentes.",
+      "nota": 5
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica bem os usuários (farmacêuticos, técnicos de almoxarifado, enfermeiros, gestores, auditores) e o contexto regulatório (ANVISA/LGPD), porém não articula explicitamente a proposta de valor frente a concorrentes nem o tamanho/segmento do mercado hospitalar.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê web app administrativo, app mobile/tablet para leitura no centro cirúrgico, dashboard de indicadores, painel de alertas e API REST/GraphQL para HIS/ERP, cobrindo de forma clara diferentes contextos de uso.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona apenas planos diferenciados por módulos e particionamento por hospital/unidade, sem prever parametrização por cliente sem código (ex.: regras de estoque mínimo, fluxos de aprovação ou alertas configuráveis).",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa estoque, movimentação e relatórios em módulos/microsserviços e usa filas (RabbitMQ/Kafka) para desacoplar eventos de alta frequência, embora não isole explicitamente a geração de relatórios pesados (ex.: réplica de leitura ou data warehouse).",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista custos de infraestrutura, hardware RFID, manutenção, conformidade e treinamento, mas não propõe estratégias concretas para controlá-los, e a adoção de Kubernetes e possíveis microsserviços no início pode elevar custos operacionais.",
+      "nota": 5
+    },
+    "monetizacao": {
+      "justificativa": "Define SaaS por hospital/unidade ou por leitos, com planos por volume e módulos adicionais (integração ERP, relatórios avançados, suporte dedicado) e alternativa de contrato corporativo para redes, um modelo viável e aderente ao setor.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A estratégia de MVP com cadastro, entrada/saída e alertas antes de integrações, arquitetura modular, API para HIS/ERP e mensageria permite evoluir incrementalmente sem reescrita, embora a indefinição entre NestJS e Spring Boot e entre monólito modular e microsserviços deixe pontos em aberto.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "PostgreSQL com ACID, auditoria append-only, filas para movimentações e interfaces mobile com leitura de código de barras se reforçam em torno da rastreabilidade, mas há inconsistências menores como hesitar entre RabbitMQ/Kafka e NestJS/Spring Boot e sugerir Redis para filas junto a RabbitMQ.",
+      "nota": 7
+    }
+  }
+}

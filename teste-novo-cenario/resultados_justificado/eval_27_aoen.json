@@ -1,0 +1,47 @@
+{
+  "id": 27,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de gestão de frota interno para monitorar manutenção e rotas de caminhões",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:44+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define claramente o motor de correlação telemetria-manutenção (GPS, odômetro, horímetro + histórico de oficina → alertas preditivos e ordem de serviço com rota ajustada) como núcleo, mas não diz qual modelo ou regra de desgaste será usado nem com quais dados ele será treinado ou calibrado.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Cita como público a própria empresa (redução de downtime) e, depois, transportadoras, distribuidoras e construtoras com frota própria, mas não quantifica o ganho esperado (ex.: custo de um caminhão parado) nem diz o que a diferencia de soluções de telemetria já existentes.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê cinco interfaces (painel do gestor, app offline-first do motorista, tablet da oficina, API/webhook para ERP e dashboard executivo), cada uma justificada por um perfil e contexto de uso distintos.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista parâmetros configuráveis concretos (intervalos por modelo, limites de alerta, adaptador por filial, hierarquia, restrições de rota, layout de relatórios) e onboarding de filial ou empresa 'sem escrever ou alterar código', mas não diz como as regras preditivas serão configuradas além de limites simples nem como serão versionadas.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Coloca predição e otimização de rota em um worker assíncrono que consome a fila SQS/RabbitMQ, com escala horizontal independente e DLQ, separado do CRUD, da autenticação e dos dashboards.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura (~$150/mês) e o custo por evento e por veículo (~$2,60), mas os números se contradizem (50 veículos × $2,60 ≈ $130 só de processamento, contra $45 de worker+SQS no total base), o custo de SQS por evento parece superestimado e não há estratégias de controle como agregação ou batch de eventos.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Propõe chargeback interno de $4-5/veículo e planos B2B Starter/Business/Enterprise com métricas de MRR, CAC, LTV e meta LTV:CAC ≥ 3:1, mas o cálculo de margem usa um plano 'Standard' de $8 que não aparece na tabela de planos, e o Starter a $6 teria margem bem menor que os 48% citados.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Adaptadores de telemetria atrás de uma interface comum, contrato de mensagens com schema versionado e deploy azul-verde do worker permitem trocar o provedor de rastreamento ou o modelo preditivo sem parar a API nem a ingestão.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões de fila, worker isolado, camada central de regras e adaptadores se reforçam e sustentam a resiliência descrita no item 14, mas há inconsistências entre os itens: troca de provedor atribuída ao worker no item 15 e à camada de ingestão no item 3, custos que não fecham e preço de plano divergente.",
+      "nota": 7
+    }
+  }
+}

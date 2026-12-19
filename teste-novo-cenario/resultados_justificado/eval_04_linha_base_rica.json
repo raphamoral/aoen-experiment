@@ -1,0 +1,47 @@
+{
+  "id": 4,
+  "tipo": "jogo digital",
+  "ideia": "Jogo narrativo de investigação onde o jogador interroga suspeitos em uma cidade noir",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:39+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege o Motor de Diálogo e Grafo Narrativo como componente central, por gerenciar ramificações, conhecimento do jogador e consequências causais, e o complementa com um Motor de Regras de contradições e evidências; porém delega boa parte do núcleo a ferramentas prontas (Ink/Yarn Spinner), o que dilui o caráter proprietário do diferencial.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Define público de 16-45 anos fã de visual novels e mistério, com referências concretas (Disco Elysium, L.A. Noire, Obra Dinn), sessões de 30-90 minutos e perfis casual e completionist, e liga isso à proposta de rejogabilidade com múltiplos finais.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê builds para PC, console e mobile com input abstraído, além de interfaces distintas para escritores (ferramenta de autoria), designers (dashboards de telemetria) e jogadores (diálogo, inventário e quadro de investigação), embora não detalhe adaptações de UX específicas para mobile.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "Permite alterar conteúdo narrativo via Ink/Yarn e JSON validado sem tocar no código, com locale carregado em runtime e presets de qualidade automáticos, mas não há configuração por cliente propriamente dita nem parâmetros de gameplay ajustáveis remotamente (feature flags, remote config).",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "Desloca o pesado para fora do runtime: compressão de áudio, baking de iluminação e validação exaustiva de caminhos narrativos ficam no CI, e a agregação de telemetria roda em batch diário via Glue/Lambda, enquanto a telemetria nunca bloqueia o gameplay.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos mensais por componente (~$105-220 para até 50 mil MAU) e custo unitário por jogador (~$0.03/mês), concluindo corretamente que o custo dominante é o de conteúdo; as estimativas unitárias de DynamoDB estão infladas e não há mecanismos explícitos de controle (limites, amostragem de telemetria, alarmes de orçamento).",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Adota venda premium de $19.99-24.99 com DLCs de capítulos de $4.99-9.99, sem microtransações, e apresenta CAC, LTV e break-even de 15-20 mil cópias, mas ignora a comissão de ~30% das lojas no cálculo e usa a frase confusa \"receita recorrente mínima via custos de infra baixíssimos\".",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "O desacoplamento entre engine, conteúdo e apresentação, os DLCs via patches de conteúdo sem recompilar, o CI que valida grafos e o versionamento semântico favorecem a evolução, ainda que o item 06 coloque o conteúdo \"versionado no build\" (ScriptableObjects), o que tensiona a promessa de patches puramente de dados.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Fluxo, módulos, contratos, resiliência offline-first e stack se reforçam mutuamente em torno do motor narrativo e do caráter single-player, mas o backend em nuvem relativamente elaborado (SQS, Kinesis, Glue, GraphQL) é desproporcional a um jogo premium offline, e o Motor de Regras aparece no fluxo sem correspondência explícita na lista de módulos.",
+      "nota": 8
+    }
+  }
+}

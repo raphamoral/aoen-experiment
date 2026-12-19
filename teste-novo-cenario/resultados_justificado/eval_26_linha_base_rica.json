@@ -1,0 +1,47 @@
+{
+  "id": 26,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Plataforma interna de escalas de trabalho para gerenciar turnos de funcionários de fábrica",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:50+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta identifica o Motor de Escalas como núcleo, validando cobertura mínima, descanso obrigatório, limites de hora extra e conflitos, com justificativa ligada a risco trabalhista e paradas de linha, embora seja mais um núcleo de regras de negócio do que um diferencial tecnológico único (o constraint solver de otimização aparece apenas no item 09).",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Descreve bem os públicos (supervisores, funcionários de chão de fábrica via celular, RH com foco em CLT, diretoria com indicadores) e o problema das planilhas manuais, mas a proposta de valor quantificada (economia de 5-10% da folha) é apenas estimada, sem base.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê app móvel para funcionários (com atenção ao Android predominante), painel web para gestores, painel web para RH, API para ERP/folha e notificações por push/SMS/e-mail, cada um alinhado a um contexto de uso distinto.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Define uma tabela de Configuracao por unidade fabril (tenant) para regras de cobertura, número de turnos, horas extras e feriados regionais, além de RegraCobertura e feature flags por planta, mas não detalha como gestores editam regras legais complexas sem código.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola a geração otimizada de escalas em job assíncrono com worker dedicado e constraint solver fora do caminho crítico, além de relatórios mensais em batch noturno e tabelas analíticas materializadas separadas.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha o custo base por componente (~$290/mês para até 10 unidades) e o custo marginal por unidade (~$8/mês), porém trata pouco de mecanismos ativos de controle, como limites de SMS ou autoscaling com teto, e Kubernetes pode destoar do orçamento enxuto.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Reconhece corretamente que é plataforma interna, com valor medido por redução de custo operacional, e propõe um SaaS B2B hipotético por unidade fabril com planos e LTV, mas a economia de 5-10% não é fundamentada e o cenário de licenciamento é especulativo.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Prevê versionamento de API com depreciação gradual, migrações via Flyway/Alembic em CI/CD com testes de regras críticas, feature flags por planta, eventos assíncronos desacoplando consumidores e particionamento futuro por região/tenant.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (Motor central → PostgreSQL transacional → eventos para Notificações/Relatórios → tenant por planta → workers escaláveis), com pequenas tensões como a 'réplica para failover' cuja falha leva a 'somente leitura' (contraditório) e o cache local que ignora ajustes recentes.",
+      "nota": 8
+    }
+  }
+}

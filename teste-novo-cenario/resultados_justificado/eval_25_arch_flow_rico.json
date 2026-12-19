@@ -1,0 +1,47 @@
+{
+  "id": 25,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de controle de estoque hospitalar para rastrear medicamentos e materiais cirúrgicos",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:56+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza o motor de cadeia de custódia de substâncias controladas e de rastreabilidade de lote/validade como núcleo a construir, justificado por compliance ANVISA e segurança do paciente (item_03 e item_04), embora a previsão de demanda com ML, classificada como gênese, não seja retomada como parte do núcleo.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta parte de dores concretas do hospital (ruptura, vencimento, desvio de controlados, auditoria) e segmenta planos Starter/Professional/Enterprise, mas não dimensiona o mercado nem analisa concorrentes ou ERPs hospitalares que já oferecem módulos de estoque.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "O item_12 lista API REST/FHIR, dashboard web, app mobile para enfermagem/farmácia, leitor de código de barras/RFID, integração HL7 com EHR, EDI com fornecedores e API de BI, cada uma ligada a um contexto de uso distinto.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Apenas feature flags por hospital e planos com funcionalidades diferentes são citados (item_11, item_16), sem prever configuração sem código de regras de ponto de reposição, fluxos de aprovação, alertas de validade ou mapeamentos HL7 por cliente.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "Relatórios ficam em réplicas de leitura, a integração com EHR legado usa filas com buffer e retry, e a escrita de auditoria fica isolada no contexto de Compliance (item_10, item_13), mas a previsão de demanda com ML, que tende a ser a carga mais pesada, não tem isolamento definido.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Há estimativa de infraestrutura (~$415/mês) e custo unitário por movimentação ($0,0035) com overhead de integração (item_14, item_15), porém os valores parecem subestimados (MSK gerenciado custa bem mais que $80/mês) e não há mecanismos de controle de custo como limites por tenant ou autoscaling com teto.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O modelo SaaS por unidade com três planos e foco em upsell é plausível (item_16), mas o LTV de R$84.000 ignora margem bruta e contradiz o churn de 2%/mês (que implicaria ~50 meses de vida), e o CAC de R$6.000 é otimista para vendas B2B longas em saúde.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Database per service, eventos de domínio versionados, contratos versionados, camadas anticorrupção para EHR e fornecedores e multi-tenant lógico (item_06, item_11, item_13) permitem evoluir e incorporar clientes sem reescrever.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "O fluxo de valor, os contextos, os times e o padrão de eventos se reforçam em geral, mas existem inconsistências: o time 'Estoque & Materiais Cirúrgicos' assume dois contextos apesar da regra de 'no máximo um' (item_07 vs item_08); Expiration & Quality e a previsão por ML ficam sem time dono; a escolha entre Kafka e RabbitMQ não é feita; e a premissa de churn não bate com o LTV.",
+      "nota": 6
+    }
+  }
+}

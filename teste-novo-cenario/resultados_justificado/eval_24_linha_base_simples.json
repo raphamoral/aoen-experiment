@@ -1,0 +1,47 @@
+{
+  "id": 24,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema de controle embarcado em colheitadeira agrícola que otimiza velocidade de corte",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:27+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o loop de controle em tempo real (sensores de carga, perda de grãos, umidade e torque -> algoritmo PID/fuzzy/ML embarcado -> atuadores) para otimizar a velocidade de corte, mas não explica o que torna esse algoritmo superior às soluções de automação já oferecidas pelos OEMs.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica operadores, gestores de frota, equipes de manutenção e engenheiros de agricultura de precisão, além dos canais OEM e retrofit, mas não quantifica o ganho de eficiência ou a redução de perdas que formaria a proposta de valor.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê HMI touchscreen na cabine, interface CAN/ISOBUS com outras ECUs, API/telemetria para um dashboard web/mobile e porta de diagnóstico para manutenção, cobrindo contextos de uso distintos.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona atualização OTA de parâmetros/algoritmos e firmware modular reutilizável entre modelos, mas não descreve perfis configuráveis por cliente, cultura ou operador sem alteração de código.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa o controle em tempo real no RTOS embarcado do processamento analítico e do fine-tuning de modelos na nuvem com TimescaleDB, usando buffer local e sincronização oportunista, o que isola bem as cargas pesadas.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista custos de sensores robustos, controladores certificados, dados via satélite, calibração e certificação ISO 25119, mas não propõe estratégias concretas para controlá-los além da sincronização periódica.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Combina venda de hardware para OEMs ou como kit de retrofit com assinatura SaaS para analytics e atualizações de algoritmos, um modelo híbrido viável e comum no setor.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A arquitetura modular, a atualização OTA, a padronização via ISOBUS e o uso de dados agregados da frota para refinar os modelos permitem evoluir sem reescrever o sistema.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As escolhas de C/C++ com RTOS, CAN/ISOBUS, armazenamento local com MQTT para a nuvem e dashboard React se conectam de forma consistente ao objetivo de controle embarcado com analytics de frota e ao modelo de hardware com SaaS.",
+      "nota": 8
+    }
+  }
+}

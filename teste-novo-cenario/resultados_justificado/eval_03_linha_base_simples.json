@@ -1,0 +1,47 @@
+{
+  "id": 3,
+  "tipo": "jogo digital",
+  "ideia": "Estratégia por turnos ambientada em guerras navais do século dezoito com frotas customizáveis",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:02+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta cita como núcleo o 'sistema de criação e customização de frotas' e o combate tático com 'vento/clima', mas não define uma tecnologia diferenciadora (ex.: motor de regras determinístico, simulação de vento) e apresenta uma stack genérica de 'Unity ou Godot' com 'Node.js ou Go'.",
+      "nota": 5
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica 'jogadores casuais e competitivos de estratégia/tática, fãs de temática naval histórica' e fãs de tabuleiro digital, mas não traz tamanho de nicho, concorrentes nem uma proposta de valor que conecte a profundidade de customização à expectativa de cada perfil, e o público casual e o competitivo puxam em direções diferentes.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê 'cliente desktop', 'cliente mobile', 'painel web de gerenciamento de conta e loja', API REST/WebSocket e 'painel administrativo interno (moderação, economia, métricas)', cobrindo bem os contextos de jogador, operação e integração.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "A configurabilidade aparece só como customização de frota pelo jogador e um painel administrativo de 'economia', sem prever regras, balanceamento, eventos ou parâmetros de navios guiados por dados ou configuração remota sem deploy.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "Propõe 'servidores de partida stateless' e 'separação de serviços (autenticação, partidas, economia)' com estado efêmero em Redis, isolando a lógica de partidas, embora não trate processamento assíncrono (ranking, replays, analytics) separadamente.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista os custos de 'compute para sessões de partida, banco de dados gerenciado', CDN, 'taxas das app stores' e moderação, mas não propõe como controlá-los, e o Kubernetes previsto desde cedo é caro para um jogo por turnos, que demanda pouca infraestrutura.",
+      "nota": 5
+    },
+    "monetizacao": {
+      "justificativa": "Define cosméticos, 'passe de temporada', 'expansões de campanha histórica' e o compromisso de 'evitar pay-to-win', o que é viável, embora oscile entre 'free-to-play' e 'compra do jogo base' sem decidir o modelo.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "O roadmap com 'protótipo jogável single-player' antes de investir em multiplayer e a separação de serviços favorecem a evolução, mas não diz se a lógica de regras será compartilhada entre cliente e servidor, o que pode forçar uma reescrita na transição para multiplayer autoritativo.",
+      "nota": 6
+    },
+    "coerencia": {
+      "justificativa": "PostgreSQL + Redis + WebSockets formam uma base coerente, mas o 'escalonamento horizontal via Kubernetes' e o 'matchmaking distribuído' parecem superdimensionados para um protótipo single-player, e 'sincronização em tempo real por turno' é pouco precisa para um jogo por turnos.",
+      "nota": 6
+    }
+  }
+}

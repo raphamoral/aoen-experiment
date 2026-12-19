@@ -1,0 +1,26 @@
+{
+  "id": 21,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema embarcado de semáforo urbano que ajusta tempos conforme fluxo de veículos",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:37:36+00:00",
+  "resposta": {
+    "o_que_construir": "Sistema embarcado de controle de semáforo urbano com sensores de fluxo veicular (indutivos, câmeras ou radar) que calcula dinamicamente os tempos de abertura/fechamento dos sinais, com fallback para timing fixo em caso de falha e conectividade para monitoramento central da prefeitura.",
+    "como_comecar": "Prototipar com um microcontrolador (ex: ESP32) controlando LEDs do semáforo e um sensor único (indutivo ou ultrassônico) em bancada, validando a lógica de ajuste de tempo antes de partir para múltiplos cruzamentos e integração com central.",
+    "tecnologias": "Microcontrolador de baixo consumo (ESP32/STM32) para controle local em tempo real, sensores de fluxo (laços indutivos, radar Doppler ou câmera com visão computacional embarcada), comunicação sem fio (LoRaWAN, NB-IoT ou 4G/5G) para telemetria, RTOS (FreeRTOS) para garantir determinismo e segurança no chaveamento dos sinais.",
+    "banco_dados": "Dados brutos de sensores ficam em buffer local (memória flash) para operação offline; dados agregados (contagem de veículos, tempos aplicados, falhas) são enviados periodicamente a um banco de séries temporais (InfluxDB/TimescaleDB) na nuvem/central municipal, com backup em PostgreSQL para configurações e histórico de auditoria.",
+    "interfaces": [
+      "Painel físico de manutenção no gabinete do semáforo (chave manual/modo de emergência)",
+      "Dashboard web para operadores de trânsito monitorarem cruzamentos em tempo real",
+      "API REST/MQTT para integração com central de controle de tráfego (CTTU/órgãos municipais)",
+      "App ou painel para equipes de manutenção reportarem falhas em campo"
+    ],
+    "usuarios": "Órgãos municipais de trânsito (operadores da central), equipes técnicas de manutenção, e indiretamente motoristas e pedestres que se beneficiam do fluxo otimizado.",
+    "escalabilidade": "Sim: arquitetura distribuída onde cada semáforo processa sua lógica localmente (edge computing) e só envia dados agregados à central, evitando sobrecarga de rede; a central escala horizontalmente para suportar milhares de cruzamentos usando filas de mensagens (MQTT broker) e armazenamento particionado por região/cidade.",
+    "custos": "Sim: custos de hardware (sensores, controladores, gabinetes resistentes a intempéries), conectividade (dados móveis/LoRaWAN), manutenção em campo, energia elétrica, e infraestrutura de nuvem para a central de monitoramento; projeto de longa duração exige orçamento de manutenção preventiva.",
+    "monetizacao": "Modelo B2G (venda/licenciamento para prefeituras e órgãos de trânsito), contratos de manutenção recorrente (SaaS de monitoramento e analytics de tráfego), e possível venda de dados agregados anonimizados de fluxo viário para estudos urbanos ou integração com apps de navegação.",
+    "stack_sugerida": "Firmware: C/C++ com FreeRTOS em ESP32/STM32; Comunicação: MQTT sobre LoRaWAN/NB-IoT; Backend central: Node.js ou Python (FastAPI) recebendo dados via MQTT broker (Mosquitto/EMQX); Banco de dados: TimescaleDB (séries temporais) + PostgreSQL (configurações); Dashboard: React ou Vue com visualização em tempo real (WebSocket); Infraestrutura: Docker + Kubernetes para a central, hospedado em nuvem (AWS/Azure) ou datacenter municipal."
+  }
+}

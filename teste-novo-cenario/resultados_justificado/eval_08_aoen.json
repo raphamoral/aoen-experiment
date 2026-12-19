@@ -1,0 +1,47 @@
+{
+  "id": 8,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Gerenciador de coleções de selos e moedas com catalogação detalhada e fotos",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:22+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um 'motor de catalogação estruturada com identificação assistida por IA' que faz matching contra Scott/Yvert/Michel/Krause/Numista e preenche metadados e valor de mercado, e explicita que sem ele o produto 'vira apenas uma planilha com fotos', embora não trate o licenciamento desses catálogos proprietários, que é decisivo para o diferencial ser viável.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Segmenta amadores, avançados/profissionais, dealers e clubes/associações e associa cada um a uma necessidade concreta (organização, proveniência e valor, inventário sincronizado, gestão coletiva), mas não dimensiona o tamanho desses mercados nem analisa concorrentes como Colnect ou Numista.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê app mobile para captura em feiras, web para catalogação densa e seguro, API/marketplaces (eBay, HipStamp, Delcampe) para dealers e portal white-label para clubes, e justifica cada interface pelo mercado que ela abre, todas como 'clientes finos' de um Service Layer único.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista oito eixos configuráveis (tipo de coleção, catálogo, moeda, idioma, escala de grade, campos customizados, branding, privacidade) e afirma que o onboarding é 'apenas preencher um formulário' sem código novo, mas não detalha como templates e campos customizados são modelados no PostgreSQL nem como é feita a validação de regras por tipo de item.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola a IA em workers assíncronos orquestrados por SQS/RabbitMQ, com autoscaling e burst de GPU, e garante que 'o CRUD de coleção nunca depende do worker', mas não cobre dead-letter queue, idempotência nem limites de retry para jobs com falha recorrente.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura base (~$232/mês) e o custo por foto (~$0.033), incluindo custo por perfil e o reconhecimento de que Pro e Dealer têm margem apertada, mas omite o custo do tier Free, o licenciamento de dados de catálogo e de preços de mercado, e não reconcilia a 'infra rateada' com a base de usuários necessária para cobrir os $232.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Estrutura um freemium em 4 tiers ($0/$4.99/$12.99/$39.99) com caps de uso, cobrança por excedente e estimativas de CAC ~$15, churn 4% e LTV coerentes com as margens calculadas, mas o tier Dealer, com margem de ~12,5%, ainda agrega multi-usuário, marketplaces e white-label para clubes, o que subprecifica o segmento institucional que a própria proposta trata como mercado separado.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Adapters abstratos para provedor de IA e fontes de catálogo permitem migrar de Google Vision para um modelo PyTorch custom ou adicionar catálogos 'sem alterar o pipeline fixo', e o Service Layer central permite uma 5ª interface sem tocar a lógica, embora a promessa de troca 'sem downtime' não seja sustentada por nenhuma estratégia de versionamento ou migração descrita.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "O núcleo de IA justifica o isolamento em workers, os adapters, o custo por foto e os caps de uso no pricing, e as interfaces se ligam aos segmentos de mercado; as falhas de coerência são pontuais: o problema de margem é diagnosticado mas não resolvido nos preços, o white-label aparece tanto como portal próprio quanto embutido no Dealer, e há uma fonte de catálogo não identificada ('Yamaa').",
+      "nota": 8
+    }
+  }
+}

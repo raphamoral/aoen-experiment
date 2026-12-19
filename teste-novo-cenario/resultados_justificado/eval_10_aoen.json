@@ -1,0 +1,47 @@
+{
+  "id": 10,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Dicionário de línguas indígenas brasileiras com pronúncia em áudio e tradução offline",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:09+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o núcleo como o 'corpus linguístico validado (entradas lexicais + transcrição fonética + gravações de falantes nativos)' e o pipeline de empacotamento offline, mas não descreve como o corpus é coletado, validado e curado com as comunidades, e cita 'entrada (termo/áudio de busca)' sem prever nenhum componente de reconhecimento de fala.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Segmenta bem comunidades em 'áreas sem internet', pesquisadores e instituições como FUNAI e museus, mas ignora a soberania de dados e o consentimento das comunidades sobre o próprio patrimônio linguístico, e não avalia o baixo poder de compra do segmento (1).",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê mobile offline-first, web, API/SDK, quiosque e desktop de campo, e liga cada uma a um mercado específico ('Desktop abre o mercado de linguistas fazendo trabalho de campo'); a única falha é o quiosque consumir 'em tempo real', o que o torna frágil em museus com conectividade instável.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista parâmetros concretos (língua/dialeto, idioma de destino, escopo do pacote, locutor, white-label, nível de acesso, frequência de sync) e afirma que onboarding é 'criar um registro de configuração... Nenhuma linha de código nova', embora não diga como dialetos novos ou permissões culturais por comunidade entram nesse modelo.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa o processamento de áudio e o compilador de pacotes em 'workers assíncronos atrás de uma fila' com degradação graciosa, mas o item 14 diz que a API 'lê apenas pacotes já compilados e cacheados em CDN', o que conflita com o fuzzy match e as variantes dialetais em tempo real descritos nos itens 6 e 7, que dependem do banco.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura (~$125/mês) e o custo unitário por download e por consulta, mas as contas não fecham: 5.000 usuários baixando um pacote de ~150MB geram bem mais de 750GB contra os '200GB/mês' estimados, o custo de 'transferência via CDN' ignora que a Cloudflare praticamente não cobra egress, e o custo humano de gravar e validar o corpus está ausente.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O modelo híbrido de freemium, licenciamento B2B de $200-500/mês e grants (FUNAI, Ministério da Cultura) é plausível, e os grants são o pilar mais realista; porém 'anúncios' num app offline-first quase não geram receita, cobrar premium de comunidades indígenas pelo acesso às próprias línguas é ética e comercialmente frágil, e a conversão acima de 5% e a 'retenção ~8 meses' não têm base.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A interface 'AudioProvider', o léxico em 'formato aberto (SQLite/JSON versionado)' e os módulos isolados por contrato permitem trocar o storage, a engine de áudio ou incluir TTS futuro 'sem tocar na API de busca'.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Offline-first, pacotes compilados por configuração, workers isolados e CDN se reforçam mutuamente, mas há inconsistências entre o servimento 'em tempo real' e a 'leitura apenas de pacotes compilados', entre a banda estimada e o volume de downloads, e entre a promessa de revitalização comunitária e o paywall/anúncios no B2C.",
+      "nota": 7
+    }
+  }
+}

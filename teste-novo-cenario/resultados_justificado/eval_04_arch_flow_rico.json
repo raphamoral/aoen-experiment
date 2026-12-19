@@ -1,0 +1,47 @@
+{
+  "id": 4,
+  "tipo": "jogo digital",
+  "ideia": "Jogo narrativo de investigação onde o jogador interroga suspeitos em uma cidade noir",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:17+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege explicitamente o 'Sistema de Interrogatório e Dedução Narrativa' como core domain (item_04), classifica diálogo, dedução e reações de NPC como sob medida e todo o resto como produto ou commodity, de forma consistente em item_02 e item_03.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Parte da necessidade do jogador por 'entretenimento narrativo imersivo e desafio intelectual' e define preço premium de $15-25 com estratégia de wishlist e influencers no Steam, mas não analisa concorrentes do gênero nem dimensiona o público-alvo.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê distribuição multiplataforma (Steam, PSN, Xbox, App Store) com builds automatizados e um editor de autoria para roteiristas, porém não trata adaptações de UX por contexto (controle, toque, teclado) nem diferenças de interação entre plataformas.",
+      "nota": 6
+    },
+    "configurabilidade": {
+      "justificativa": "O editor de casos desacoplado do código e o uso de Ink/Yarn Spinner com schema JSON/YAML versionado permitem que 'roteiristas publiquem conteúdo sem depender de deploy de engenharia', mas a configuração é voltada à equipe interna, sem parametrização por jogador ou modding.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "A IA de NPC fica em um time de subsistema complicado, atrás de uma API com contrato definido ('input: contexto da cena, output: resposta e estado emocional'), com cache de respostas e provedor substituível, o que isola bem o componente mais caro.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos mensais por serviço (item_14) e custos unitários por jogador (item_15), incluindo $0,50 de IA por jogador amortizável no preço, mas não define tetos, rate limiting nem fallback para o caso de o uso de LLM em runtime exceder as estimativas.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "O modelo premium com DLCs de casos é adequado ao gênero, mas o cálculo de LTV usa $10 como receita base, abaixo dos $10,50-17,50 líquidos declarados, e não desconta a taxa de 30% sobre os DLCs, e a meta de breakeven de 10.000 cópias (cerca de $128 mil) não cobre uma equipe de 6-8 pessoas por 12-18 meses.",
+      "nota": 5
+    },
+    "evolucao": {
+      "justificativa": "Contextos delimitados, camada anticorrupção sobre o motor de jogo, eventos assíncronos como 'caso_concluido', contratos versionados e DLCs de novos casos permitem evoluir conteúdo e trocar o provedor de IA sem reescrever o núcleo.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Core domain, contextos, times e interações se reforçam de forma consistente, mas há tensões não resolvidas: a publicação de conteúdo 'sem deploy' em um jogo 'majoritariamente offline' que depende de patches e DLC, a IA via LLM em runtime nesse mesmo cenário offline, e os números de breakeven que não fecham.",
+      "nota": 7
+    }
+  }
+}

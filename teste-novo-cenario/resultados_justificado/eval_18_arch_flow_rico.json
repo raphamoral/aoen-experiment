@@ -1,0 +1,47 @@
+{
+  "id": 18,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Gerador de dados fictícios para popular bancos de teste com registros realistas",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:05+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o 'Motor de Geração de Dados Relacionais e Semânticos', com consistência referencial entre tabelas e realismo contextual, e o separa explicitamente de 'um simples wrapper de Faker', classificando Faker básico como commodity.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta mira 'Desenvolvedor/QA' que precisa testar 'sem usar dados reais sensíveis' e prevê aquisição via 'conteúdo/SEO para devs', mas não analisa concorrentes nem segmentos além do dev individual e do tier Enterprise genérico.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "A proposta prevê REST/GraphQL, API síncrona e assíncrona, SDKs em Node/Python/Java, CLI para CI/CD, webhooks, conectores nativos e interface web visual, cobrindo uso manual, programático e em pipeline.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta oferece 'Interface web de configuração visual de schemas', templates e esquemas armazenados e regras de conformidade traduzidas em constraints, mas não detalha como o cliente define regras de negócio, distribuições ou dependências semânticas sem código.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta coloca a geração 'stateless e paralelizável' em workers de fila com auto-scaling, isola a IA em um subsistema próprio exposto via API e mitiga a inferência com 'cache de resultados e geração assíncrona em batch'.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "A proposta detalha a infra base (~$175/mês) e o custo unitário por job, simples ($0.0025) e com IA ($0.016), mas o custo de LLM de $0.015 por 1k registros parece otimista e o 'IA ilimitada' do plano Pro abre risco de custo sem limite técnico.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "A proposta traz freemium em tiers (Free, $19, $79, Enterprise) com a IA como alavanca de upsell, CAC ~$50 e LTV ~$500 sobre custo direto de ~$0.40/mês por cliente, mas a retenção de 12 meses é premissa não fundamentada e o 'IA ilimitada' fragiliza a margem.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A proposta separa bounded contexts com relações explícitas (parceria, cliente-fornecedor, camada anticorrupção) e prevê 'versionamento de contrato' entre Engine e Connectors para deploy independente, o que permite evoluir sem reescrever.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A cadeia de valor, o mapa de evolução, a decisão construir/comprar, os contextos e os times se reforçam, mas há tensões: uma topologia de cinco times para um produto com infra de $175/mês, o contexto Compliance & Privacy sem time dono e escolhas em aberto como 'Python ou Rust' e 'NestJS ou FastAPI'.",
+      "nota": 7
+    }
+  }
+}

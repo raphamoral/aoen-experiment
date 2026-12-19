@@ -1,0 +1,47 @@
+{
+  "id": 19,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Framework de testes automatizados para validar comportamento de interfaces gráficas desktop",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:00+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um motor de identificação de elementos via acessibilidade/árvore de widgets (UIAutomation, AX API, AT-SPI) com testes visuais via OpenCV, mas isso replica abordagens já existentes (WinAppDriver, FlaUI, Squish, pywinauto) sem explicitar o que o torna distinto.",
+      "nota": 5
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica bem o público (engenheiros de QA e devs de aplicações desktop legadas como ERP, ferramentas internas e apps industriais), um nicho mal atendido, mas não articula proposta de valor frente a concorrentes nem dimensiona o mercado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê CLI para execução, SDK/API para scripts, dashboard web opcional e plugins para VSCode/Visual Studio, cobrindo claramente contextos de CI, autoria, depuração e análise.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta menciona gravação de testes via plugin de IDE e arquitetura de plugins, mas não prevê configuração por cliente sem código (ex.: perfis, arquivos declarativos de mapeamento de elementos ou políticas de execução).",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola a execução pesada em VMs/containers com display virtual distribuídos em farms via CI/CD e separa artefatos em storage S3-compatible, embora não detalhe filas ou orquestração entre runner e dashboard.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista os custos principais (VMs com ambiente gráfico, licenças Windows, armazenamento de screenshots/vídeos, manutenção de compatibilidade), mas não propõe mecanismos para controlá-los, como retenção de artefatos, VMs efêmeras ou execução seletiva.",
+      "nota": 5
+    },
+    "monetizacao": {
+      "justificativa": "Define um modelo open-core com enterprise pago (dashboard colaborativo, execução distribuída em nuvem, testes visuais com IA, SSO) mais suporte e consultoria, viável e bem alinhado ao público corporativo.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "Começa com MVP em uma plataforma (Windows) e prevê arquitetura de plugins para novas plataformas/tecnologias de UI sem reescrever o core, embora a abstração entre backends de acessibilidade não seja detalhada.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (MVP Windows com core em C#/.NET, SQLite local evoluindo para S3 em CI, dashboard React como recurso enterprise), mas a dupla linguagem C# + Python sem definir a fronteira entre elas e a indefinição em item_03 ('C#/.NET ou Python') geram ligeira tensão.",
+      "nota": 7
+    }
+  }
+}

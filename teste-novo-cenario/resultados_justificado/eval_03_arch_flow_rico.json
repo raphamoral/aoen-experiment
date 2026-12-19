@@ -1,0 +1,47 @@
+{
+  "id": 3,
+  "tipo": "jogo digital",
+  "ideia": "Estratégia por turnos ambientada em guerras navais do século dezoito com frotas customizáveis",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:03+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza o núcleo diferenciador: 'Combat Resolution & Naval Physics (turnos, vento, ângulo de disparo, dano, afundamento)'. Ela o classifica como Gênese e Construir em todos os itens e lhe dá um Subsistema Complicado dedicado.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A jornada parte da 'fantasia de comando naval do século XVIII' e cita CAC via 'UA orgânica/comunidade'. Não há análise de concorrentes, tamanho de nicho, perfil de público (hardcore/casual, PC/mobile) nem posicionamento frente a títulos existentes do gênero.",
+      "nota": 5
+    },
+    "multi_interface": {
+      "justificativa": "A proposta cita cliente 'Unity (multiplataforma)', WebSocket e 'Replay & Spectate', mas não detalha interfaces distintas por contexto (mobile vs. PC, web companion para Fleet Builder, API para torneios/streamers).",
+      "nota": 5
+    },
+    "configurabilidade": {
+      "justificativa": "Há regras de 'era/nação', Catálogo de Navios/Módulos e 'feature flags para rollout gradual de balanceamento'. Porém faltam balanceamento orientado a dados (tabelas editáveis por designers sem deploy), regras de partida customizáveis para salas/torneios e suporte a modding.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "O motor de física fica isolado 'em C++/Rust compilado para WebAssembly ou servidor dedicado' atrás de API, com 'containers por sala' e 'filas assíncronas para absorver picos de eventos de fim de batalha'. Ponto fraco: chamar de 'stateless' salas de combate que são intrinsecamente stateful.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Há custo fixo detalhado (~$805/mês) e custo unitário ($0.0055/partida), mas os números não fecham entre si. 5 mil usuários × 60 partidas × $0.004 de compute dá ~$1.200, contra os $400 orçados para servidores, e não há mecanismos explícitos de controle de custo (spot instances, limites de autoscale, retenção de replays).",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Combina freemium, battle pass de $9.99, assinatura de $7.99 e cosméticos, com métricas de ARPU, LTV e CAC. Porém 'navios exclusivos e XP boost' no Premium cria risco de pay-to-win num jogo competitivo, e o MRR de ~$3.200 com 800 pagantes contradiz um 'ARPU $4/mês' que, aplicado aos 10 mil MAU, daria ~$40 mil.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Bounded contexts bem delimitados, 'eventos de Loadout versionados', 'testes de contrato', camada anticorrupção para Billing e evolução de Colaboração para X-as-a-Service permitem evoluir partes isoladamente sem reescrita.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Wardley, DDD e Team Topologies se reforçam bem: o core domain é construído, as commodities são compradas e o Subsistema Complicado corresponde à física. Há contradições pontuais: Fleet Builder→Combat 'via contrato assíncrono' no item 11 vs. 'API REST/gRPC' no item 12, 'stateless' vs. estado de sessão em Redis, e custos e receita internamente inconsistentes.",
+      "nota": 7
+    }
+  }
+}

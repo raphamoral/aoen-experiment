@@ -1,0 +1,47 @@
+{
+  "id": 1,
+  "tipo": "jogo digital",
+  "ideia": "Simulador de fazenda medieval onde o jogador gerencia colheitas, clima e comércio local",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:04+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define explicitamente como core domain a 'Simulação Agrícola Integrada (Cultivo + Clima + Comércio Local)', descreve o acoplamento clima→rendimento→oferta/demanda e decide construí-lo sob medida enquanto compra o restante, embora admita em item_02 que não há gênese e que o diferencial é apenas uma combinação de mecânicas conhecidas.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Parte da necessidade de 'entretenimento relaxante de gestão/simulação' e cita UA orgânico via influenciadores, mas não segmenta o público-alvo nem analisa concorrentes de um gênero já saturado, e a monetização para 'acelerar progressão' tensiona com a proposta de valor relaxante.",
+      "nota": 5
+    },
+    "multi_interface": {
+      "justificativa": "Menciona cliente 'multiplataforma (mobile/PC)' via Unity/Godot e Stripe para web, mas não detalha interfaces diferenciadas por contexto de uso, como sessões curtas no mobile versus longas no PC, um painel de live-ops/backoffice ou uma interface web.",
+      "nota": 4
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê 'remote config/feature flags para eventos sazonais sem exigir novo build' e 'eventos climáticos como dados configuráveis', o que permite ajustar o comportamento sem código, mas não há segmentação por jogador/região nem ferramenta de design para configurar balanceamento.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola a matemática pesada num 'Simulation Engine Team' com contrato bem definido e roda a simulação 'majoritariamente client-side' para reduzir carga no backend, mas isso contradiz item_12, que expõe cultivo-service e weather-service como APIs de backend, deixando ambíguo onde o processamento realmente ocorre.",
+      "nota": 6
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos fixos (~$150-280/mês) e custo unitário (~$0.007/jogador/mês, ~$70 para 10k MAU, aritmeticamente consistente) e usa simulação client-side, CDN e cache como alavancas, mas não inclui as taxas de 15-30% das lojas de IAP, custos de UA nem limites ou alertas de gasto.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Define um modelo F2P híbrido completo (moeda premium, passe de $4.99, cosméticos, anúncios recompensados) com métricas de ARPU, conversão, LTV e CAC, porém o ARPU de $1.50-3.00/mês é otimista para jogos casuais e as 'sementes exclusivas' no passe arriscam contradizer o 'sem impacto em pay-to-win'.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Bounded contexts bem delimitados, Camada Anticorrupção isolando o core de PlayFab/Stripe, deploys de conteúdo separados do motor e Social/Multiplayer previsto como opcional permitem evoluir incrementalmente, embora a migração de simulação client-side para mercado global compartilhado exija repensar autoridade e anti-cheat.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A cadeia domínio→contextos→Team Topologies→interações é bem amarrada, mas há inconsistências: simulação client-side contra APIs de cultivo/clima no servidor, cloud save duplicado (BaaS, save-sync-service, Postgres e S3) e 'PlayFab/GameLift' citado para save, quando GameLift é hospedagem de servidores dedicados.",
+      "nota": 6
+    }
+  }
+}

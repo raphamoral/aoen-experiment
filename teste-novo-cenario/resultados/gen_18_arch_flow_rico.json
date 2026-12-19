@@ -1,0 +1,87 @@
+{
+  "id": 18,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Gerador de dados fictícios para popular bancos de teste com registros realistas",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:40:35+00:00",
+  "resposta": {
+    "value_chain": "Desenvolvedor/QA precisa de dados realistas para testar sistemas sem usar dados reais sensíveis -> necessidade de geração de dados fictícios -> definição de esquemas/regras de dados -> motor de geração -> exportação/injeção em bancos de teste -> validação de conformidade com schema e regras de negócio",
+    "wardley_map": {
+      "necessidade_de_dados_de_teste": "commodity",
+      "geracao_de_dados_fake_basicos_nome_email_cpf": "commodity",
+      "motor_de_geracao_customizavel_por_schema": "produto",
+      "geracao_de_dados_relacionais_consistentes_fk": "sob_medida",
+      "geracao_de_dados_com_realismo_semantico_ia": "gênese",
+      "conectores_de_banco_postgres_mysql_mongo": "produto",
+      "interface_web_de_configuracao": "produto",
+      "armazenamento_de_templates_e_esquemas": "commodity",
+      "autenticacao_e_billing": "commodity"
+    },
+    "build_buy_decisions": {
+      "construir": "Motor de geração com regras relacionais, suporte a schemas customizados e geração semântica assistida por IA - é o diferencial competitivo e está em sob medida/gênese",
+      "comprar": "Autenticação (Auth0/Clerk), billing (Stripe), e-mail transacional (Resend/SendGrid) - commodities maduras, reinventar não gera valor",
+      "usar_como_commodity": "Bibliotecas open source de faker (faker.js, Python Faker) como base para geração simples, infraestrutura cloud gerenciada (RDS, S3)"
+    },
+    "core_domain": "Motor de Geração de Dados Relacionais e Semânticos - é o que diferencia o produto de um simples wrapper de Faker, garantindo consistência referencial entre tabelas e realismo contextual (ex: endereço coerente com país, nome coerente com gênero)",
+    "bounded_contexts": [
+      {
+        "contexto": "Schema Management",
+        "linguagem_ubiqua": "Schema, Campo, Tipo de Dado, Regra de Validação, Relacionamento, Chave Estrangeira"
+      },
+      {
+        "contexto": "Data Generation Engine",
+        "linguagem_ubiqua": "Gerador, Seed, Template, Distribuição, Consistência Referencial, Dataset"
+      },
+      {
+        "contexto": "Export & Connectors",
+        "linguagem_ubiqua": "Conector, Destino, Formato de Exportação, Batch, Job de Carga"
+      },
+      {
+        "contexto": "Account & Billing",
+        "linguagem_ubiqua": "Plano, Assinatura, Cota de Uso, Workspace, Membro"
+      },
+      {
+        "contexto": "Compliance & Privacy",
+        "linguagem_ubiqua": "Anonimização, PII, Regra de Conformidade, Auditoria"
+      }
+    ],
+    "context_mapping": {
+      "schema_management_para_data_generation_engine": "parceria - evoluem juntos pois o schema define diretamente as capacidades de geração",
+      "data_generation_engine_para_export_connectors": "cliente-fornecedor - o engine fornece dados prontos que o connectors consome e entrega",
+      "account_billing_para_demais_contextos": "cliente-fornecedor com camada anticorrupção - billing não deve vazar seu modelo de assinatura para os demais contextos",
+      "compliance_privacy_para_data_generation_engine": "camada anticorrupção - regras de conformidade são traduzidas para constraints do engine sem acoplar modelos"
+    },
+    "team_topologies": {
+      "fluxo_schema_e_engine": "time de fluxo dono do core domain (Schema Management + Data Generation Engine), entrega end-to-end de capacidade de geração",
+      "fluxo_export": "time de fluxo dono de Export & Connectors, focado em integrações com diferentes bancos/formatos",
+      "plataforma": "time de plataforma provendo billing, auth, observabilidade e infraestrutura como self-service para os times de fluxo",
+      "subsistema_complicado": "time especializado em geração semântica com IA (modelos de linguagem para realismo contextual), isolando complexidade de ML dos demais times",
+      "habilitacao": "time de habilitação temporário para ajudar o time de fluxo a adotar práticas de IA generativa no motor de geração"
+    },
+    "cognitive_load": "Cada time de fluxo possui no máximo 1-2 bounded contexts próximos; a plataforma absorve billing/auth/infra via self-service para reduzir carga extrínseca; o subsistema complicado de IA isola complexidade intrínseca de ML, expondo apenas API simples ao time de fluxo principal",
+    "interaction_modes": {
+      "schema_engine_com_export": "X-as-a-Service via API de dataset gerado",
+      "times_de_fluxo_com_plataforma": "X-as-a-Service para billing/auth/infra",
+      "subsistema_ia_com_fluxo_principal": "X-as-a-Service com contrato de API bem definido para geração semântica",
+      "habilitacao_com_fluxo": "colaboração temporária até o time de fluxo internalizar a capacidade"
+    },
+    "flow_optimization": "Fluxo otimizado via self-service na plataforma (deploy, billing, auth) eliminando dependências cross-team; gargalo potencial é o subsistema de IA generativa (latência e custo de inferência), mitigado com cache de resultados e geração assíncrona em batch",
+    "independent_streams": "Schema Management+Engine e Export&Connectors evoluem em ritmos distintos pois mudanças em conectores de banco não exigem mudanças no engine core, apenas consomem sua API estável; versionamento de contrato entre eles garante independência de deploy",
+    "interfaces": [
+      "REST/GraphQL API para definição de schemas",
+      "API de geração de dataset (síncrona e assíncrona/batch)",
+      "SDKs em múltiplas linguagens (Node, Python, Java)",
+      "Conectores JDBC/nativos para Postgres, MySQL, MongoDB",
+      "Webhook para notificação de job concluído",
+      "Interface web de configuração visual de schemas",
+      "CLI para integração em pipelines CI/CD"
+    ],
+    "escalabilidade": "Geração de dados é stateless e paralelizável horizontalmente via workers em fila (ex: SQS/Celery); schemas e templates cacheados em CDN/Redis; conectores de exportação escalam independentemente por banco de destino; picos de uso tratados com auto-scaling de workers",
+    "custo_infra_estimado": "Servidor/API (Fly.io/Render): $40/mês, Workers de geração (containers autoscale): $80/mês, Banco Postgres gerenciado (schemas/metadados): $25/mês, Redis (cache/filas): $15/mês, S3 (armazenamento de datasets exportados): $10/mês, CDN (Cloudflare): $5/mês. Total base: ~$175/mês",
+    "custo_por_cliente": "Geração de 10k registros simples (sem IA) = $0.002 (CPU) + $0.0005 (storage temporário) = $0.0025/job. Geração com IA generativa (realismo semântico, 1k registros) = $0.015 (API LLM) + $0.001 (CPU) = $0.016/job. Cliente médio com 50 jobs/mês (30 simples + 20 com IA) = 30*$0.0025 + 20*$0.016 = $0.075 + $0.32 = ~$0.40/mês em custo direto",
+    "monetizacao": "Modelo freemium com tiers: Free (até 1k registros/mês, sem IA, $0), Starter ($19/mês - 100k registros, geração com IA limitada a 10k registros), Pro ($79/mês - 1M registros, IA ilimitada, conectores avançados, suporte prioritário), Enterprise (customizado - SSO, on-premise, SLA). Métricas-alvo: CAC ~$50 via conteúdo/SEO para devs, LTV estimado em $500 (ticket médio $40/mês x 12 meses de retenção), MRR crescendo via upsell de Free para Starter/Pro conforme uso de IA aumenta",
+    "stack_sugerida": "Backend: Node.js/TypeScript (NestJS) ou Python (FastAPI) para a API; Motor de geração em Python (Faker + regras customizadas) ou Rust para performance em volumes grandes; Fila/workers: Redis + BullMQ ou Celery; Banco de metadados: PostgreSQL; Cache: Redis; Storage de exports: S3-compatible (Cloudflare R2); Frontend: React/Next.js; IA generativa: integração com API de LLM (Claude) para realismo semântico; Infra: Docker + Fly.io/Render com autoscaling; Observabilidade: OpenTelemetry + Grafana"
+  }
+}

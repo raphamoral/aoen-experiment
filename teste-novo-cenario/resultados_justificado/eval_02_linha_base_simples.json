@@ -1,0 +1,47 @@
+{
+  "id": 2,
+  "tipo": "jogo digital",
+  "ideia": "Jogo de plataforma cooperativo para dois jogadores que controlam sombras ligadas por luz",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:26+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta identifica claramente como núcleo a 'mecânica de conexão de luz entre os dois personagens (física de raycast/linha, limite de distância, obstáculos que bloqueiam luz)' e prioriza prototipá-la antes de arte e infraestrutura, embora a viabilidade técnica de sincronizar essa conexão em rede com baixa latência seja tratada de forma vaga ('Photon ou Netcode / sistema de rollback próprio').",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define público ('duplas (amigos, casais, famílias)', 'fãs de jogos cooperativos/puzzle-platformer', 'apelo a streamers') e proposta de valor cooperativa, mas não analisa concorrentes diretos do gênero nem dimensiona o mercado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Lista cliente PC via Steam, consoles em fase posterior, lobby online, 'Painel web administrativo (métricas, moderação, patches)' e 'possível versão mobile', cobrindo jogadores e operação, ainda que mobile e console sejam apenas especulativos.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta não prevê configuração sem código, como níveis data-driven, editor de fases ou parâmetros de dificuldade e balanceamento ajustáveis remotamente; o painel administrativo cita apenas 'métricas, moderação, patches'.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa 'lógica de jogo (peer-to-peer ou servidor leve por partida)' dos 'serviços persistentes (perfis, progresso) que escalam independentemente', usando servidores dedicados sob demanda via GameLift, embora a indecisão entre P2P e servidor dedicado enfraqueça o isolamento.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Enumera custos de hospedagem, CDN, 'taxas de plataforma (Steam ~30%)', licenças e certificação de consoles, mas não propõe mecanismos de controle; não considera, por exemplo, que P2P ou relay da Steam eliminaria o custo de servidores dedicados como GameLift, que é caro para um jogo de compra única.",
+      "nota": 5
+    },
+    "monetizacao": {
+      "justificativa": "Define 'compra única' com 'DLCs de níveis extras/cosméticos', evita 'microtransações agressivas' e propõe um 'bundle para dois jogadores', modelo coerente com o gênero, ainda que um 'Friend Pass' (o segundo jogador joga de graça) fosse uma opção mais forte para reduzir a fricção.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A abordagem incremental (protótipo com '2-3 níveis de teste', depois online e consoles) e a separação entre cliente, rede e backend permitem evoluir, mas a indefinição entre 'Unity ou Godot' e entre netcodes distintos significa que trocar depois exigiria reescrita.",
+      "nota": 6
+    },
+    "coerencia": {
+      "justificativa": "A prototipagem focada no core e o modelo de compra única se reforçam, mas há tensões: backend com PostgreSQL, Redis, MongoDB/DynamoDB e GameLift parece superdimensionado para um co-op de 2 jogadores que poderia usar Steam matchmaking com P2P, e várias decisões permanecem como alternativas ('ou') em vez de escolhas.",
+      "nota": 6
+    }
+  }
+}

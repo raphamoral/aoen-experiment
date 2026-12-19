@@ -1,0 +1,47 @@
+{
+  "id": 26,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Plataforma interna de escalas de trabalho para gerenciar turnos de funcionários de fábrica",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:28+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta descreve funcionalidades padrão de gestão de escalas (\"cadastro de turnos, setores/linhas de produção, folgas, trocas de turno, controle de horas e notificações\") sem um núcleo diferenciador explícito, como um motor de regras CLT ou otimização automática de escalas, embora mencione mapear \"regras de turno, CLT/legislação trabalhista aplicável\".",
+      "nota": 4
+    },
+    "visao_mercado": {
+      "justificativa": "Por ser ferramenta interna, a proposta identifica bem os usuários (\"RH, supervisores e gestores de produção... funcionários da fábrica... administradores de sistema\") e o valor (\"menos erros de escala, menos horas extras não planejadas, melhor conformidade trabalhista\"), além de prever validação \"com um piloto em um único setor\".",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê \"Painel administrativo (RH/Supervisores)\", \"Portal/app do funcionário\", \"Dashboard de relatórios\" e \"API interna para integração com sistema de ponto eletrônico e folha de pagamento\", com web \"e opcionalmente mobile\", mas não considera contextos de chão de fábrica como quiosques/terminais compartilhados ou usuários sem smartphone.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona apenas que administradores fazem \"configuração de setores, turnos e permissões\", sem prever regras trabalhistas, padrões de escala (ex.: 12x36, 6x1), feriados ou fluxos de aprovação configuráveis sem código, nem configuração por unidade fabril.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa \"serviços separados para escalas, notificações e relatórios\" e usa \"fila de mensagens para notificações\", isolando notificações e relatórios, mas não trata explicitamente a geração assíncrona de relatórios/exportação PDF/Excel nem eventual cálculo/otimização de escalas como processamento pesado.",
+      "nota": 6
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista \"custos de infraestrutura (hospedagem on-premise ou cloud privada...)\", \"manutenção e suporte, licenças de integração\" e \"treinamento\", mas não propõe mecanismos concretos de controle de custo, e a sugestão de \"Docker + Kubernetes\" pode ser excessiva para uma ferramenta interna.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Declara corretamente que \"não se aplica monetização direta\" e justifica o valor pela \"redução de custos operacionais\", porém sem métricas de ROI ou baseline para quantificar o retorno.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A abordagem de MVP com piloto \"antes de expandir para a fábrica toda\", a \"arquitetura modular\" e a capacidade de \"escalar horizontalmente o backend caso a plataforma seja adotada em múltiplas unidades fabris\" permitem evolução, embora não detalhe modelo de dados multi-unidade nem versionamento de API.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (PostgreSQL com \"tabelas de auditoria\" apoiando \"logs de auditoria para alterações de escala\" e conformidade trabalhista; on-premise justificado por \"dados sensíveis de RH\"; SSO/AD coerente com ambiente corporativo), com leve tensão entre serviços separados/Kubernetes e a escala modesta de um sistema interno.",
+      "nota": 8
+    }
+  }
+}

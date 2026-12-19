@@ -1,0 +1,47 @@
+{
+  "id": 13,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Aplicativo de identificação de plantas e fungos comestíveis por fotos armazenadas localmente",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:26+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta coloca o motor de inferência on-device como componente crítico (item_03) e o liga a três atributos concretos (precisão, operação sem rede e privacidade da localização), mas não diz o que diferencia o modelo ou o dataset de concorrentes já existentes, nem como a calibração do risco tóxico/comestível será validada.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define segmentos claros (forrageadores, caminhantes, cozinheiros, educadores) e o contexto de uso em áreas remotas sem sinal (item_02), com proposta de valor centrada em reduzir intoxicação, porém ignora o risco jurídico e de responsabilidade civil de recomendar comestibilidade, que é central nesse mercado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Lista sete interfaces (item_12), incluindo captura, resultado, consulta, histórico, sync e CDN, mas todas são telas de um único app mobile ou APIs internas; não há canal web, API pública ou interface dedicada a educadores, embora esse público seja citado.",
+      "nota": 5
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê variação por região, tipo de dispositivo, tier free/premium e nível de compartilhamento de dados, via feature flags locais, pacotes regionais e privacidade granular (item_08), o que cobre bem o B2C, mas não oferece configuração por cliente institucional nem gestão remota das flags.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola a inferência quantizada INT8 no dispositivo via TFLite/CoreML com uso de NPU/GPU e separa o retreinamento em batch na nuvem (item_09, item_13), em camadas desacopladas (item_05), um isolamento claro e bem justificado.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos por componente (~$160-290/mês) e por usuário free/premium (item_14, item_15) de forma internamente consistente, mas omite o custo humano do 'suporte a especialistas via chat' do Premium, além de rotulagem de dados e conformidade, que tendem a dominar a conta.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "O freemium com Premium a $4,99/mês ou $39,99/ano tem metas de conversão de 3-5% e CAC abaixo de $10 (item_16), mas o LTV de $35-50 é incoerente com churn anual de 30% sobre $39,99/ano, que daria cerca de $130, e o chat com especialistas pode corroer a margem.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "O modelo é versionado e distribuído via OTA em pacote assinado com hash (item_07, item_11), os pacotes regionais são versionados, a API de sync também (v1, v2) e o CI tem regressão de acurácia mínima, o que permite evoluir sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões offline-first, inferência local, fotos fora do servidor por padrão, fallback para 'identificação incerta' e custo de backend quase nulo se reforçam mutuamente, com pequenas inconsistências: o caminho de conversão ONNX→TFLite/CoreML aparece junto de ONNX Runtime Mobile (item_09 vs item_17), e o LTV e o custo do especialista não se fecham.",
+      "nota": 8
+    }
+  }
+}

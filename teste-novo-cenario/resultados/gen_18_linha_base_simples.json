@@ -1,0 +1,27 @@
+{
+  "id": 18,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Gerador de dados fictícios para popular bancos de teste com registros realistas",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:38:47+00:00",
+  "resposta": {
+    "o_que_construir": "Uma ferramenta (CLI + biblioteca + API/SaaS opcional) para gerar dados fictícios realistas (nomes, CPFs, endereços, e-mails, datas, valores financeiros, textos, relacionamentos entre tabelas) e popular bancos de dados de teste/desenvolvimento, com suporte a schemas customizados, locais (pt-BR, en-US etc) e volume configurável.",
+    "como_comecar": "MVP como CLI/biblioteca open-source: definir schema via YAML/JSON (campos, tipos, regras, relacionamentos FK), gerar dados em memória ou streaming, e exportar para SQL/CSV/JSON. Validar com 2-3 bancos (Postgres, MySQL, SQLite) e providers básicos (pessoa, endereço, empresa, data).",
+    "tecnologias": "Node.js/TypeScript ou Python para o core (geração de dados e parsing de schema), usando bibliotecas tipo Faker.js/Faker-py como base de providers; drivers nativos de cada banco para inserção (pg, mysql2, sqlite3); Docker para empacotar; opcional: Go para CLI standalone de alta performance.",
+    "banco_dados": "A ferramenta não precisa de banco próprio no modo CLI (stateless, lê schema e grava direto no destino). Se virar SaaS, usar Postgres para metadados (usuários, projetos, templates salvos, histórico de execuções) e armazenamento de objetos (S3/MinIO) para exports grandes.",
+    "interfaces": [
+      "CLI (linha de comando)",
+      "Biblioteca/SDK (npm/pip) para uso programático",
+      "API REST (para SaaS/integração CI)",
+      "Dashboard web (configurar schemas, visualizar previews, histórico)",
+      "Plugin/extensão para IDEs ou ferramentas de banco (DBeaver, DataGrip)"
+    ],
+    "usuarios": "Desenvolvedores, QA/testers, times de DevOps/CI, arquitetos de dados que precisam popular ambientes de staging/teste sem usar dados reais de produção (compliance com LGPD/GDPR).",
+    "escalabilidade": "Geração em streaming/batch (não carregar tudo em memória) para suportar milhões de registros; paralelização por worker threads/processos; inserts em lote (bulk insert/COPY) nos bancos; no modo SaaS, usar filas (SQS/RabbitMQ) e workers horizontais para jobs grandes.",
+    "custos": "Baixo custo na versão CLI/open-source (sem infraestrutura própria). No SaaS: custos de compute para jobs de geração em massa, storage temporário de exports, e banda para downloads; otimizar com processamento sob demanda (serverless/containers efêmeros) em vez de servidores sempre ativos.",
+    "monetizacao": "Núcleo open-source (CLI/lib) gratuito para adoção; monetizar via SaaS pago (dashboard, jobs em nuvem, grandes volumes, integrações CI/CD, templates avançados de domínio como saúde/financeiro) em modelo de assinatura por uso (linhas geradas/mês) ou planos por equipe; suporte enterprise e templates customizados sob contrato.",
+    "stack_sugerida": "TypeScript/Node.js (core + API), biblioteca de providers baseada em Faker.js, CLI com Commander/Oclif, Postgres para metadados do SaaS, Redis para filas leves, React/Next.js para dashboard, Docker/Kubernetes para deploy, S3-compatible storage para exports."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 13,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Aplicativo de identificação de plantas e fungos comestíveis por fotos armazenadas localmente",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:28+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o 'modelo de visão computacional local para classificação inicial' com fluxo 'baixa confiança = não coma' e validação por micologistas, mas o classificador fine-tuned (EfficientNet/ViT) sobre datasets públicos é replicável e o diferencial real (dataset curado por especialistas, foco regional) é pouco aprofundado.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Lista público-alvo claro ('amantes de natureza, caminhantes, forrageadores, cozinheiros amadores, estudantes... comunidades rurais e educadores ambientais') e uma proposta de valor offline e focada em segurança, porém sem analisar concorrentes ou dimensionar o mercado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê 'App mobile (câmera + galeria local)', 'Painel web opcional para especialistas' e 'API interna para atualização de modelos', cobrindo usuário final, revisor e operação, ainda que sem interfaces adicionais como web pública ou integração com terceiros.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "A única menção próxima é 'regionalizar modelos' e a base de espécies atualizável via API, mas não há previsão de comportamento configurável por cliente/parceiro sem código (limiares de confiança, regiões, regras de aviso).",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola bem a inferência 'on-device para reduzir custo de servidor', separa o treino em PyTorch e usa 'filas assíncronas para processamento quando houver confirmação na nuvem', mantendo o backend leve.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Identifica custos de 'treinamento e re-treinamento periódico', 'revisão humana especializada' e 'seguro/responsabilidade legal', controlando-os com inferência local e CDN/cache, embora sem estimativas nem estratégia para o custo recorrente dos especialistas.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Propõe 'freemium com limite diário', premium com 'validação por especialista humano' e 'parcerias com guias de campo, ONGs', mas limitar identificações num app majoritariamente offline é difícil de impor e a premium de especialistas tem margem incerta diante do risco legal.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A separação entre modelo exportado para 'TFLite/ONNX', base taxonômica remota atualizável via API e 'modelos regionalizados' permite adicionar espécies e biomas sem reescrever, embora o versionamento de modelos no dispositivo não seja detalhado.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (fotos locais → SQLite criptografado, offline → inferência on-device, risco de fatalidade → validação especializada, disclaimers e seguro), com leve tensão entre 'Kubernetes' e a proposta de 'backend leve' e entre limite diário e uso offline.",
+      "nota": 8
+    }
+  }
+}

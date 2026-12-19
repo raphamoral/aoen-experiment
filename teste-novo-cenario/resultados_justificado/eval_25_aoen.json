@@ -1,0 +1,47 @@
+{
+  "id": 25,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de controle de estoque hospitalar para rastrear medicamentos e materiais cirúrgicos",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:00+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo a 'cadeia de custódia auditável' com vínculo obrigatório a lote, validade e localização e trata o cadastro de estoque como commodity, mas não detalha requisitos regulatórios específicos como SNGPC ou a Portaria 344 para controlados, que reforçariam o diferencial.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta segmenta o mercado entre gestores de farmácia hospitalar e centro cirúrgico (primário) e clínicas menores via SaaS (secundário), ancorando o valor em compliance ANVISA/JCI/ONA e redução de perdas, mas não dimensiona o mercado nem trata a concorrência dos módulos de estoque nativos do Tasy e do MV.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "A proposta prevê app mobile offline para enfermagem, painel web para gestão, terminal fixo em satélites, API para ERP/prontuário e portal de fornecedores, e o item_05 justifica cada interface pelo público que ela atende (quem gera o dado e quem decide a compra).",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta lista catálogo, estoque mínimo/máximo, dupla checagem ligável, setores, integrações, janelas de alerta 90/60/30 e papéis por hospital, com onboarding por wizard e templates 'sem linha de código nova', mas fixa um pipeline único que 'não muda entre hospitais', o que pode não acomodar fluxos como consignação de OPME.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta separa workers assíncronos com fila, DLQ e batch noturno de reconciliação da API, mas o item_10 coloca o próprio 'motor de rastreabilidade' no worker enquanto o item_14 afirma que a movimentação não depende dele, uma ambiguidade sobre onde fica a escrita crítica da cadeia de custódia.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "A proposta detalha custo fixo de ~$145/mês e variável de ~$29/cliente, mas o valor de $0.0008/evento é ordens de grandeza acima do preço real de SQS, e a conta omite suporte humano, alta disponibilidade, conformidade com a LGPD e retenção longa de auditoria, que tendem a dominar o custo em saúde.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "A proposta define tiers de $300, $800 e Enterprise a partir de $2.000, com CAC, LTV de $21.600 e meta de MRR coerentes entre si, porém o LTV é calculado sobre receita e não sobre margem, e o CAC de $1.500-$3.000 parece otimista para venda consultiva hospitalar com ciclo longo.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A proposta modela o core como máquina de estados independente de banco e hardware, com adapters plugáveis para RFID e ERP e contratos de API/eventos que permitem trocar o worker ou o banco sem afetar as interfaces, mas não aborda versionamento de schema de eventos nem multi-tenancy no banco.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Core, adapters, fila, configuração e pricing por volume se reforçam mutuamente, porém a localização ambígua do motor de rastreabilidade (item_10 vs item_14), a tensão entre 'tempo real' e mobile offline-first sem estratégia de conciliação de conflitos e a estimativa de custo pouco realista enfraquecem o encadeamento.",
+      "nota": 7
+    }
+  }
+}

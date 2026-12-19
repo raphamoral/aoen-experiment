@@ -1,0 +1,80 @@
+{
+  "id": 13,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Aplicativo de identificação de plantas e fungos comestíveis por fotos armazenadas localmente",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:31:56+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do usuário (saber com segurança se uma planta/fungo encontrado é comestível ou tóxico) → captura de foto pela câmera do dispositivo → pré-processamento da imagem local → inferência de identificação de espécie (on-device ou fallback em nuvem) → cruzamento com base de taxonomia e base de toxicidade/comestibilidade → apresentação do resultado com nível de confiança e aviso de segurança → armazenamento local do histórico de observações → (opcional) envio de caso de baixa confiança para revisão de especialista → melhoria contínua do modelo via pipeline de MLOps.",
+    "wardley_map": {
+      "camera_e_captura": "commodity (APIs nativas do SO)",
+      "armazenamento_local": "commodity (SQLite/Realm/filesystem do dispositivo)",
+      "infra_generica_de_ml_mobile": "produto (TensorFlow Lite, Core ML, ML Kit)",
+      "modelo_de_identificacao_de_especies": "sob medida / gênese (dados de treino de nicho, alta exigência de acurácia, poucas soluções prontas confiáveis)",
+      "base_de_toxicidade_e_comestibilidade": "gênese / sob medida (curadoria especializada, responsabilidade legal alta, sem produto de mercado maduro)",
+      "dados_taxonomicos_de_referencia": "produto (GBIF, iNaturalist, PlantNet API) tendendo a commodity",
+      "pipeline_de_treinamento_mlops": "produto (MLflow, plataformas de treino) customizado nas camadas de dados",
+      "pagamentos_assinatura": "commodity (Stripe, RevenueCat, Apple/Google Billing)",
+      "notificacoes_push_analytics_crash": "commodity (Firebase, Sentry)",
+      "autenticacao": "commodity (ou inexistente, dado modelo local-first)"
+    },
+    "build_buy_decisions": {
+      "construir": "Modelo de classificação de espécies ajustado ao domínio (fine-tuning), motor de risco de edibilidade/toxicidade, fluxo de revisão por especialistas, UX de aviso de segurança e disclaimers, pipeline de versionamento/rollout de modelos — porque são o diferencial competitivo e carregam risco de vida do usuário, não podem ser terceirizados sem perda de controle sobre segurança.",
+      "comprar": "Dados taxonômicos (GBIF/iNaturalist/PlantNet), frameworks de inferência (TensorFlow Lite/Core ML), billing (RevenueCat/Stripe), analytics/crash (Firebase/Sentry) — porque são problemas resolvidos no mercado sem vantagem competitiva em reconstruí-los.",
+      "commodity": "Câmera, armazenamento local, notificações push, CDN — infraestrutura genérica já madura e padronizada."
+    },
+    "core_domain": "Identificação de espécie combinada com avaliação de risco de toxicidade/edibilidade — é o domínio que justifica investimento sob medida porque concentra o valor diferencial do produto e a responsabilidade de segurança (erro aqui pode causar dano real ao usuário).",
+    "bounded_contexts": {
+      "identificacao": "Linguagem: foto, embedding, espécie candidata, score de confiança, modelo de inferência",
+      "edibilidade_toxicidade": "Linguagem: status de comestibilidade, nível de toxicidade, espécie similar perigosa (lookalike), aviso de segurança, nível de certeza mínimo aceitável",
+      "taxonomia_referencia": "Linguagem: táxon, gênero, família, nome comum, sinônimo, fonte de dados",
+      "captura_e_biblioteca_local": "Linguagem: observação, foto, metadado de localização/data, histórico, tag pessoal",
+      "revisao_especialista_comunidade": "Linguagem: solicitação de revisão, especialista, consenso de confiança, identificação verificada",
+      "mlops_treinamento": "Linguagem: dataset, run de treino, versão do modelo, métrica de acurácia, rollout",
+      "monetizacao_assinatura": "Linguagem: plano, entitlement, trial, paywall, ciclo de cobrança"
+    },
+    "context_mapping": {
+      "identificacao_para_taxonomia": "cliente-fornecedor com camada anticorrupção, para não deixar a nomenclatura externa vazar no modelo interno de classificação",
+      "identificacao_para_edibilidade": "parceria, pois ambos evoluem juntos sob o mesmo risco de segurança e precisam sincronizar mudanças de modelo e regras",
+      "mlops_para_identificacao": "cliente-fornecedor via open host service (API/SDK versionado de modelo)",
+      "revisao_especialista_para_edibilidade": "parceria, curadoria de especialistas alimenta diretamente a base de toxicidade",
+      "monetizacao_para_demais_contextos": "camada anticorrupção isolando vendors de pagamento (Stripe/RevenueCat) do domínio",
+      "captura_local_para_identificacao": "cliente-fornecedor simples, a biblioteca local apenas consome resultados publicados pela identificação"
+    },
+    "team_topologies": {
+      "fluxo_identification_experience": "dono de captura, biblioteca local e UX de resultado",
+      "fluxo_safety_edibilidade": "dono das regras de toxicidade/comestibilidade e fluxo de revisão por especialistas, com micologistas/botânicos embutidos",
+      "plataforma_ml_platform": "disponibiliza SDK/API de inferência versionada como X-as-a-Service para os times de fluxo",
+      "subsistema_complicado_vision_research": "pesquisa e treino de modelos de visão computacional de alta complexidade algorítmica",
+      "plataforma_app_platform": "infra mobile genérica: storage local, billing, observabilidade",
+      "habilitacao_taxonomy_data_partnerships": "time temporário que ajuda os times de fluxo a integrar e manter qualidade dos dados taxonômicos externos"
+    },
+    "cognitive_load": "Cada time de fluxo só lida com seu domínio de negócio (UX de captura ou regras de edibilidade), delegando toda a complexidade de ML para o ML Platform via API estável; o subsistema complicado isola a pesquisa de visão computacional para poucos especialistas, tratado como caixa-preta pelo resto da organização; o App Platform absorve preocupações mobile genéricas (storage, billing, telemetria) para que times de fluxo não as reimplementem.",
+    "interaction_modes": {
+      "identification_experience_com_ml_platform": "X-as-a-Service via SDK de inferência",
+      "safety_edibilidade_com_vision_research": "colaboração na definição de classes de risco, migrando para X-as-a-Service quando estabilizado",
+      "taxonomy_data_partnerships_com_times_de_fluxo": "facilitação temporária até os times internalizarem a integração",
+      "app_platform_com_times_de_fluxo": "X-as-a-Service (storage SDK, billing SDK, observabilidade)"
+    },
+    "flow_optimization": "Arquitetura local-first elimina o gargalo de upload/latência de rede para identificação, acelerando o fluxo principal; os gargalos reais estão na distribuição de atualizações de modelo (resolvido com rollout em estágios e CDN) e no tempo de resposta da revisão humana em casos de baixa confiança (resolvido com fila assíncrona que não bloqueia o resultado imediato, retornando 'incerto — não consumir' como resposta conservadora padrão).",
+    "independent_streams": "O fluxo de identificação pode evoluir e ser liberado sem esperar atualizações na base de toxicidade graças ao versionamento e à camada anticorrupção entre os dois contextos; mudanças de monetização são isoladas via feature flags e serviço de entitlement, não acoplando-se a mudanças de modelo; atualizações de dados taxonômicos são publicadas como pacotes versionados independentes do app; testes de contrato entre contextos garantem compatibilidade sem exigir deploys coordenados.",
+    "interfaces": [
+      "API nativa de câmera do SO",
+      "SDK de inferência on-device (TensorFlow Lite / Core ML)",
+      "API de dados taxonômicos (GBIF / iNaturalist / PlantNet)",
+      "SDK de armazenamento local (SQLite / Realm)",
+      "API de registro e distribuição de versões de modelo (model registry + CDN)",
+      "SDK de pagamento/assinatura (RevenueCat / Stripe / Apple-Google Billing)",
+      "API de fila de revisão por especialistas",
+      "SDK de push notification (Firebase Cloud Messaging)",
+      "SDK de analytics/crash reporting (Firebase Analytics / Sentry)"
+    ],
+    "escalabilidade": "Como a inferência principal roda no dispositivo do usuário, o crescimento da base de clientes não exige scale-up proporcional de servidores de processamento — o gargalo passa a ser distribuição de modelos (mitigado com CDN global) e serviços leves e stateless (licenciamento, assinatura, sync de taxonomia) que escalam horizontalmente via autoscaling serverless; um fallback de inferência em nuvem para dispositivos de baixo desempenho é dimensionado sob demanda e usado apenas por uma fração dos usuários.",
+    "custo_infra_estimado": "API/backend serverless: $30-80/mês; RDS Postgres pequeno (metadados de taxonomia e contas): $25-40/mês; CDN para distribuição de modelos e pacotes de dados: $20-50/mês; S3 para artefatos de modelo: $5-10/mês; analytics/crash (tier gratuito até certo volume): $0; fallback de inferência em nuvem (uso variável): $20-100/mês conforme adoção.",
+    "custo_por_cliente": "Inferência principal é gratuita (processamento no dispositivo do usuário). Custo marginal por cliente: fallback em nuvem usado em ~5% das identificações de baixo desempenho = 0,05 × $0,02/chamada = $0,001; banda de atualização de modelo via CDN amortizada = $0,001/usuário/mês; overhead de backend (leituras de DB, licenciamento) = $0,01/usuário/mês. Total ≈ $0,03-0,05 por cliente/mês, com usuário médio fazendo 20 identificações/mês — ordem de grandeza bem menor que um modelo cloud-first equivalente.",
+    "monetizacao": "Freemium: tier gratuito com limite de 3 identificações/dia e anúncios; tier Premium $4,99/mês ou $39,99/ano com identificações ilimitadas, download offline completo da base de espécies, revisão prioritária por especialista e sem anúncios. Métricas-alvo: conversão free→pago de 3-5% dos MAU; ARPU blended ~$2/mês; churn mensal estimado 5% → LTV = ARPU/churn = $40; CAC-alvo < $10 via aquisição orgânica em app stores e marketing de conteúdo, buscando razão LTV:CAC ≥ 4:1.",
+    "stack_sugerida": "Mobile: Flutter ou React Native + TensorFlow Lite (Android) / Core ML (iOS) para inferência on-device; Storage local: SQLite (Drift/Room) ou Realm; Backend: Node.js (NestJS) ou Go em funções serverless (AWS Lambda/API Gateway) para licenciamento, assinatura e distribuição de modelos; Banco: PostgreSQL (RDS) para contas e metadados taxonômicos; CDN: CloudFront ou Cloudflare para modelos e pacotes de dados; Armazenamento de artefatos: S3; Pagamentos: RevenueCat integrado a Stripe/Apple/Google Billing; Observabilidade: Firebase Analytics + Sentry; MLOps: PyTorch/TensorFlow para treino, MLflow ou Weights & Biases para pipeline, conversão para TFLite/Core ML/ONNX para deploy no edge; Push: Firebase Cloud Messaging."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 9,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Ferramenta de desenho técnico para engenheiros civis criarem plantas arquitetônicas detalhadas",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:28+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta descreve um editor CAD 2D com camadas, cotas automáticas e suporte a normas ABNT, mas esses recursos são comuns no mercado (AutoCAD, BricsCAD, QCAD) e o único elemento potencialmente diferenciador — conformidade ABNT nativa — não é desenvolvido como núcleo tecnológico próprio.",
+      "nota": 5
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica público-alvo (engenheiros civis, arquitetos, escritórios e construtoras) e propõe validação com grupo pequeno no MVP, porém não analisa concorrentes consolidados nem explicita por que o usuário migraria de ferramentas estabelecidas.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê editor web, aplicativo desktop Electron para uso offline, API REST/GraphQL, painel administrativo e visualizador mobile somente leitura para campo, cobrindo bem os diferentes contextos de uso.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona apenas planos diferenciados e bibliotecas premium de blocos, sem prever templates configuráveis, regras de normas parametrizáveis, padrões de camadas ou estilos por cliente/escritório sem código.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola conversão DWG e renderização de grandes projetos em filas assíncronas (RabbitMQ/SQS) com workers escaláveis horizontalmente e usa CDN para cache de desenhos renderizados.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista corretamente os principais custos (armazenamento de arquivos grandes, conversão CPU-intensiva, licenciamento ODA, servidores WebSocket sempre ativos), mas não propõe estratégias concretas de controle além do cache via CDN.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Define SaaS por assinatura por usuário/equipe com níveis por projetos, armazenamento e recursos (colaboração, exportação DWG) e plano enterprise com API, alinhando bem os tiers aos custos mais caros.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O MVP focado em desenho 2D com adição posterior de colaboração e bibliotecas paramétricas, somado a microsserviços e API, favorece evolução, embora a escolha em aberto do motor de renderização (Konva/Fabric vs. motor próprio) e a ausência de um modelo de dados de documento definido arrisquem reescrita futura.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (filas para conversão, S3 para arquivos, Redis/WebSockets para colaboração, tiers ligados aos custos), mas há tensão entre o MVP enxuto e a adoção imediata de microsserviços/Kubernetes, e o Electron offline conflita com colaboração em tempo real sem estratégia de sincronização definida.",
+      "nota": 7
+    }
+  }
+}

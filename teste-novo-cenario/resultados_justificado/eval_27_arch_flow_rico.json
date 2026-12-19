@@ -1,0 +1,47 @@
+{
+  "id": 27,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de gestão de frota interno para monitorar manutenção e rotas de caminhões",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:30+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta aponta Manutenção Preditiva e Otimização de Rotas como core domain (item_04), decide construí-los sob medida (item_03) e atribui a cada um um time de fluxo dedicado (item_07), mas não detalha a fonte de dados nem o modelo/abordagem de ML que sustentaria a 'preditiva'.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Há proposta de valor clara ('reduzir custo de manutenção e combustível, evitar paradas não planejadas') e segmentação em planos SaaS B2B, porém o produto é descrito como 'sistema de gestão de frota interno', o que contradiz o foco em clientes externos, e não há análise de concorrência nem de segmento-alvo.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "O item_12 prevê API REST, ingestão via webhook/MQTT para dispositivos, dashboard web para gestores, app mobile para motoristas, webhooks de alertas e barramento de eventos, cobrindo bem os diferentes atores e contextos de uso.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Só há menções indiretas ('regra de alerta, gatilho, severidade' no item_05, 'multi-tenancy por organização' no item_13 e 'regras específicas da frota' no item_02), sem prever explicitamente um motor de regras ou parametrização por cliente sem código, como planos de manutenção, restrições de rota ou limiares de alerta configuráveis.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "A ingestão de telemetria é isolada em plataforma com filas particionadas por veículo/frota, CQRS e read models (itens 10 e 13), mas a otimização de rotas e a inferência preditiva, que são as cargas mais caras, não são explicitamente separadas em workers assíncronos ou batch.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Os itens 14 e 15 trazem custo fixo (~$325/mês) e custo unitário (~$0,60/veículo/mês) detalhados, porém com premissas otimistas (Kafka gerenciado a $40/mês, apenas '3 serviços' para seis contextos) e sem mecanismos explícitos de controle, como retenção/compactação de telemetria, amostragem adaptativa ou limites de chamadas de mapa.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "O item_16 define pricing por veículo em três tiers, MRR, LTV (~$20.000, com conta consistente) e CAC alvo, com margem ampla frente ao custo de $0,60/veículo, mas o modelo é incoerente com um sistema 'interno' e coloca a roteirização, um dos diferenciais, apenas no tier Enterprise.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Bounded contexts com bancos próprios, eventos de domínio versionados, ACL para protocolos de hardware (J1939/OBD-II) e deploys independentes (itens 6, 10 e 11) permitem evoluir partes do sistema sem reescrever o todo.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Há boa ligação entre DDD, Team Topologies e eventos (core → times de fluxo → contratos de eventos), mas surgem contradições relevantes: o produto 'interno' é monetizado como SaaS, cinco times convivem com uma infra de ~$325/mês e '3 serviços', e a parceria Manutenção–Roteirização (item_06) é descrita como colaboração 'pontual' (item_09).",
+      "nota": 6
+    }
+  }
+}

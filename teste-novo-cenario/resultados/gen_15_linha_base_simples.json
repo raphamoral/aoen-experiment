@@ -1,0 +1,27 @@
+{
+  "id": 15,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca de validação de formulários reutilizável para aplicações web em diferentes frameworks",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:31:14+00:00",
+  "resposta": {
+    "o_que_construir": "Uma biblioteca core de validação de formulários, agnóstica de framework, escrita em TypeScript puro, com adaptadores/wrappers finos para integração com React, Vue, Angular, Svelte e uso vanilla JS. O core define schemas de validação (regras síncronas e assíncronas, mensagens de erro, i18n, validação condicional/cross-field) e expõe uma API pura de funções; os adaptadores traduzem esse núcleo para os padrões reativos de cada framework (hooks, composables, diretivas, etc).",
+    "como_comecar": "Definir a API pública do core (schema builder, engine de validação, tipos TypeScript) e implementar um conjunto mínimo de validadores (required, min/max, regex, email, custom) com testes unitários. Validar o design construindo primeiro o adaptador para React (maior demanda de mercado), depois generalizar para os demais frameworks.",
+    "tecnologias": "TypeScript, Vitest/Jest para testes, Rollup ou tsup para bundling (ESM/CJS/UMD), tamanho de bundle monitorado com size-limit, Changesets para versionamento monorepo, pnpm workspaces ou Turborepo para gerenciar os pacotes (core + adaptadores), Storybook ou Playground para demos interativos.",
+    "banco_dados": "Não aplicável ao core da biblioteca (é client-side e stateless). Opcionalmente, um site de documentação/playground pode usar um banco leve (ex: SQLite ou serviço gerenciado) para analytics de uso ou exemplos salvos pela comunidade, mas isso é periférico ao produto principal.",
+    "interfaces": [
+      "API programática (schema builder / funções de validação) consumida via import em código",
+      "Adaptadores específicos: hooks para React, composables para Vue, diretivas/services para Angular",
+      "CLI opcional para scaffolding de schemas de validação",
+      "Site de documentação com exemplos interativos (playground)",
+      "DevTools/extensão de navegador opcional para debug de validações em tempo real"
+    ],
+    "usuarios": "Desenvolvedores frontend e full-stack que constroem formulários em aplicações web, de projetos pessoais a equipes de produto em empresas, independente do framework escolhido.",
+    "escalabilidade": "Escalabilidade aqui é sobre performance em runtime (validações rápidas mesmo em formulários grandes, lazy evaluation, debounce configurável) e sobre tree-shaking/tamanho de bundle (cada adaptador e validador deve ser importável isoladamente). Arquitetura em monorepo com pacotes independentes permite escalar o número de frameworks suportados sem acoplar releases.",
+    "custos": "Custos operacionais baixos pois é uma biblioteca client-side sem backend obrigatório: principalmente CI/CD (GitHub Actions), hospedagem de documentação (Vercel/Netlify/GitHub Pages, tiers gratuitos), CDN para distribuição via npm/unpkg/jsdelivr (gratuito), e opcionalmente custos de manutenção humana (tempo de desenvolvedores open source).",
+    "monetizacao": "Modelo open-core: biblioteca base MIT/open source gratuita para adoção ampla; monetização via (1) suporte/consultoria enterprise, (2) addons premium como validadores avançados de compliance (LGPD/GDPR), integrações com serviços de terceiros, ou componentes de UI prontos, (3) patrocínios/GitHub Sponsors, (4) SaaS complementar opcional (ex: dashboard de analytics de formulários) para quem quiser telemetria agregada.",
+    "stack_sugerida": "TypeScript (core) + tsup/Rollup para build + Vitest para testes + pnpm workspaces/Turborepo para monorepo + adaptadores React/Vue/Angular/Svelte como pacotes separados + Zod-like API de schema + VitePress ou Docusaurus para documentação + GitHub Actions para CI/CD + Changesets para releases."
+  }
+}

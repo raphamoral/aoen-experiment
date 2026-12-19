@@ -1,0 +1,47 @@
+{
+  "id": 9,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Ferramenta de desenho técnico para engenheiros civis criarem plantas arquitetônicas detalhadas",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:32+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege o Drawing Engine client-side em Rust/WASM como núcleo de precisão dimensional, snapping e cotas, mas não define a estratégia numérica contra o arredondamento que ela mesma aponta como risco crítico, e a precisão sozinha não diferencia de CADs existentes, inclusive os web.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Define bem o público (engenheiros e projetistas de PMEs que aprovam plantas em prefeituras) e o posicionamento entre ferramentas genéricas sem precisão e o AutoCAD caro e pouco colaborativo, mas não traz dimensionamento de mercado nem análise de concorrentes diretos como CADs web e BIM.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Lista Web SPA, desktop Electron/Tauri para uso offline, API REST/GraphQL pública para ERPs, WebSocket de colaboração, exportadores DWG/DXF/IFC, painel administrativo e webhooks, cobrindo contextos de uso distintos e coerentes.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê normas regionais, unidades, idioma, carimbos CREA e permissões por Organization via feature flags, tabela de preferências e templates plugáveis por região, mas não detalha como o cliente cria ou edita regras e templates sem código.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Exportação PDF/DWG/DXF, renderização 3D e checagem normativa rodam em workers assíncronos com fila SQS/RabbitMQ, auto-scaling e notificação, nunca no caminho síncrono da edição, que também fica isolada no client WASM.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha o custo fixo (~$720-1.300/mês para 500 usuários) e o variável por exportação e por hora de colaboração (~$1,46/cliente), mas o custo de CPU por exportação parece superestimado e quase não há mecanismos de controle além do auto-scaling (cotas, compactação de eventos CRDT, limites por plano).",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Os tiers Free/Pro $29/Team $49/Enterprise $500+ estão alinhados às funcionalidades, e as contas fecham (LTV $1.200-2.000 vs CAC $150-300, ~1.200 pagantes × ~$40 ≈ $50k MRR), embora o churn de 3%/mês e o CAC sejam premissas não validadas.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "Prevê serviços separados em monorepo, upcasting de eventos CRDT para migrar o schema, versionamento semântico de API, testes de regressão visual do engine e feature flags por organização, o que sustenta evolução incremental sem reescrita.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "O local-first com CRDT reforça a tolerância a falhas e o isolamento de export, mas há tensões: DWG é tratado como 'especificação aberta' (é proprietário, e o ezdxf só cobre DXF), e o CRDT não trata conflitos semânticos de geometria, como cotas associadas a paredes editadas em paralelo.",
+      "nota": 7
+    }
+  }
+}

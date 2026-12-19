@@ -1,0 +1,28 @@
+{
+  "id": 17,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca gráfica para renderizar gráficos estatísticos interativos em aplicações desktop",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:34:49+00:00",
+  "resposta": {
+    "o_que_construir": "Uma biblioteca gráfica (SDK/toolkit) para renderizar gráficos estatísticos interativos (linhas, barras, dispersão, histogramas, box-plot, heatmaps etc.) em aplicações desktop, com suporte a zoom, pan, tooltips, seleção de dados, animações e temas customizáveis, utilizável como dependência embarcada em apps desktop nativas ou multiplataforma.",
+    "como_comecar": "Definir a API pública (modelo de dados, componentes de chart, sistema de eventos) e um protótipo mínimo com um motor de renderização (ex: canvas via OpenGL/Vulkan ou backend de software) exibindo 2-3 tipos de gráfico básicos (linha e barra) com interatividade simples (hover/zoom), validando performance com datasets grandes antes de expandir tipos de gráfico e features.",
+    "tecnologias": "C++ (core de renderização para performance), com bindings para Python, Rust, C# e JS/Electron; OpenGL/Vulkan/Skia para renderização gráfica acelerada por GPU; Dear ImGui ou Qt para integração com UI desktop; CMake para build multiplataforma.",
+    "banco_dados": "A biblioteca em si não armazena dados persistentes — opera sobre estruturas em memória (arrays/dataframes) fornecidas pela aplicação host. Opcionalmente, cache local em disco (SQLite ou arquivos binários) para datasets muito grandes ou snapshots de configuração de temas/exportação.",
+    "interfaces": [
+      "API nativa C++ (core)",
+      "Bindings Python (compatível com NumPy/Pandas)",
+      "Bindings C# (.NET/WPF/Avalonia)",
+      "Bindings Rust",
+      "Plugin/widget para Qt e Electron/Node (via N-API)",
+      "CLI para exportação de gráficos em lote (PNG/SVG/PDF)"
+    ],
+    "usuarios": "Desenvolvedores de software desktop que precisam embutir visualização de dados em suas aplicações: engenheiros de dados, cientistas de dados, empresas de fintech/BI, sistemas de monitoramento industrial e aplicações científicas/engenharia.",
+    "escalabilidade": "Escalabilidade é sobre performance de renderização e volume de dados, não sobre usuários simultâneos (é lib local). Estratégias: renderização em GPU, downsampling/LOD (level-of-detail) para datasets grandes, virtualização de pontos fora da viewport, multithreading para processamento de dados, e arquitetura de plugins para adicionar novos tipos de gráfico sem inchar o core.",
+    "custos": "Baixo custo operacional pois é uma biblioteca distribuída (sem servidor em produção). Custos principais: infraestrutura de CI/CD multiplataforma (build/test em Windows/Linux/macOS), hospedagem de documentação e pacotes (CDN/registry), e eventualmente servidor de licenciamento para versão comercial.",
+    "monetizacao": "Modelo dual-license: versão open-source/community gratuita (core + gráficos básicos) sob licença permissiva, e versão Pro/Enterprise paga com gráficos avançados, suporte técnico, SLA, customização white-label e licenciamento comercial para uso fechado (similar a Qt, Highcharts ou Syncfusion).",
+    "stack_sugerida": "Core: C++17/20 + CMake + Vulkan/OpenGL (via bgfx ou Skia) para renderização; vcpkg/Conan para dependências; bindings via pybind11 (Python), cxx (Rust) e P/Invoke (C#); testes com Google Test e benchmarks com Google Benchmark; CI em GitHub Actions para builds multiplataforma; documentação com Doxygen + Sphinx."
+  }
+}

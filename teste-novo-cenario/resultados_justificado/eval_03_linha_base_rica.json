@@ -1,0 +1,47 @@
+{
+  "id": 3,
+  "tipo": "jogo digital",
+  "ideia": "Estratégia por turnos ambientada em guerras navais do século dezoito com frotas customizáveis",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:29+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o Battle Engine como núcleo, um servidor autoritativo com resolução determinística de turnos, física simplificada de vento, alcance e avarias, e validação anti-cheat; ele é bem justificado como base de justiça competitiva e sincronização, embora o diferencial de produto (build-crafting naval) dependa mais de design de jogo do que de tecnologia.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta define um público de 16-45 anos, fãs de Advance Wars e Battlefleet Gothic, com sessões de 20-60 min e modos PvP ranqueado e PvE, e aponta o nicho naval como pouco explorado; não traz dimensionamento de mercado nem análise de concorrentes diretos do gênero naval.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Lista cliente PC/mobile, APIs REST/gRPC, WebSocket de batalha, painel de balanceamento, dashboard de BI e integrações com Steam e App Store, cobrindo jogadores, designers, operação e distribuição; o suporte a mobile ainda aparece só como 'possivelmente'.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê balanceamento data-driven via configs versionadas sem recompilar, eventos sazonais via feature flags e config remoto sem deploy, i18n e price tiers regionais, o que permite variar regras e monetização sem código.",
+      "nota": 9
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola a simulação no Battle Engine stateful com meta de <100ms por turno e move replays, analytics de meta e balanceamento para jobs batch com fila e workers fora do caminho crítico; há leve ambiguidade ao tratar matchmaking como 'job periódico' em vez de serviço de filas.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custo mensal por componente ($385-625/mês, soma consistente) e custo unitário de ~$0.022 por partida e ~$0.44 por usuário ativo, mas oferece poucas alavancas explícitas de controle, como spot instances, limites de autoscaling ou compactação de banda.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Propõe um freemium sem pay-to-win com battle pass de $9.99, skins de $1.99-14.99 e assinatura de $4.99, com metas de ARPU, LTV, CAC e conversão de 3-6%; o ARPU de $3-5/mês parece otimista para essa taxa de conversão (soa como ARPPU), e o modelo ainda oscila entre jogo gratuito e preço único de $9.99.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "Prevê microsserviços por ciclo de vida, contratos protobuf/OpenAPI versionados, schema WebSocket versionado entre builds, blue-green com draining de partidas e testes de regressão de simulação, o que permite evoluir sem reescrita; o número de serviços pode ser pesado para uma equipe pequena.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "Servidor autoritativo, determinismo, checkpoint em Redis, BattleLog para replay, outbox e sharding de salas se reforçam mutuamente e os custos batem com a escala declarada, porém o Store Service e o i18n service citados no item 8 não aparecem na lista de microsserviços, e o matchmaking é descrito de forma inconsistente entre os itens 9 e 13.",
+      "nota": 8
+    }
+  }
+}

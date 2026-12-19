@@ -1,0 +1,47 @@
+{
+  "id": 6,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Programa de edição de vídeo voltado para montagem de documentários em múltiplas faixas",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:06+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o motor de timeline multi-faixa com player sincronizado e destaca diferenciais específicos para documentários (transcrição automática, marcação de entrevistas, organização de rushes, sincronização multicâmera), embora o motor em si não seja diferenciado frente a NLEs consolidados.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica público claro (documentaristas, jornalistas multimídia, estúdios e freelancers com grandes volumes de material bruto), mas não analisa concorrentes estabelecidos nem articula explicitamente por que esses usuários migrariam.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê aplicativo desktop multiplataforma como interface principal e um web companion opcional para revisão/comentários colaborativos, cobrindo os contextos de edição e de revisão.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta menciona apenas tiers de licença e uma arquitetura de plugins para efeitos/codecs, sem prever presets, templates de workflow ou comportamento configurável por cliente sem código (templates de documentário aparecem só como add-on pago).",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa explicitamente renderização, transcrição e transcodificação em workers assíncronos executáveis localmente ou na cloud, além de usar cache de proxies de baixa resolução e aceleração GPU para preview.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista custos relevantes (engenharia especializada, licenciamento de patentes H.264/HEVC, cloud opcional, manutenção multiplataforma) e reduz custo de infraestrutura ao manter processamento local por padrão, mas não detalha mecanismos de controle como cotas ou repasse de custo de cloud.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe licença perpétua ou assinatura com tiers indie/estúdio e add-ons pagos (plugins, templates, IA premium, armazenamento em nuvem), um modelo viável e alinhado ao mercado de NLEs, ainda que sem precificação ou validação.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O MVP focado no core, a arquitetura de plugins, os workers que migram de local para cloud e o formato de projeto versionado permitem crescer sem reescrever, embora a indecisão entre Qt e Tauri e entre C++ e Rust represente risco de retrabalho.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (motor nativo com FFmpeg e GPU, proxies para máquinas modestas, projeto local com referências à mídia e PostgreSQL+S3 para colaboração), mas alternativas em aberto como 'Qt ou Electron+Rust via Tauri' e a mistura de Python/ONNX com bindings nativos diluem a consistência.",
+      "nota": 7
+    }
+  }
+}

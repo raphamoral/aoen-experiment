@@ -1,0 +1,47 @@
+{
+  "id": 21,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema embarcado de semáforo urbano que ajusta tempos conforme fluxo de veículos",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:13+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o core como o algoritmo de decisão de tempos de fase mais a camada de ingestão e normalização de dados de sensoriamento, e o separa explicitamente do hardware físico; porém não diz o que torna esse algoritmo superior a soluções adaptativas já estabelecidas como SCOOT e SCATS.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta mira prefeituras, órgãos de mobilidade e concessionárias, começando por municípios de médio porte com cruzamentos críticos e sem verba para retrofit completo, o que é uma cunha de entrada bem argumentada, embora não analise concorrentes nem barreiras de licitação e homologação.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "A proposta prevê cinco interfaces (controlador de borda, dashboard de operadores com override, app de técnicos, API de integração com SCOOT/SCATS e painéis VMS) e vincula cada uma a um contexto de uso e a uma abertura de mercado distinta.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "O onboarding de um novo cruzamento é feito por arquivo JSON/YAML com tempos mínimos e máximos, fases, prioridades, horários de pico, regras legais e tipo de sensor, e só exige código novo quando o fabricante do sensor não é suportado, porém faltam versionamento, validação e controle de mudança para parâmetros críticos de segurança.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "O worker de otimização é assíncrono e fica separado do controlador por filas MQTT/Kafka, e o controlador mantém um fallback local de timing fixo, isolando de forma sólida tanto a carga de processamento quanto a segurança viária, embora o item 06 sugira que o controlador chame o serviço localmente via cache/edge, o que contradiz parcialmente o item 10.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "A proposta detalha o custo fixo (~$315/mês para 50 cruzamentos) e o custo unitário por cruzamento, mas o item 12 tem uma inconsistência aritmética: os componentes são rotulados por mês, somam $0,18 e depois são tratados como custo diário para chegar a $5,40/mês; além disso, não descreve mecanismos de controle de custo além do auto-scaling.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "A proposta define tiers SaaS B2G de $40, $80 e $150 por cruzamento, com estimativas de CAC e LTV e expansão dentro da mesma conta, o que é viável, mas a margem de 93% ignora CAC, suporte e manutenção, e o item 05 cita receita de hardware que o item 12 atribui ao CAPEX do cliente.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "O contrato estável da fila de comandos e a interface abstrata de 'sinal de fluxo' permitem trocar a heurística por ML via rolling update e trocar fornecedores de sensor sem mexer no firmware nem no core.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "Desacoplamento por filas, fallback local, configuração declarativa e custo marginal baixo se reforçam mutuamente, mas há contradições sobre o papel do controlador (itens 06 e 10), sobre a receita de hardware (itens 05 e 12) e na conta de custo unitário.",
+      "nota": 7
+    }
+  }
+}

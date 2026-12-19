@@ -1,0 +1,47 @@
+{
+  "id": 10,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Dicionário de línguas indígenas brasileiras com pronúncia em áudio e tradução offline",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:17+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o Pacote de Idioma Offline (bundle versionado com léxico, áudios Opus, índice FTS5 e busca fuzzy embutida) como núcleo e explica que toda a proposta de valor depende dele, mas a busca fonética para grafias não padronizadas é citada sem detalhar o algoritmo.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta segmenta bem os públicos (comunidades indígenas, professores de educação escolar indígena, linguistas, ONGs, FUNAI) e o contexto de uso (baixa conectividade, Android de entrada), mas não dimensiona o mercado nem trata a governança comunitária sobre os dados além do consentimento do falante.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "A proposta prevê sete interfaces distintas (app mobile, CMS web de curadoria, APIs de conteúdo e distribuição, upload de áudio para campo, dashboard de analytics e CLI de build), cada uma ligada a um ator específico.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta oferece variação por pacotes modulares, flags de dialeto no manifest, versões lite/completa e sync adaptativo por conectividade, mas não prevê configuração por cliente institucional (escola, ONG) sem código, como vocabulários customizados ou branding.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta isola explicitamente a compressão de áudio, a geração de índices fuzzy/fonéticos e o build/assinatura de pacotes em pipeline assíncrono (AWS Batch/GitHub Actions) disparado pela aprovação de curadores, nunca no cliente nem no caminho de requisição.",
+      "nota": 10
+    },
+    "consideracao_custo": {
+      "justificativa": "A proposta identifica a banda como custo dominante, usa deltas de ~2MB e sugere Cloudflare R2 para reduzir egress, mas o preço de CloudFront de $0.01-0.02/GB está subestimado para volumes iniciais e não confere com a faixa de $10-50/mês do item 14.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "A proposta combina gratuidade para comunidades, tiers institucional ($15-49/mês) e educacional, e grants/parcerias públicas, mas a sustentação depende principalmente de subsídios incertos e o CAC de $20-50 por cliente institucional via outreach direto é otimista.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A proposta desacopla o conteúdo linguístico do binário do app, versiona contratos e pacotes semanticamente com compatibilidade mínima no manifest, e usa deltas e validação automatizada, o que permite evoluir sem reescrita.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões de offline-first, SQLite/FTS5, Opus, CDN, outbox e build assíncrono se reforçam mutuamente, mas o fluxo menciona que o usuário pode 'falar' um termo sem prever reconhecimento de voz offline, e o item 17 atribui ao FTS5 uma busca fonética que ele não oferece nativamente.",
+      "nota": 8
+    }
+  }
+}

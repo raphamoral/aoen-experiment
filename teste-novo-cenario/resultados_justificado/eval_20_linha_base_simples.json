@@ -1,0 +1,47 @@
+{
+  "id": 20,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de geladeira industrial que controla temperatura e alerta falhas de refrigeração",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:08:20+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo a máquina de estados de controle térmico com detecção de falhas (compressor travado, degelo falho, sensor defeituoso) e log para manutenção preditiva, mas não explicita o que diferencia essa solução de controladores comerciais já existentes no mercado.",
+      "nota": 6
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica bem os públicos (operadores, manutenção, gestores de facilities, integradores SCADA/BMS, fabricantes para garantia) e cita certificações de segurança alimentar, porém não dimensiona o mercado nem articula uma proposta de valor clara frente aos concorrentes.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê um conjunto amplo e adequado a cada contexto: display/teclado local, API REST/MQTT, dashboard web, app móvel com push, Modbus/BACnet para SCADA/BMS e porta serial/USB para diagnóstico em fábrica.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona 'arquivos de configuração/perfis' para atender múltiplos modelos de geladeira e configuração in loco por botões, mas não detalha setpoints, limiares de alarme ou regras de alerta configuráveis por cliente remotamente sem código.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa HAL da camada de controle no firmware e mantém o controle crítico local, enquanto o backend usa broker MQTT com processamento assíncrono e Redis para alertas; ainda assim, não isola explicitamente cargas pesadas como análises de manutenção preditiva.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista de forma abrangente os custos de hardware por unidade, conectividade, cloud, certificação, manutenção OTA e equipe 24/7, mas não propõe mecanismos para controlá-los, como agregação de telemetria, retenção/downsampling ou escolha de MCU por custo.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe modelo múltiplo e coerente com o domínio: venda de hardware, assinatura SaaS de monitoramento, contratos de manutenção preditiva, licenciamento OEM do firmware e serviços de integração SCADA/BMS, embora sem precificação ou priorização.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "HAL desacoplada, base única de firmware com perfis por modelo, OTA com assinatura via mcuboot e rollout canário, além de backend com particionamento por tenant, permitem evoluir sem reescrever.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (buffer offline em LittleFS alimentando MQTT/TLS, TimescaleDB para séries temporais, Modbus para integração industrial, OTA segura), com pequenas indefinições como STM32 vs ESP32 e Node.js vs Python deixadas em aberto.",
+      "nota": 8
+    }
+  }
+}

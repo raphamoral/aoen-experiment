@@ -1,0 +1,26 @@
+{
+  "id": 24,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema de controle embarcado em colheitadeira agrícola que otimiza velocidade de corte",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:35:57+00:00",
+  "resposta": {
+    "o_que_construir": "Sistema embarcado de controle em tempo real que monitora sensores de carga do motor, perda de grãos, umidade, velocidade de avanço e torque, ajustando automaticamente a velocidade de corte/avanço da colheitadeira para maximizar eficiência de colheita e minimizar perdas e danos ao maquinário.",
+    "como_comecar": "Começar pelo levantamento de requisitos com agrônomos e operadores de máquinas, definição do loop de controle (sensores -> algoritmo de decisão -> atuadores), e prototipagem em bancada com um microcontrolador simulando sinais reais antes de ir a campo.",
+    "tecnologias": "C/C++ para firmware em RTOS (FreeRTOS ou Zephyr), barramento CAN (padrão ISOBUS/ISO 11783) para comunicação entre ECUs, sensores de fluxo de grãos/perda (sensores de impacto), encoder de velocidade, controle PID ou algoritmo adaptativo (fuzzy logic ou ML embarcado leve) para otimização de velocidade.",
+    "banco_dados": "Armazenamento local em memória flash/EEPROM para logs operacionais (buffer circular), com sincronização periódica via telemetria (celular/satélite) para um banco em nuvem (time-series DB como InfluxDB ou TimescaleDB) quando houver conectividade.",
+    "interfaces": [
+      "Painel/display na cabine (HMI touchscreen) para o operador",
+      "Interface CAN/ISOBUS com outros módulos da colheitadeira",
+      "API/telemetria para plataforma de gestão agrícola (dashboard web/mobile)",
+      "Porta de diagnóstico (OBD-like) para manutenção"
+    ],
+    "usuarios": "Operadores da colheitadeira em campo, gestores de frota agrícola, equipes de manutenção e engenheiros de agricultura de precisão que analisam dados pós-colheita.",
+    "escalabilidade": "Sim: arquitetura modular permitindo reuso do firmware em diferentes modelos de colheitadeira, atualização OTA de parâmetros/algoritmos, e agregação de dados de múltiplas máquinas na nuvem para fine-tuning dos modelos de otimização por frota/safra.",
+    "custos": "Custos de hardware (sensores robustos para ambiente agrícola, controladores industriais certificados), conectividade (dados via satélite em áreas remotas), manutenção/calibração periódica dos sensores, e certificação de segurança funcional (ISO 25119) para máquinas agrícolas.",
+    "monetizacao": "Venda do módulo de hardware embarcado para fabricantes de colheitadeiras (OEM) ou como kit de retrofit, combinada com assinatura SaaS para o dashboard de analytics/telemetria e atualizações de algoritmos de otimização.",
+    "stack_sugerida": "Firmware: C/C++ sobre FreeRTOS/Zephyr; Comunicação: CAN bus com ISOBUS; Backend nuvem: Node.js/Python com TimescaleDB; Dashboard: React + biblioteca de gráficos; Telemetria: MQTT sobre celular/satélite."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": 21,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema embarcado de semáforo urbano que ajusta tempos conforme fluxo de veículos",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:39:23+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do cidadão (mobilidade segura e fluida) -> necessidade da prefeitura/orgão de trânsito (reduzir congestionamento e acidentes) -> sistema de controle de tráfego -> semáforo inteligente com sensores -> controlador embarcado que ajusta tempos de sinal -> atuação física nas lâmpadas/sinaleiros -> dados de fluxo retroalimentando o sistema central de gestão de tráfego",
+    "wardley_map": {
+      "sensoriamento_de_veiculos_fisico": "commodity (sensores de indução, câmeras, radar já são produtos maduros no mercado)",
+      "hardware_controlador_semaforo": "produto (controladores de tráfego são produtos industriais padronizados, certificados)",
+      "firmware_de_controle_basico_de_sinal": "produto (RTOS e bibliotecas de controle de semáforo já existem e são compradas)",
+      "algoritmo_de_otimizacao_adaptativa_de_fluxo": "sob medida (lógica proprietária de ajuste dinâmico é o diferencial competitivo)",
+      "modelo_preditivo_de_trafego_com_ml": "gênese (aplicação de ML a fluxo urbano específico da cidade ainda é experimental)",
+      "comunicacao_entre_semaforos_v2x": "sob medida (protocolos de coordenação inter-cruzamento são específicos do domínio)",
+      "dashboard_central_de_monitoramento": "produto (plataformas de gestão de tráfego/SCADA já existem)",
+      "conectividade_4g_5g_lora": "commodity (infraestrutura de telecom já estabelecida)",
+      "armazenamento_de_series_temporais": "commodity (bancos de time-series como TimescaleDB/InfluxDB são padrão de mercado)",
+      "fonte_de_energia_e_backup": "commodity (nobreaks e fontes já são componentes padronizados)"
+    },
+    "build_buy_decisions": {
+      "construir": "Algoritmo de otimização adaptativa de fluxo, lógica de coordenação entre cruzamentos (ondas verdes), modelo preditivo de ML para fluxo específico da cidade — são o core differentiator e não existem prontos adaptados à malha viária local",
+      "comprar": "Hardware do controlador de semáforo (certificado por órgãos de trânsito), sensores de detecção veicular (indutivos/câmera/radar), RTOS embarcado, módulos de conectividade 4G/5G/LoRa — já são produtos maduros e certificação própria seria caro e redundante",
+      "usar_como_commodity": "Banco de dados de séries temporais (TimescaleDB), infraestrutura cloud (AWS/Azure), fontes de energia/nobreak, protocolos de rede padrão (NTCIP, MQTT)"
+    },
+    "core_domain": "Algoritmo de otimização adaptativa de tempos de sinal com base em fluxo real e coordenação inter-cruzamentos — é o que gera valor competitivo (redução de congestionamento) e não pode ser terceirizado sem perder o diferencial",
+    "bounded_contexts": {
+      "controle_de_sinal": "Linguagem ubíqua: fase, estágio, tempo de verde/amarelo/vermelho, ciclo, plano de tempo, intervalo de segurança",
+      "deteccao_de_fluxo": "Linguagem ubíqua: contagem de veículos, ocupação, velocidade média, fila, densidade de tráfego",
+      "coordenacao_de_corredor": "Linguagem ubíqua: onda verde, offset, corredor, defasagem entre cruzamentos",
+      "gestao_central_de_trafego": "Linguagem ubíqua: incidente, zona, plano de contingência, operador, prioridade de emergência",
+      "telemetria_e_diagnostico": "Linguagem ubíqua: health-check, falha de hardware, log de evento, manutenção preventiva",
+      "conformidade_regulatoria": "Linguagem ubíqua: norma NTCIP, certificação, auditoria, tempo mínimo legal de pedestre"
+    },
+    "context_mapping": {
+      "controle_de_sinal_com_deteccao_de_fluxo": "Cliente-fornecedor: controle de sinal consome dados de detecção como entrada direta para decisão de tempos",
+      "coordenacao_de_corredor_com_controle_de_sinal": "Parceria: ambos evoluem juntos pois a coordenação depende de mudanças simultâneas no modelo de fases",
+      "gestao_central_com_controle_de_sinal": "Camada anticorrupção: comandos externos (prioridade de emergência) passam por um adaptador que traduz comandos genéricos NTCIP para o modelo interno de fases do controlador",
+      "telemetria_com_demais_contextos": "Conformista: telemetria apenas observa e registra eventos dos outros contextos sem impor modelo",
+      "conformidade_regulatoria_com_controle_de_sinal": "Cliente-fornecedor: regras legais (tempo mínimo de pedestre) são contrato que o controle de sinal deve respeitar"
+    },
+    "team_topologies": {
+      "time_de_fluxo_controle_de_sinal": "Dono do algoritmo de ajuste de tempos e lógica de fases — time de fluxo principal, entrega valor direto",
+      "time_de_fluxo_coordenacao_de_corredor": "Dono da lógica de onda verde entre cruzamentos vizinhos",
+      "time_de_plataforma_telemetria_e_infra_embarcada": "Fornece infraestrutura comum (OTA updates, monitoramento, conectividade) como self-service para os times de fluxo",
+      "time_de_subsistema_complicado_deteccao_e_sensores": "Especialistas em visão computacional/radar e calibração de sensores, domínio técnico profundo isolado dos times de fluxo",
+      "time_de_habilitacao_dados_e_ml": "Apoia os times de fluxo na adoção de modelos preditivos de ML, transferindo conhecimento sem ser dono do código final"
+    },
+    "cognitive_load": "Cada time de fluxo foca em um único bounded context (ex.: só fases de sinal, só coordenação), delegando sensoriamento complexo ao time de subsistema complicado e infraestrutura repetitiva (deploy, telemetria, OTA) ao time de plataforma via self-service, mantendo o escopo intrínseco pequeno o suficiente para ser dominado por 5-8 pessoas",
+    "interaction_modes": {
+      "controle_de_sinal_com_plataforma": "X-as-a-Service: time de plataforma oferece telemetria/deploy como serviço self-service, sem reunião constante",
+      "controle_de_sinal_com_deteccao": "Colaboração: nas fases iniciais de calibração de sensores em cada cruzamento, exige trabalho conjunto próximo",
+      "time_de_habilitacao_ml_com_times_de_fluxo": "Facilitação: time de ML orienta e capacita temporariamente até os times de fluxo ganharem autonomia no uso de modelos preditivos"
+    },
+    "flow_optimization": "O fluxo de valor é otimizado isolando a lógica de decisão de tempos (core domain) do hardware e sensores (commodity/produto), permitindo deploys independentes do algoritmo via OTA sem recertificar hardware. Gargalos previstos: certificação regulatória de mudanças no algoritmo de sinal (processo lento e manual) e a dependência de calibração física de sensores por cruzamento, que não escala automaticamente com software",
+    "independent_streams": "Cada corredor/região de cruzamentos é tratado como um fluxo de valor independente com seu próprio plano de coordenação, permitindo que o time de coordenação de corredor implante mudanças em uma região sem impactar outras; a camada anticorrupção isola o núcleo de controle de sinal de mudanças no sistema central de gestão, evitando acoplamento cruzado entre fluxos",
+    "interfaces": [
+      "API NTCIP para comunicação com sistema central de gestão de tráfego",
+      "Interface de sensor (indutivo/câmera/radar) para ingestão de dados de fluxo",
+      "Protocolo MQTT para telemetria e health-check remoto",
+      "Interface de atuação física para lâmpadas/sinaleiros (relés de potência)",
+      "API de coordenação V2X entre semáforos vizinhos",
+      "Interface OTA (over-the-air) para atualização de firmware/algoritmo",
+      "Painel administrativo web para operadores de trânsito"
+    ],
+    "escalabilidade": "Escala horizontalmente por cruzamento: cada controlador embarcado opera de forma autônoma (edge computing), sem depender de um servidor central para decisões em tempo real, apenas reportando telemetria assíncrona; o sistema central escala via arquitetura cloud elástica (auto-scaling) para agregação de dados de milhares de cruzamentos, e a coordenação de corredor é particionada geograficamente para evitar gargalo central único",
+    "custo_infra_estimado": "Edge (por cruzamento): Hardware controlador $800-1500 (CAPEX único), Conectividade 4G/LoRa: $5-10/mês por unidade. Cloud central (para 1000 cruzamentos): Servidores/compute (AWS EC2 ou similar): $400/mês, Banco de séries temporais (TimescaleDB gerenciado): $250/mês, Armazenamento de logs/vídeo (S3): $100/mês, Banda/transferência de dados: $80/mês, Monitoramento e alertas: $50/mês",
+    "custo_por_cliente": "Por cruzamento/mês: Conectividade $7 + Processamento cloud proporcional (compute+storage+banda dividido por 1000 cruzamentos ≈ $0.88) + Manutenção preventiva amortizada $3 = aproximadamente $10.88/cruzamento/mês em custo operacional recorrente (excluindo CAPEX do hardware)",
+    "monetizacao": "Modelo B2G/B2B por contrato municipal: Plano Básico (controle adaptativo simples, sem coordenação entre cruzamentos): $25/cruzamento/mês; Plano Corredor (com coordenação de onda verde): $45/cruzamento/mês; Plano Smart City (com ML preditivo e dashboard analítico completo): $70/cruzamento/mês. Métricas: MRR estimado para 1000 cruzamentos em mix de planos (~$40 médio) = $40.000/mês; CAC alto por ser venda institucional (licitação), estimado $15.000-30.000 por contrato municipal; LTV elevado dado contratos plurianuais típicos de infraestrutura pública (5-10 anos), tornando o modelo viável mesmo com CAC alto",
+    "stack_sugerida": "Embarcado: C/C++ sobre RTOS (FreeRTOS ou Zephyr) para controle determinístico de tempo real; ML: TensorFlow Lite para inferência embarcada de previsão de fluxo; Comunicação: MQTT sobre 4G/LoRaWAN, protocolo NTCIP para integração com sistemas de gestão; Backend central: Node.js ou Go para APIs, TimescaleDB para séries temporais, Kafka para ingestão de eventos em escala; Cloud: AWS IoT Core ou Azure IoT Hub para gestão de dispositivos; Frontend: React para dashboard de operadores; Observabilidade: Prometheus + Grafana para monitoramento de frota de controladores"
+  }
+}

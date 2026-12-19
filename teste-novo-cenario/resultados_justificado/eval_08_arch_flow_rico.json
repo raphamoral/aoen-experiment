@@ -1,0 +1,47 @@
+{
+  "id": 8,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Gerenciador de coleções de selos e moedas com catalogação detalhada e fotos",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:50+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo a catalogação com taxonomia específica de selos e moedas (condição, variantes, referências cruzadas Scott, Yeoman e Krause) mais o motor de avaliação de valor, o que é claro e justificado, mas o reconhecimento de imagem fica como 'gênese' fora do core e a dependência de catálogos licenciados de terceiros enfraquece a defensabilidade.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica o colecionador como público e propõe aquisição em comunidades e fóruns, mas não analisa concorrentes já estabelecidos (ex.: Numista, Colnect, StampManage) e trata os dados de catálogo como 'licenciados ou raspados' sem considerar o risco legal de direitos autorais do Scott e do Krause.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê web (Next.js) ou app mobile (Flutter) para fotografar itens, além de APIs REST/GraphQL, webhooks de eventos e exportação PDF/CSV, porém deixa a escolha web versus mobile como 'ou' em vez de definir interfaces complementares por contexto de uso.",
+      "nota": 6
+    },
+    "configurabilidade": {
+      "justificativa": "A única variação por cliente prevista é por plano (limites de itens e funcionalidades por tier), sem campos personalizados, taxonomias definidas pelo usuário ou templates configuráveis, embora 'Template' apareça apenas na linguagem do contexto de Exportação.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola thumbnails e reconhecimento de imagem em fila assíncrona (SQS/BullMQ) com workers escaláveis independentemente, desacopla upload de foto do salvamento do item e coloca ML num subsistema complicado separado consumido via API.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custo mensal de infraestrutura (~$122-142) e custo unitário por item com cache para cotações, mas omite custos de ML/reconhecimento, licenciamento de catálogos e APIs de preço externas, e erra o preço de storage ($0.000023/GB em vez de ~$0.023/GB).",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Define freemium com tiers Básico ($4,99) e Premium ($9,99) bem diferenciados e métricas de CAC/LTV, porém a premissa de churn de 3-4% (~25-33 meses de vida média) não fecha com os '18-24 meses' citados, e anúncios num nicho pequeno tendem a render pouco.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Bounded contexts com camadas anticorrupção, eventos de domínio (ItemCatalogado, FotoAnexada) e Mídia plugável permitem evoluir partes isoladamente, embora a topologia de cinco times e a separação em serviços sejam prematuras para um produto que mira algumas centenas de assinantes.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "A cadeia necessidades → contextos → times → APIs é consistente, mas o reconhecimento de imagem recebe um time dedicado sem constar no core nem no orçamento, e a integração Catalogação–Avaliação é descrita ora como API síncrona, ora como evento assíncrono.",
+      "nota": 7
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": 15,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca de validação de formulários reutilizável para aplicações web em diferentes frameworks",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:31:17+00:00",
+  "resposta": {
+    "fase1_core": "Motor de validação agnóstico de framework: um fluxo puro entrada→transformação→saída, onde entrada = (schema de regras + dados do formulário), transformação = engine de avaliação de regras (síncronas, assíncronas, cross-field), saída = resultado estruturado (válido/inválido + mapa de erros por campo). O diferencial não é 'validar campos', mas ser o único motor que roda idêntico no client, no server e em qualquer framework de UI, eliminando duplicação de lógica de validação entre front e back.",
+    "fase1_mercado": "Times de frontend/fullstack em produtos SaaS e e-commerce que mantêm múltiplos stacks (React, Vue, Angular, Svelte) ou que sofrem com validação duplicada entre cliente e servidor. Mercado primário: equipes de engenharia de produto em empresas médias/grandes com múltiplos squads usando frameworks diferentes; mercado secundário: construtores de formulários no-code/low-code que precisam de um motor de regras embutível.",
+    "fase1_extensivel": "Sim. O core é escrito em TypeScript puro, sem dependência de nenhuma lib de UI ou de reatividade. Regras são plugáveis via interface de validator (function(value, context) => ErrorOrNull), permitindo registrar validadores customizados sem tocar no motor. Schemas podem vir de JSON, código ou futuramente JSON Schema/OpenAPI, então o core não trava em um único formato de definição nem em um único fornecedor de hospedagem.",
+    "fase2_interfaces": [
+      "Adapter React (hooks: useForm/useField)",
+      "Adapter Vue (composables)",
+      "Adapter Angular (service/diretivas)",
+      "Adapter Svelte (stores)",
+      "Adapter Web Components/Vanilla JS",
+      "Validação server-side Node.js (mesmo schema do frontend)",
+      "Cloud Dashboard (schema registry + analytics de erros de formulário)"
+    ],
+    "fase2_justificativa_mercado": "Cada adapter de framework abre o mercado dos desenvolvedores daquele ecossistema, que hoje reescrevem validação do zero ou usam libs presas a um único framework. O adapter server-side abre o mercado 'validação isomórfica' (schema único front+back), forte argumento de venda contra concorrentes client-only. O Cloud Dashboard abre o mercado de times de produto/UX que querem ver onde usuários travam em formulários — monetizável, diferente da lib em si.",
+    "fase2_service_layer": "Nenhum adapter contém lógica de regra. Todo adapter apenas: (1) coleta eventos de UI do framework, (2) chama a função pura validate(schema, data, context) do core, (3) traduz o ValidationResult de volta para o estado idiomático do framework (state do React, ref do Vue, etc). Isso garante que corrigir ou evoluir uma regra no core propaga para todos os frameworks sem reescrever adapters.",
+    "fase3_fluxo_fixo": "Pipeline fixo: definição do schema → binding de dados do formulário → execução ordenada das regras (síncronas depois assíncronas) → agregação de erros por campo → emissão do resultado → (opcional) envio de evento de telemetria. Esse fluxo nunca muda entre clientes.",
+    "fase3_parametros_configuraveis": [
+      "Conjunto de regras por campo (required, min, max, regex, custom fn)",
+      "Mensagens de erro e locale (i18n)",
+      "Gatilho de validação (onChange, onBlur, onSubmit)",
+      "Debounce de validação assíncrona",
+      "Dependências cross-field (ex: confirmar senha)",
+      "Origem do schema (JSON estático, API remota, código)",
+      "Plugins de validadores customizados habilitados",
+      "Nível de telemetria enviado ao dashboard (on/off, amostragem)"
+    ],
+    "fase3_novo_cliente": "Onboarding via npm install + arquivo de configuração de schema (JSON/TS) e, para o tier Cloud, uma chave de API gerada no dashboard que ativa o registry de schemas e a telemetria daquele cliente. Nenhuma alteração de código do core ou dos adapters é necessária — só parâmetros novos.",
+    "fase4_core_isolado": "Dois processos isolados do produto principal (a lib em si roda 100% client-side e não precisa isolamento): (1) worker assíncrono (fila BullMQ/Redis) que processa eventos de telemetria de erros de validação e agrega analytics sem bloquear a API; (2) microsserviço separado para 'sugestão de regras via IA' (chama LLM para sugerir validações a partir de descrição do campo), desacoplado via fila para que falhas ou lentidão da IA nunca afetem a validação do usuário final nem a API principal.",
+    "fase4_custo_infra_estimado": "Servidor API (Node/Fastify, 2 instâncias): $40/mês; Postgres gerenciado (schemas + analytics): $25/mês; Redis para filas: $15/mês; CDN para distribuição do bundle da lib (Cloudflare, free tier cobre a maior parte): $10/mês; Armazenamento S3 (telemetria/schemas): $5/mês; Banda: $10/mês. Total infra base: ~$105/mês.",
+    "fase4_custo_por_cliente": "A validação em si roda no browser do usuário final = custo marginal zero para o provedor. Custo real é dos add-ons Cloud: telemetria (ingestão+storage) ≈ $0.20/mês por cliente Pro; sugestão de regras via IA (LLM, ~200 chamadas/mês, ~500 tokens cada) ≈ $0.10/mês por cliente Enterprise; rateio de infra fixa ($105/mês ÷ ~50 clientes pagantes) ≈ $2.10/mês por cliente. Custo total: Pro ≈ $2.30/mês; Enterprise ≈ $2.40/mês.",
+    "fase4_margem_por_cliente": "Pro ($29/mês) - custo ($2,30) = $26,70 de margem (~92%). Enterprise ($299/mês) - custo ($2,40) = $296,60 de margem (~99%). Negócio altamente sustentável porque o core (validação) não gera custo recorrente por operação — ele roda no cliente; o dinheiro é cobrado por recursos de colaboração/visibilidade (dashboard, IA, SSO), não pela função básica.",
+    "fase4_continuidade": "Se o microsserviço de IA ou o worker de telemetria caírem, a validação de formulários continua funcionando normalmente em produção para todos os usuários finais, pois o core não depende desses serviços — eles só alimentam o dashboard e sugestões, features secundárias desacopladas via fila.",
+    "fase4_manutencao": "Trocar o provedor de LLM ou o motor de fila é possível sem downtime porque ambos ficam atrás de uma interface própria (ex: SuggestionProvider, QueueAdapter) consumida pelo microsserviço isolado; como o core de validação nunca chama essas interfaces diretamente, a troca acontece sem tocar na lib publicada nem exigir nova versão nos clientes.",
+    "monetizacao": "Modelo open-core freemium: Lib (npm) gratuita e open-source para todos os adapters — distribuição ampla, aquisição de usuários (CAC baixo via comunidade/GitHub). Tier Pro ($29/mês/equipe): schema registry, telemetria de erros de formulário, dashboard de analytics. Tier Enterprise ($299+/mês): SSO, sugestão de regras via IA, suporte dedicado, SLA. Métricas: MRR alvo via conversão de ~3-5% dos usuários OSS ativos para Pro; LTV estimado Pro ≈ $29 × 24 meses de retenção média ≈ $700; CAC baixo (<$50) por depender de adoção orgânica via open-source, resultando em LTV:CAC > 10:1.",
+    "stack_sugerida": "Core: TypeScript puro (sem dependências de framework), publicado via npm com tree-shaking. Adapters: pacotes separados por framework (React/Vue/Angular/Svelte) consumindo o core. Backend Cloud: Node.js + Fastify, Postgres (Supabase/RDS) para schemas e analytics, Redis + BullMQ para filas assíncronas, worker Node separado para processamento de telemetria, microsserviço isolado chamando API de LLM (Claude) para sugestões, Cloudflare CDN para distribuição do bundle e do dashboard, S3 para armazenamento de schemas/telemetria."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 11,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Guia de primeiros socorros ilustrado para uso em trilhas e áreas sem sinal",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:10+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um guia 'funcional 100% sem conexão à internet' com conteúdo ilustrado empacotado localmente e validado por socorristas, o que é claro e adequado ao problema, embora a tecnologia em si (SQLite + assets locais) seja simples e o diferencial resida mais no conteúdo curado do que em algo tecnicamente difícil de replicar.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Lista um público bem delimitado ('trilheiros, montanhistas, guias de ecoturismo, escoteiros, trabalhadores rurais, equipes de resgate') e propõe validar as '15-20 situações mais críticas' com profissionais e testar com 'trilheiros reais antes de codar', mas não dimensiona o mercado nem analisa concorrentes já existentes (ex.: apps de primeiros socorros de entidades como a Cruz Vermelha).",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê o app mobile 'otimizado para uso com uma mão', 'modo escuro/alto contraste', uma 'tela de checklist de emergência' e um 'painel web simples (apenas para a equipe)', o que cobre usuário final e equipe, mas tudo para o usuário final fica dentro de um único app, sem considerar outros contextos como material impresso, smartwatch ou rádio.",
+      "nota": 6
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona 'white-label ou patrocínio' para parceiros B2B e 'Firebase Remote Config', mas não descreve como cada cliente configuraria marca, conteúdo, idioma ou situações sem alteração de código.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta afirma que não há 'dependência de API em tempo real' e que o backend serve 'apenas para checar atualizações de conteúdo', o que elimina processamento pesado no runtime, porém o custo real (produção de ilustrações e revisão médica) não é tratado como um pipeline separado e isolado do app.",
+      "nota": 6
+    },
+    "consideracao_custo": {
+      "justificativa": "Identifica custos 'baixos e previsíveis' e aponta corretamente a 'produção das ilustrações/revisão médica' como 'maior investimento inicial', mas não apresenta estimativas nem estratégias para controlar o custo recorrente de revisão clínica e tradução.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Combina 'freemium', 'compra vitalícia' e 'parcerias B2B com marcas de equipamento outdoor, parques nacionais, seguradoras', um modelo plausível, embora restringir conteúdo de segurança atrás de pagamento crie tensão ética e a compra vitalícia conflite com o custo contínuo de 'atualizações médicas'.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Conteúdo 'versionado' em SQLite, um 'painel web para gestão/atualização de conteúdo' e checagem opcional de atualizações permitem adicionar idiomas e situações sem reescrever o app, mas não é especificado o mecanismo de atualização incremental (deltas, migração de schema) nem como lidar com versões antigas do conteúdo em aparelhos que raramente ficam online.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões ('offline-first', conteúdo empacotado em SQLite, Flutter com Lottie/SVG, backend leve só para atualizações, custos baixos de infraestrutura) se reforçam de forma consistente, com pequenas tensões entre o modelo vitalício e a necessidade de revisão médica contínua, e entre 'talvez áudio' e o tamanho do instalador.",
+      "nota": 8
+    }
+  }
+}

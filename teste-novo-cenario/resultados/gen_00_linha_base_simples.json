@@ -1,0 +1,27 @@
+{
+  "id": 0,
+  "tipo": "jogo digital",
+  "ideia": "Quebra-cabeça de lógica espacial onde o jogador dobra estruturas 3D para resolver níveis",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:27:13+00:00",
+  "resposta": {
+    "o_que_construir": "Um quebra-cabeça 3D onde o jogador manipula dobras de estruturas poligonais (tipo origami/net-folding) para encaixar formas e resolver níveis com física e lógica espacial, com editor de níveis e progressão de dificuldade",
+    "como_comecar": "Prototipar o mecanismo central de dobra em um motor de jogo (gerar uma 'net' 2D que se dobra em 3D com dobradiças), validar a diversão com 5-10 níveis manuais antes de construir ferramentas de autoria ou backend",
+    "tecnologias": "Motor de jogo Unity (C#) ou Godot (GDScript/C#) para o core 3D e física de dobras; shaders customizados para feedback visual de encaixe; possivelmente biblioteca de geometria computacional para validar colisões/encaixes",
+    "banco_dados": "Local: save file JSON/SQLite para progresso do jogador. Backend remoto: Postgres para perfis, progresso sincronizado, níveis criados por usuários e leaderboards",
+    "interfaces": [
+      "App mobile (iOS/Android)",
+      "Cliente desktop (Steam/itch.io)",
+      "Editor de níveis in-game",
+      "Backend/API para sync de progresso e níveis da comunidade",
+      "Painel web simples para moderação de níveis UGC"
+    ],
+    "usuarios": "Jogadores casuais e fãs de puzzle games (estilo Monument Valley, The Witness), faixa etária ampla, com possível nicho em educadores de geometria espacial",
+    "escalabilidade": "Jogo single-player majoritariamente offline-first; escala real é em UGC (níveis criados por usuários) e leaderboards — usar backend serverless (Cloud Functions + Postgres gerenciado) que escala sob demanda, com CDN para distribuição de níveis",
+    "custos": "Baixos no início: hospedagem de backend serverless (pay-per-use), armazenamento de níveis UGC, custos de loja (Apple/Google/Steam), ferramentas de engine (gratuitas até certo faturamento no Unity/Godot é free)",
+    "monetizacao": "Compra única (premium) ou freemium com pacotes de níveis adicionais via IAP; sem anúncios intrusivos para preservar experiência de puzzle; possível DLC de temas visuais",
+    "stack_sugerida": "Godot 4 (C#) ou Unity + C# para o cliente; Firebase ou Supabase para backend (auth, DB, storage de níveis UGC); SQLite local para save offline; CI/CD simples (GitHub Actions) para builds multiplataforma"
+  }
+}

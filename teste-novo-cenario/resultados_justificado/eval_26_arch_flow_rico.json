@@ -1,0 +1,47 @@
+{
+  "id": 26,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Plataforma interna de escalas de trabalho para gerenciar turnos de funcionários de fábrica",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:20+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege de forma explícita e consistente o 'motor de geração e otimização de escalas com compliance trabalhista embutido' como núcleo (item_04), classificando-o como gênese/sob medida no mapa de evolução (item_02) e justificando-o pelo risco de 'passivo trabalhista e paradas de produção', embora o diferencial seja interno, não de mercado.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta parte da necessidade concreta do supervisor de garantir 'cobertura de turnos (produção 24/7)' e percorre a cadeia de valor até relatórios de custo para a gestão (item_01), mas a expansão para 'outras unidades do grupo ou mercado externo' (item_16) aparece só como hipótese, sem análise de concorrentes nem de alternativas prontas de WFM.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "A proposta prevê interfaces distintas por contexto de uso (item_12): app mobile para o funcionário, dashboard web para supervisores/RH, API REST/GraphQL, webhooks de eventos, conector de folha, SSO/SAML com AD e integração com relógio biométrico.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta cita um 'motor de regras de compliance trabalhista (CLT, acordos sindicais, limites de hora extra)' e 'padrão de turno' na linguagem ubíqua, mas não diz se regras, acordos coletivos e padrões são parametrizáveis pelo RH ou pela unidade fabril sem código, nem prevê editor de regras ou configuração por tenant.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta isola o solver 'em Python/OR-Tools ou solver dedicado (OptaPlanner/Timefold) isolado como serviço' (item_17), atrás de 'interface estável e testes de contrato' (item_10), e usa filas para notificações e folha, mas não detalha execução assíncrona/batch das otimizações longas nem escalonamento independente desse workload.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "A proposta detalha custos por componente (~$420/mês, item_14) e por funcionário (~$0.46, item_15), mas parece contar duas vezes as notificações (os $50 já estão nos $420 e são somados de novo), omite o custo do solver e de engenharia/manutenção e não descreve mecanismos de controle como autoscaling ou limites de SMS.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Para uma ferramenta interna, a proposta define um chargeback coerente 'por funcionário ativo (R$2 a R$4/mês)' com tiers por porte e esboça MRR/CAC/LTV para uma eventual licença (item_16), mas a faixa inferior mal cobre o custo de infraestrutura estimado e a margem para sustentar o time não é demonstrada.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A proposta sustenta a evolução com bounded contexts bem delimitados, eventos de domínio e APIs versionadas (item_11), uma camada anticorrupção para a folha e um caminho explícito para 'multi-tenant com isolamento lógico por unidade fabril' (item_13), ainda que comece com banco único sem estratégia de tenancy desde o início.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Mapa de evolução, build/buy, bounded contexts, topologias de time e stack se reforçam mutuamente (o core vira subsistema complicado, a infraestrutura vira plataforma), com pequenas tensões: Time & Attendance é chamado de 'parceria' (item_06) mas consome eventos assincronamente (item_10), e Workforce, Ponto e Payroll não têm time dono definido (item_07).",
+      "nota": 8
+    }
+  }
+}

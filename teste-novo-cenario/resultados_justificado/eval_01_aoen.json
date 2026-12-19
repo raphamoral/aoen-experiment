@@ -1,0 +1,47 @@
+{
+  "id": 1,
+  "tipo": "jogo digital",
+  "ideia": "Simulador de fazenda medieval onde o jogador gerencia colheitas, clima e comércio local",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:18+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um 'motor de simulação agrícola-econômica medieval' com ticks de dia/estação/ano, desacoplado da engine gráfica, o que é tecnicamente claro; porém o tema é genérico no gênero e não explica o que torna essa simulação superior às de Stardew Valley ou Banished, citados como referência.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica público (16-45 anos, fãs de Stardew Valley/Farming Simulator/Banished) e canais (Steam e mobile casual), mas não dimensiona o mercado nem diferencia a proposta de valor em um nicho saturado, e trata o público hardcore e o casual como se fossem complementares sem discutir as diferenças de design entre eles.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê PC, mobile simplificado, demo WebGL e editor de mods, cada um justificado por contexto de uso (sessões longas, sessões curtas, aquisição, criadores), e todos consomem o mesmo Simulation Service com comandos como 'plantar' e 'avançar_tempo', o que é uma separação sólida.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Lista dimensões configuráveis relevantes (bioma, tabela de culturas, dificuldade econômica, regras de comércio, tema, idioma) e adapta o conceito de 'cliente' para mercados regionais e white-label via JSON/YAML, mas não define esquema, versionamento ou validação dessas configs, nem como mods interagem com elas.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Roda a simulação em thread dedicada para não travar o frame rate e move as features online para workers assíncronos, mas a simulação não é realmente cara, e o uso de filas SQS/RabbitMQ para leaderboard e cloud save é excessivo (o item 17 ainda cita Redis para filas, sem consistência).",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha infra fixa (~$55-90/mês) e custo variável (~$0,017/usuário) com a premissa correta de que não há custo marginal de simulação, mas omite custos relevantes como licença/runtime fee do Unity, SDKs de ads, contas de loja e suporte, e o cálculo de margem no item 13 é inconsistente.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Propõe um modelo híbrido detalhado (premium Steam $14,99-19,99, freemium mobile com IAP/ads, DLCs a $4,99) com CAC e LTV estimados, mas no mobile o CAC de $2-5 contra um LTV de $3-6 mostra uma margem frágil que não é discutida, e o item 13 usa um preço efetivo de $8 e depois calcula a margem sobre $14,99.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "O motor é uma biblioteca C# versionada, com geradores de eventos plugáveis e a possibilidade de rodar headless para multiplayer futuro, o que facilita a evolução; porém o item 15 afirma que mudanças de lógica de clima são distribuídas sem rebuild, o que contradiz o item 7, segundo o qual o pipeline 'é código, não configuração'.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "O eixo central (simulação local desacoplada, UI apenas como apresentação, backend não crítico com fallback offline) se reforça bem, mas há contradições entre os itens 7 e 15 (patch sem rebuild), entre os itens 10 e 17 (fila RabbitMQ/SQS versus Redis) e no cálculo de margem do item 13, além de excesso de infraestrutura para um jogo single-player.",
+      "nota": 6
+    }
+  }
+}

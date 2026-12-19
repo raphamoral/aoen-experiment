@@ -1,0 +1,27 @@
+{
+  "id": 26,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Plataforma interna de escalas de trabalho para gerenciar turnos de funcionários de fábrica",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:38:23+00:00",
+  "resposta": {
+    "o_que_construir": "Uma plataforma interna web (e opcionalmente mobile) para criação, gestão e visualização de escalas de trabalho de funcionários de fábrica, com cadastro de turnos, setores/linhas de produção, folgas, trocas de turno, controle de horas e notificações.",
+    "como_comecar": "Mapear os processos atuais de escala (regras de turno, CLT/legislação trabalhista aplicável, setores, feriados, folgas) com RH e supervisores de produção, definir MVP (CRUD de funcionários, turnos e escalas + visualização por semana/mês) e validar com um piloto em um único setor antes de expandir para a fábrica toda.",
+    "tecnologias": "Aplicação web com backend REST/GraphQL, frontend SPA, autenticação corporativa (SSO/LDAP se disponível), fila de mensagens para notificações, geração de relatórios/exportação (PDF/Excel) e logs de auditoria para alterações de escala.",
+    "banco_dados": "Banco relacional (PostgreSQL) para dados estruturados de funcionários, turnos, setores e histórico de escalas, com tabelas de auditoria para rastrear alterações; cache (Redis) para consultas frequentes de escala atual.",
+    "interfaces": [
+      "Painel administrativo (RH/Supervisores) para criar e editar escalas",
+      "Visualização de calendário por funcionário/setor/linha de produção",
+      "Portal/app do funcionário para consultar escala, solicitar troca de turno ou folga",
+      "Dashboard de relatórios (horas trabalhadas, absenteísmo, cobertura de turnos)",
+      "API interna para integração com sistema de ponto eletrônico e folha de pagamento"
+    ],
+    "usuarios": "RH, supervisores e gestores de produção (criação e aprovação de escalas), funcionários da fábrica (consulta e solicitações) e administradores de sistema (configuração de setores, turnos e permissões).",
+    "escalabilidade": "Sim: arquitetura modular (serviços separados para escalas, notificações e relatórios), banco relacional com índices otimizados por data/setor, cache para leituras de escala atual, e capacidade de escalar horizontalmente o backend caso a plataforma seja adotada em múltiplas unidades fabris.",
+    "custos": "Custos de infraestrutura (hospedagem on-premise ou cloud privada, já que é sistema interno e pode lidar com dados sensíveis de RH), manutenção e suporte, licenças de integração com sistemas de ponto/folha existentes, e treinamento dos usuários internos.",
+    "monetizacao": "Não se aplica monetização direta, pois é uma ferramenta interna da empresa; o valor é a redução de custos operacionais (menos erros de escala, menos horas extras não planejadas, melhor conformidade trabalhista e produtividade do RH/supervisão).",
+    "stack_sugerida": "Backend: Node.js (NestJS) ou Java (Spring Boot); Frontend: React ou Vue.js; Banco de dados: PostgreSQL; Cache/filas: Redis; Autenticação: SSO corporativo (LDAP/Active Directory); Infraestrutura: Docker + Kubernetes ou VM interna, com deploy on-premise ou em cloud privada dependendo da política de dados da empresa."
+  }
+}

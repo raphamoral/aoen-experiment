@@ -1,0 +1,79 @@
+{
+  "id": 29,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema interno de folha de pagamento customizado para cálculo de salários e benefícios",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:40:00+00:00",
+  "resposta": {
+    "value_chain": "Funcionário precisa ser pago corretamente e no prazo -> RH/Admin precisa configurar regras de remuneração e benefícios -> Sistema calcula proventos, descontos e encargos -> Contabilidade e compliance fiscal consomem os resultados -> Pagamento é efetivado via banco -> Funcionário recebe contracheque e benefícios",
+    "wardley_map": {
+      "cadastro_funcionarios": "commodity",
+      "autenticacao_e_acesso": "commodity",
+      "motor_de_calculo_folha": "sob medida",
+      "regras_de_beneficios_customizados": "sob medida",
+      "integracao_bancaria_pagamento": "produto",
+      "calculo_tributario_e_encargos": "sob medida",
+      "geracao_de_relatorios_contabeis": "produto",
+      "armazenamento_documentos_holerites": "commodity",
+      "notificacoes": "commodity",
+      "auditoria_e_trilha_de_compliance": "sob medida",
+      "integracao_ponto_eletronico": "produto",
+      "infraestrutura_cloud": "commodity"
+    },
+    "build_buy_decisions": {
+      "construir": "Motor de cálculo de folha, regras de benefícios customizados e módulo de auditoria/compliance, pois são o diferencial do sistema interno e exigem regras de negócio específicas da empresa (acordos coletivos, políticas internas)",
+      "comprar": "Integração bancária para pagamento (ex: gateway de pagamento/PIX em lote), serviço de cálculo tributário como API especializada (ex: provedor de tabelas de impostos atualizadas) e sistema de ponto eletrônico, pois são complexos, regulados e já resolvidos por fornecedores especializados",
+      "commodity": "Autenticação (Auth0/Cognito/Keycloak), armazenamento de documentos (S3), notificações (SES/SNS/Twilio), infraestrutura cloud (AWS/GCP/Azure) e cadastro básico de funcionários via HRIS existente"
+    },
+    "core_domain": "Motor de cálculo de folha e regras de benefícios customizados, pois representa a lógica de negócio única da empresa que não é atendida por produtos de mercado e gera vantagem competitiva em precisão e conformidade interna",
+    "bounded_contexts": {
+      "folha_de_pagamento": "Linguagem ubíqua: provento, desconto, rubrica, competência, base de cálculo, líquido a receber",
+      "beneficios": "Linguagem ubíqua: elegibilidade, plano, coparticipação, carência, dependente",
+      "tributos_e_encargos": "Linguagem ubíqua: INSS, IRRF, FGTS, alíquota, base tributável, guia de recolhimento",
+      "gestao_de_funcionarios": "Linguagem ubíqua: colaborador, cargo, centro de custo, admissão, desligamento",
+      "pagamentos": "Linguagem ubíqua: lote de pagamento, conta bancária, remessa, comprovante",
+      "compliance_auditoria": "Linguagem ubíqua: trilha de auditoria, evidência, não conformidade, retenção legal"
+    },
+    "context_mapping": {
+      "gestao_de_funcionarios_para_folha": "cliente-fornecedor (folha consome dados cadastrais de gestão de funcionários)",
+      "folha_para_tributos": "parceria (ambos evoluem juntos pois mudanças fiscais impactam o cálculo)",
+      "folha_para_beneficios": "parceria (cálculo de folha depende de elegibilidade e valores de benefícios)",
+      "folha_para_pagamentos": "camada anticorrupção (traduz modelo interno de folha para formato exigido pelo gateway bancário externo)",
+      "tributos_para_servico_externo": "camada anticorrupção (isola o sistema de mudanças na API do provedor de tabelas fiscais)",
+      "compliance_para_todos": "conformista (compliance observa e audita os demais contextos sem alterar seus modelos)"
+    },
+    "team_topologies": {
+      "time_de_fluxo_folha": "Dono do domínio core: cálculo de folha e benefícios, ponta a ponta",
+      "time_de_fluxo_funcionarios": "Dono do cadastro e ciclo de vida de colaboradores",
+      "time_de_plataforma": "Provê infraestrutura, autenticação, observabilidade e pipelines de deploy como self-service",
+      "time_de_subsistema_complicado": "Especialista em cálculo tributário e legislação trabalhista, dado o alto conhecimento especializado exigido",
+      "time_de_habilitacao": "Apoia os times de fluxo em práticas de segurança, compliance e qualidade de dados temporariamente"
+    },
+    "cognitive_load": "Cada time de fluxo é limitado a um bounded context (folha, benefícios ou funcionários), delegando infraestrutura ao time de plataforma via self-service e complexidade tributária ao time de subsistema complicado, evitando que times de negócio precisem dominar detalhes de infraestrutura ou legislação fiscal",
+    "interaction_modes": {
+      "folha_e_subsistema_tributario": "X-as-a-Service (folha consome cálculo tributário como serviço com contrato bem definido)",
+      "times_de_fluxo_e_plataforma": "X-as-a-Service (plataforma oferece self-service de infraestrutura)",
+      "time_de_habilitacao_e_fluxo": "facilitação (temporária, para elevar maturidade em compliance e segurança)",
+      "folha_e_beneficios": "colaboração (necessária enquanto as regras de interdependência ainda estão sendo descobertas)"
+    },
+    "flow_optimization": "O fluxo de valor é otimizado isolando o motor de cálculo como core domain com deploy independente; o principal gargalo é a dependência do cálculo tributário externo e a necessidade de aprovação de compliance antes do fechamento da folha, mitigado por contratos assíncronos e versionamento de regras fiscais",
+    "independent_streams": "Os fluxos de folha, benefícios e gestão de funcionários são desacoplados via eventos de domínio (ex: FuncionarioAdmitido, BeneficioAlterado) e contratos de API versionados, permitindo deploys independentes sem bloquear outros times",
+    "interfaces": [
+      "API REST interna para cálculo de folha",
+      "API REST para consulta de benefícios e elegibilidade",
+      "Webhook/evento de admissão e desligamento de funcionário",
+      "API de integração bancária para remessa de pagamento",
+      "API de provedor externo de tabelas tributárias",
+      "Portal web para RH/Admin",
+      "Portal self-service para funcionário (holerites, benefícios)",
+      "Exportação de relatórios contábeis (CSV/SPED)"
+    ],
+    "escalabilidade": "Sistema interno, portanto escala pelo número de funcionários da própria empresa, não por base de clientes externa; escalabilidade é vertical e previsível, com picos sazonais no fechamento mensal da folha, tratáveis com auto-scaling do serviço de cálculo e processamento em lote assíncrono",
+    "custo_infra_estimado": "Servidor/compute (ECS/EKS): $80/mês, Banco de dados (RDS PostgreSQL): $60/mês, Armazenamento de holerites (S3): $5/mês, CDN para portal: $5/mês, Banda: $10/mês, API tributária externa: $50/mês (plano fixo), Total estimado: ~$210/mês para empresa de porte médio (até 500 funcionários)",
+    "custo_por_cliente": "Não se aplica como SaaS multi-tenant; custo por funcionário processado: cálculo de folha = $0.02 (compute) + $0.01 (API tributária) + $0.001 (storage holerite) = $0.031/funcionário/mês. Empresa com 500 funcionários = ~$15.50/mês em custo variável, somado ao custo fixo de infraestrutura",
+    "monetizacao": "Sistema interno, sem modelo de monetização externo; o retorno é medido por redução de custo operacional frente a terceirização de folha (ex: economia estimada de $8-15 por funcionário/mês versus BPO de folha) e redução de erros de compliance trabalhista",
+    "stack_sugerida": "Backend: Node.js/TypeScript ou Java/Kotlin com arquitetura modular por bounded context; Banco de dados: PostgreSQL para dados transacionais; Mensageria: Kafka ou SQS/SNS para eventos entre contextos; Frontend: React com portal RH e portal do funcionário separados; Infraestrutura: AWS (ECS/EKS, RDS, S3, CloudWatch) ou equivalente on-premise se exigido por compliance; Autenticação: Keycloak ou Auth0; CI/CD: GitHub Actions ou GitLab CI"
+  }
+}

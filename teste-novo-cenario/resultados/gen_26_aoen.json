@@ -1,0 +1,43 @@
+{
+  "id": 26,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Plataforma interna de escalas de trabalho para gerenciar turnos de funcionários de fábrica",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:38:07+00:00",
+  "resposta": {
+    "fase1_core": "Motor de alocação e validação de escalas de turno: dado um conjunto de funcionários, regras trabalhistas (jornada máxima, descanso mínimo, intervalos), disponibilidade e demanda de postos por turno/linha de produção, gera e valida escalas sem violar restrições legais ou operacionais. Entrada: funcionários + regras + demanda; Transformação: algoritmo de alocação/otimização + validação de compliance; Saída: escala validada + alertas de conflito.",
+    "fase1_mercado": "Indústrias/fábricas de médio e grande porte com operação em turnos (3x3, 5x2, 12x36, revezamento) que precisam gerenciar escalas de chão de fábrica. Inicialmente fábricas únicas, com expansão para grupos industriais com múltiplas plantas.",
+    "fase1_extensivel": "O motor de alocação é abstraído por trás de uma interface de 'Regras de Escala' (engine de regras desacoplado). Não depende de um fornecedor único de algoritmo: pode trocar entre heurística própria, solver de otimização (OR-Tools, CP-SAT) ou IA preditiva, desde que respeite o contrato de entrada/saída. Regras trabalhistas são plugáveis por país/convenção coletiva.",
+    "fase2_interfaces": [
+      "Painel web para RH/Supervisores (criação e gestão de escalas)",
+      "App mobile para funcionários (consulta de turno, troca de turno, confirmação)",
+      "Painel totem/kiosk no chão de fábrica (check-in, visualização do dia)",
+      "API/Webhook para integração com folha de pagamento e ponto eletrônico",
+      "Dashboard gerencial (indicadores de absenteísmo, custo de hora extra)"
+    ],
+    "fase2_justificativa_mercado": "Web abre o mercado de gestores/RH que decidem a compra (B2B decisor). Mobile abre o mercado do funcionário de chão de fábrica, aumentando adoção e retenção do cliente. Totem resolve fábricas com funcionários sem smartphone corporativo ou acesso restrito ao celular, essencial para adoção em plantas industriais. API de integração abre o mercado de clientes com ERP/folha já estabelecidos, reduzindo fricção de venda enterprise. Dashboard gerencial abre o mercado de diretoria/operações que paga por visibilidade de custo.",
+    "fase2_service_layer": "Todas as interfaces consomem os mesmos serviços de domínio (ScheduleService, ComplianceService, SwapRequestService, NotificationService) via uma camada de aplicação única. Nenhuma interface acessa banco de dados ou regras de negócio diretamente; toda a lógica de alocação, validação e troca de turno vive no Service Layer, exposto via API REST/GraphQL interna consumida por web, mobile, totem e integrações.",
+    "fase3_fluxo_fixo": "Fluxo fixo: cadastro de funcionário → definição de posto/turno → aplicação de regras de compliance → geração/validação de escala → publicação → notificação → confirmação/troca → registro para folha de pagamento.",
+    "fase3_parametros_configuraveis": [
+      "Tipo de regime de turno (12x36, 5x2, 6x1, revezamento 2-2-3)",
+      "Regras trabalhistas por país/convenção coletiva (CLT, convenção sindical específica)",
+      "Número de linhas de produção e postos por linha",
+      "Janela mínima de descanso entre turnos",
+      "Política de troca de turno (quem aprova, prazo mínimo)",
+      "Canais de notificação habilitados (SMS, push, e-mail, totem)",
+      "Feriados e calendário da planta",
+      "Limites de hora extra e banco de horas"
+    ],
+    "fase3_novo_cliente": "Onboarding via formulário de configuração (wizard): cadastro da planta, importação de funcionários (CSV/API do ERP), seleção do regime de turno e regras trabalhistas aplicáveis, definição de postos. Nenhuma linha de código nova é escrita; o motor genérico de alocação e validação já absorve a nova configuração.",
+    "fase4_core_isolado": "O motor de alocação/otimização (cálculo de escala e validação de compliance) roda como worker assíncrono separado, disparado via fila (ex: SQS/RabbitMQ) quando uma escala precisa ser (re)gerada. A API principal apenas enfileira o job e retorna; o worker processa e grava o resultado, permitindo escalar o processamento pesado independente do tráfego web/mobile.",
+    "fase4_custo_infra_estimado": "Servidor API (ECS/Fargate ou EC2 t3.medium x2): $70/mês. Worker de processamento (separado, autoscale 0-3 instâncias): $40/mês. Banco de dados (RDS PostgreSQL db.t3.medium): $60/mês. Fila (SQS): $5/mês. Armazenamento (S3 para exports/relatórios): $5/mês. CDN (CloudFront para assets do app web): $10/mês. Banda/transferência: $15/mês. Total infra base: ~$205/mês para suportar múltiplos clientes pequenos/médios.",
+    "fase4_custo_por_cliente": "Por fábrica com até 300 funcionários: geração de escala mensal = ~4 execuções do worker (recálculos) x $0.02 CPU/execução = $0.08. Notificações (push+SMS): 300 funcionários x 4 notificações/mês x $0.005 = $6.00. Armazenamento de histórico (S3): $0.50/mês. Banco (proporcional, 300 registros ativos): $1.00/mês. Total estimado por cliente: ~$7.58/mês em custo variável direto.",
+    "fase4_margem_por_cliente": "Plano Profissional a $299/mês (até 300 funcionários) - custo variável de $7.58/mês = margem bruta de $291.42/mês (~97,5%). Mesmo dividindo o custo fixo de infra ($205/mês) entre, por exemplo, 10 clientes ativos (~$20,50/cliente), a margem permanece acima de 90%, indicando modelo altamente sustentável em escala SaaS.",
+    "fase4_continuidade": "Se o worker de alocação falhar ou travar, a API principal continua respondendo (consulta de escalas já publicadas, login, histórico), pois são serviços independentes. Jobs falhos retornam para a fila (retry com DLQ) sem derrubar o restante do sistema; usuários seguem acessando escalas já geradas normalmente.",
+    "fase4_manutencao": "Como o worker é um processo isolado consumindo de fila com contrato de entrada/saída estável, pode-se fazer deploy de uma nova versão do algoritmo (ex: trocar heurística por solver OR-Tools) com rolling deployment, sem downtime da API ou dos apps dos usuários, bastando os workers antigos drenarem a fila antes de serem substituídos.",
+    "monetizacao": "Modelo SaaS B2B por assinatura mensal, tiers por número de funcionários: Starter (até 50 func.) $99/mês; Profissional (até 300 func.) $299/mês; Enterprise (acima de 300 func., multi-planta) $799/mês + add-ons de integração com ERP sob consulta. Métricas-alvo: MRR crescendo via upsell de planta única para multi-planta; LTV estimado em 36 meses de retenção média x ticket médio ($299) = ~$10.764; CAC alvo abaixo de $1.500 (ciclo de venda B2B industrial, via indicação e vendas consultivas), payback em ~5 meses.",
+    "stack_sugerida": "Backend: Node.js/NestJS ou Python/FastAPI para API e Service Layer; worker de otimização em Python com OR-Tools (CP-SAT) para alocação de escalas; PostgreSQL como banco principal; Redis para cache/sessões; fila SQS ou RabbitMQ para desacoplar worker; frontend web em React/Next.js; app mobile em React Native ou Flutter; totem como PWA simplificado; infraestrutura em AWS (ECS Fargate, RDS, S3, CloudFront, SQS)."
+  }
+}

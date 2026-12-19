@@ -1,0 +1,25 @@
+{
+  "id": 12,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Calculadora de trilhas que registra rotas por GPS e mostra altimetria do percurso",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:28:51+00:00",
+  "resposta": {
+    "o_que_construir": "Um app mobile de trilhas que registra rotas via GPS em tempo real (latitude, longitude, altitude, timestamp), calcula distância, ganho/perda de elevação, velocidade e duração, e exibe um gráfico de altimetria do percurso junto com o mapa da rota percorrida.",
+    "como_comecar": "Começar por um MVP mobile (Android/iOS) com: permissão de GPS, gravação de pontos de trilha em background, cálculo local de distância/elevação e exibição em mapa + gráfico simples. Validar com usuários reais (trilheiros) antes de adicionar backend, sincronização em nuvem e features sociais.",
+    "tecnologias": "App mobile multiplataforma (Flutter ou React Native) para captura de GPS e UI; backend de API REST/GraphQL para sync e histórico; serviço de mapas (Mapbox ou OpenStreetMap/MapLibre) e dados de elevação (SRTM/terreno via tiles) quando o GPS não fornecer altitude confiável.",
+    "banco_dados": "Banco local no dispositivo (SQLite) para gravação offline-first dos pontos de trilha durante o percurso; sincronização posterior com banco na nuvem (PostgreSQL com extensão PostGIS para dados geoespaciais) para histórico, usuários e compartilhamento.",
+    "interfaces": [
+      "App mobile (Android/iOS) - gravação de trilha, mapa, gráfico de altimetria",
+      "Dashboard web - histórico de trilhas, estatísticas, exportação (GPX/KML)",
+      "API REST/GraphQL - sincronização e integração com wearables (Garmin, Strava, etc.)"
+    ],
+    "usuarios": "Trilheiros, ciclistas, corredores de trilha (trail runners), montanhistas e entusiastas de atividades outdoor que querem registrar, analisar e compartilhar seus percursos.",
+    "escalabilidade": "Sim: arquitetura offline-first evita dependência de conectividade durante a trilha; backend stateless horizontalmente escalável atrás de load balancer; armazenamento de tiles de mapa/elevação via CDN; particionamento de dados geoespaciais por usuário/região no banco para consultas rápidas em grande volume.",
+    "custos": "Principais custos: hospedagem de backend (cloud), armazenamento de banco de dados geoespacial, tráfego de tiles de mapa (pode ser caro em provedores como Mapbox em alto volume, por isso considerar OpenStreetMap self-hosted), dados de elevação/terreno, e notificações push. Custos crescem com número de usuários ativos e volume de trilhas sincronizadas.",
+    "monetizacao": "Modelo freemium: uso básico gratuito (registro e visualização de trilhas locais) e assinatura premium para features avançadas (sincronização ilimitada na nuvem, mapas offline, estatísticas avançadas, exportação, mapas topográficos premium, sem anúncios). Possibilidade futura de parcerias com marcas de equipamentos outdoor ou turismo.",
+    "stack_sugerida": "Mobile: Flutter (Dart) ou React Native + módulo nativo de GPS/background location. Backend: Node.js (NestJS) ou Python (FastAPI) com PostgreSQL/PostGIS. Mapas: MapLibre GL + tiles OpenStreetMap, dados de elevação via SRTM. Infra: cloud (AWS/GCP) com object storage para tiles/exports e CDN."
+  }
+}

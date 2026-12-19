@@ -1,0 +1,47 @@
+{
+  "id": 29,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema interno de folha de pagamento customizado para cálculo de salários e benefícios",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:02+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o motor de cálculo de folha e as regras de benefícios customizados como core (item_04), ligados a acordos coletivos e políticas internas, mas há uma contradição: o cálculo tributário é classificado como 'sob medida' (item_02) e, ao mesmo tempo, comprado como API especializada (item_03).",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta reconhece que é um sistema interno e define a proposta de valor como economia de '$8-15 por funcionário/mês versus BPO de folha' e redução de erros de compliance, porém sem detalhar personas, custo de desenvolvimento ou payback, e fala em 'vantagem competitiva' sem explicar o que isso significa para uso interno.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "O item_12 prevê portal RH/Admin, portal self-service do funcionário, APIs REST internas, eventos de admissão e desligamento, integrações bancária e tributária e exportação CSV/SPED, o que cobre bem os diferentes contextos de uso.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta cita que 'RH/Admin precisa configurar regras de remuneração e benefícios' e o 'versionamento de regras fiscais', mas não descreve um mecanismo concreto (motor de regras, DSL, parametrização de rubricas) que permita mudar comportamento sem código.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "O motor de cálculo é isolado com 'deploy independente', 'auto-scaling do serviço de cálculo' e 'processamento em lote assíncrono' para os picos do fechamento mensal, embora o texto descreva a escala como 'vertical' e proponha auto-scaling, que é horizontal.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Há um detalhamento de custo fixo (~$210/mês) e variável ($0.031/funcionário), mas a API tributária aparece como plano fixo de $50 no item_14 e também como $0.01 variável no item_15, e não há estratégias explícitas de controle de custo nem estimativa do custo das equipes.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Como sistema interno, a proposta justifica a ausência de monetização e substitui por ROI frente à terceirização de folha, o que é adequado, mas não confronta essa economia com o custo de manter cinco times descritos no item_07.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Bounded contexts com linguagem ubíqua, eventos de domínio, APIs versionadas, ACLs para banco e provedor tributário e 'versionamento de regras fiscais' permitem evoluir sem reescrever, apoiados por uma arquitetura 'modular por bounded context'.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A cadeia valor → contextos → times → interações é, em geral, consistente, mas há incoerências: tributos 'sob medida' versus comprados, um time de subsistema complicado para algo terceirizado, 'colaboração' entre folha e benefícios mesmo sendo o mesmo time no item_07, e 'conformista' aplicado a compliance, um contexto que audita e não adota modelos upstream.",
+      "nota": 6
+    }
+  }
+}

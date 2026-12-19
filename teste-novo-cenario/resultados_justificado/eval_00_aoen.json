@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "tipo": "jogo digital",
+  "ideia": "Quebra-cabeça de lógica espacial onde o jogador dobra estruturas 3D para resolver níveis",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:08:37+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com precisão o núcleo como 'solver/validador de geometria + gerador procedural de níveis solucionáveis', e diz explicitamente que o diferenciador 'não é o visual', mas não detalha como o gerador garante a solucionabilidade nem qual algoritmo de colisão será usado.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Define o público principal ('casuais-médios… perfil Monument Valley / The Witness', 16-45 anos, dispostos a pagar por puzzle premium) e um mercado secundário em 'educação STEM', mas não traz dimensionamento de mercado nem análise de concorrentes do nicho de net-folding.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê cinco interfaces (mobile, web, PC/Steam, tablet educacional, VR), cada uma com um contexto de uso e uma justificativa de mercado próprios, embora a inclusão de VR desde o início amplie muito o escopo para um produto ainda não validado.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "O item_09 descreve um 'arquivo de configuração (JSON/YAML)' com níveis, tema, monetização, idioma, branding e limites de sessão, que permite lançar produtos white-label 'sem alteração de código-fonte'; porém ignora que apps white-label nas lojas exigem builds e contas separadas.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o solver como 'lib isolada (Rust/WASM)' e como 'worker/serviço separado… via fila de jobs', mas validar dobras de forma assíncrona por fila conflita com a necessidade de validação interativa 'a cada passo' e com o modo offline-first; a fila só faria sentido para a geração procedural.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura base (~$85/mês), o custo por MAU (≈ $0,01-0,02) e por escola, e mostra que o core usa 'CPU leve' sem IA cara; a validação local reduz ainda mais o custo, mas o item_12 continua cobrando validação no servidor ($0,0005/chamada), o que não fecha com o item_14.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Propõe um modelo híbrido por canal (freemium com ads e IAP no mobile, preço único e DLCs no Steam, licença B2B por turma ou escola), mas há inconsistências: o 'Premium único $4,99' do item_13 contradiz o freemium do item_16, o MRR de $1.500-2.000 com 300 pagantes de IAP pontual é otimista, e um CAC de $200-400 contra $199/ano não dá payback em menos de um ano.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Um contrato abstrato de 'Estrutura Dobrável', uma interface estável do solver com 'versionamento de worker sem downtime' e independência de engine (Unity/Godot/WebGL) permitem trocar implementações sem reescrever os clientes.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "Em geral as decisões se reforçam (o core leve em Rust/WASM sustenta o offline-first, o baixo custo e o multiplataforma), mas há atritos entre a validação assíncrona via fila e a validação local por passo, entre o premium único e o freemium, e entre a meta de payback B2B e o CAC informado.",
+      "nota": 7
+    }
+  }
+}

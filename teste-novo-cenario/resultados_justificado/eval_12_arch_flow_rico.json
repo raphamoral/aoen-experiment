@@ -1,0 +1,47 @@
+{
+  "id": 12,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Calculadora de trilhas que registra rotas por GPS e mostra altimetria do percurso",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:44+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define claramente como núcleo diferenciador o 'algoritmo de suavização de trilha GPS e cálculo de altimetria (cruzamento com DEM)' e a 'experiência offline-first de gravação', e o mantém consistente nos itens 02, 03, 04 e 07 (subsistema complicado), embora não explique o que tornaria o algoritmo superior aos concorrentes já estabelecidos.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Cita o diferencial 'frente a apps genéricos de mapa' e segmenta usuários individuais (Pro) e 'equipes/clubes' (Trail+), mas não analisa concorrentes diretos de trilha/esporte, o tamanho do mercado nem o perfil detalhado do público-alvo.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê 'SDK mobile de gravação GPS offline-first', 'API REST/GraphQL de ingestão (upload de GPX/FIT)', webhooks de 'trilha processada' e 'link/export GPX-KML', porém não menciona interface web, wearables/smartwatches nem integração com outras plataformas esportivas.",
+      "nota": 6
+    },
+    "configurabilidade": {
+      "justificativa": "A única variação de comportamento por cliente são os limites de plano ('trilhas limitadas a 10/mês', 'histórico de 3 meses'), sem feature flags, parâmetros de suavização ajustáveis, preferências por clube ou regras configuráveis sem código.",
+      "nota": 2
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola explicitamente o 'processamento de altimetria como serviço assíncrono' com 'filas assíncronas com workers escaláveis sob demanda' e uma 'camada anticorrupção' para o provedor de DEM, separando-o da gravação 'stateless' em campo.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos mensais por componente (~$200-290/mês) e custo unitário de '$0.005/trilha', com mitigações via 'cache local de tiles de elevação' e CDN, mas os números são internamente inconsistentes, pois 5 mil usuários a 15 trilhas/mês a $0.002 de DEM somariam ~$150, e não os '$30/mês' estimados.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Apresenta um freemium plausível com Pro ($4,99/mês), Trail+ ($14,99/mês), anúncios, conversão-alvo de 3-5% e CAC de $8-12, mas o 'LTV estimado em $45 (18 meses de retenção)' não bate com 18 × $4,99 ≈ $90 e o efeito do desconto do plano anual não é discutido.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Contextos delimitados bem definidos, comunicação por eventos ('trilha processada'), um ACL para o DEM e um social 'podendo evoluir e ser desligado sem afetar a gravação' permitem crescer, inclusive para o 'motor de métricas de performance esportiva', sem reescrita.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A cadeia de valor, o mapa de evolução, os contextos DDD, as topologias de time (fluxo, plataforma, subsistema complicado) e a stack (PostGIS, filas, SQLite offline) se reforçam mutuamente, com apenas pequenas inconsistências nos números de custo de DEM e de LTV.",
+      "nota": 8
+    }
+  }
+}

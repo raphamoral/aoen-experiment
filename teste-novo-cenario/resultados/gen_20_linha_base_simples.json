@@ -1,0 +1,28 @@
+{
+  "id": 20,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de geladeira industrial que controla temperatura e alerta falhas de refrigeração",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:27:20+00:00",
+  "resposta": {
+    "o_que_construir": "Firmware embarcado para controlador de geladeira industrial, responsável por ler sensores de temperatura/umidade, controlar o compressor e sistema de refrigeração via PWM/relés, detectar falhas (compressor travado, degelo falho, porta aberta, sensor defeituoso, queda de energia), emitir alertas locais (buzzer/display/LED) e remotos (MQTT/HTTP), e manter log de eventos para auditoria e manutenção preditiva.",
+    "como_comecar": "1) Definir requisitos de hardware (MCU, sensores, atuadores, faixas de temperatura, certificações). 2) Especificar máquina de estados de controle térmico (histerese, degelo, alarmes). 3) Prototipar em bancada com MCU + sensor + relé simulando compressor. 4) Implementar HAL (Hardware Abstraction Layer) e camada de controle separadas do hardware. 5) Implementar lógica de detecção de falhas e watchdog. 6) Adicionar conectividade e telemetria. 7) Testes de validação térmica e de segurança (fail-safe).",
+    "tecnologias": "C/C++ (bare-metal ou RTOS como FreeRTOS/Zephyr) para o firmware; MCU tipo STM32/ESP32 (ESP32 se precisar Wi-Fi/BLE nativo); protocolos MQTT ou HTTP/CoAP para telemetria; Modbus RTU/TCP para integração industrial; OTA para atualização de firmware; TLS/DTLS para segurança de comunicação.",
+    "banco_dados": "No dispositivo: armazenamento local em flash/EEPROM (ex: LittleFS) para logs circulares de eventos e configurações, com buffer para funcionar offline. Na nuvem/backend: banco de séries temporais (InfluxDB ou TimescaleDB) para histórico de temperatura, e banco relacional (PostgreSQL) para metadados de equipamentos, alarmes e usuários.",
+    "interfaces": [
+      "Display local (LCD/OLED) e teclado/botões para configuração in loco",
+      "API REST/MQTT para integração com sistema de monitoramento remoto",
+      "Dashboard web para operadores e equipe de manutenção",
+      "App móvel para alertas push",
+      "Interface Modbus/BACnet para integração com sistemas de automação predial/industrial (SCADA/BMS)",
+      "Porta serial/USB para diagnóstico e debug em fábrica"
+    ],
+    "usuarios": "Operadores de planta industrial, equipe de manutenção técnica, gestores de facilities, integradores de sistemas SCADA/BMS, e fabricantes do equipamento (para diagnóstico de garantia).",
+    "escalabilidade": "Sim: arquitetura modular permitindo mesma base de firmware em múltiplos modelos de geladeira (via arquivos de configuração/perfis); backend em nuvem com ingestão escalável de telemetria (fila MQTT broker + processamento assíncrono) suportando milhares de unidades; atualizações OTA em massa com rollout gradual (canary); particionamento de dados por cliente/tenant.",
+    "custos": "Sim: custo de hardware (MCU, sensores, memória) por unidade; custo de conectividade (dados celulares/Wi-Fi se aplicável); custo de infraestrutura cloud (ingestão de telemetria, armazenamento histórico, alertas); custo de certificação regulatória (segurança alimentar, elétrica); custo de manutenção/suporte de firmware (correções, OTA); custo de equipe para monitoramento de alarmes críticos 24/7.",
+    "monetizacao": "Venda do equipamento com firmware embarcado (hardware); assinatura SaaS para monitoramento remoto, dashboards e alertas avançados; contratos de manutenção preditiva (detecção antecipada de falhas); taxa de licenciamento do firmware para fabricantes terceiros (OEM); serviços de integração com sistemas SCADA/BMS corporativos.",
+    "stack_sugerida": "Firmware: C/C++ sobre FreeRTOS em MCU STM32 ou ESP32; comunicação: MQTT sobre TLS + Modbus TCP para integração industrial; OTA: mcuboot ou solução própria com assinatura criptográfica; Backend: Node.js/Python (FastAPI) recebendo telemetria via broker MQTT (Mosquitto/EMQX); Armazenamento: TimescaleDB (métricas) + PostgreSQL (metadados) + Redis (cache/alertas em tempo real); Frontend: React para dashboard web; Infraestrutura: Docker + Kubernetes ou serviço gerenciado em nuvem (AWS IoT Core como alternativa ao broker próprio)."
+  }
+}

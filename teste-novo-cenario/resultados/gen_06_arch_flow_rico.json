@@ -1,0 +1,72 @@
+{
+  "id": 6,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Programa de edição de vídeo voltado para montagem de documentários em múltiplas faixas",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:32:57+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do documentarista (contar uma história real com múltiplas fontes de imagem/áudio/entrevistas) → ingestão e transcodificação de material bruto → organização/logging de clipes (entrevistas, B-roll, transcrições) → montagem multi-faixa (timeline) → mixagem de áudio → correção de cor → efeitos/legendas/titulagem → renderização/export → distribuição/arquivamento.",
+    "wardley_map": {
+      "genese": "Edição colaborativa em tempo real multiusuário sobre timeline; corte automático assistido por IA a partir de transcrição/cena (novo, ainda incerto)",
+      "sob_medida": "Motor de timeline multi-faixa e sincronização de clipes; modelo de dados de projeto documentário (entrevistas, marcadores, transcrições vinculadas a clipes)",
+      "produto": "Ferramentas de correção de cor, mixagem de áudio, biblioteca de efeitos/transições, presets de export",
+      "commodity": "Codecs de vídeo (H.264/H.265/ProRes via ffmpeg), armazenamento de objetos, CDN, autenticação, pagamentos, transcodificação em nuvem"
+    },
+    "build_buy_decisions": {
+      "construir": "Motor de timeline multi-faixa, sincronização de clipes/entrevistas, modelo de organização documentário (bins, tags, transcrição), engine de colaboração em tempo real — são o diferencial competitivo",
+      "comprar": "SDKs de codec licenciados (ProRes, RED, DNx), serviço de transcodificação gerenciado (AWS MediaConvert) para picos, Auth0/Clerk para autenticação, Stripe para cobrança — complexidade genérica já resolvida no mercado",
+      "usar_como_commodity": "ffmpeg (open source) para transcodificação básica, S3/Blob storage, CloudFront/CDN, filas gerenciadas (SQS/Kafka hospedado)"
+    },
+    "core_domain": "Motor de montagem multi-faixa com sincronização de entrevistas/B-roll e organização documental (transcrição-para-clipe) — é o que diferencia o produto de um editor de vídeo genérico e justifica investimento sob medida.",
+    "bounded_contexts": {
+      "Ingestão de Mídia": "linguagem: asset, proxy, job de ingestão, codec, resolução",
+      "Montagem (Timeline)": "linguagem: track, clip, corte, transição, sequência, playhead",
+      "Organização Documental": "linguagem: bin, tag, marcador, transcrição, entrevista, B-roll, string",
+      "Mixagem de Áudio": "linguagem: canal, ganho, EQ, ducking, loudness",
+      "Correção de Cor": "linguagem: LUT, grade, node, scope, waveform",
+      "Renderização/Export": "linguagem: render job, preset de export, container, bitrate",
+      "Colaboração": "linguagem: sessão, lock, versão, comentário, conflito",
+      "Conta/Billing": "linguagem: assinatura, seat, plano, fatura, uso"
+    },
+    "context_mapping": {
+      "Montagem_e_Mixagem_Audio": "cliente-fornecedor: Mixagem consome o modelo de clipes da Montagem",
+      "Montagem_e_Correcao_Cor": "cliente-fornecedor: Correção de Cor consome frames/clipes da Montagem",
+      "Ingestao_e_Montagem": "camada anticorrupção: traduz formatos externos de codec/metadados de câmera para o modelo interno de clipe",
+      "Colaboracao_e_Montagem": "parceria: evoluem juntos pois edição em tempo real exige acoplamento forte com o motor de timeline",
+      "Renderizacao_e_demais": "cliente-fornecedor: Render consome o estado final composto (timeline + áudio + cor)",
+      "Billing_e_core": "camada anticorrupção: isola o domínio central de conceitos genéricos de cobrança/assinatura"
+    },
+    "team_topologies": {
+      "fluxo": "Time de Montagem (core), Time de Mixagem/Cor (Creative Tools), Time de Colaboração, Time de Organização Documental",
+      "plataforma": "Media Pipeline Platform (ingestão, transcodificação, storage, fila de render) oferecido como self-service aos times de fluxo",
+      "subsistema_complicado": "Rendering/Codec Engine (otimização GPU, integração de SDKs de codec licenciados)",
+      "habilitacao": "Time de DevEx/Performance que ajuda temporariamente os times de fluxo com sincronização em tempo real (CRDT) e otimização GPU"
+    },
+    "cognitive_load": "A plataforma de mídia esconde a complexidade de transcodificação/storage; o subsistema complicado isola matemática de codec/GPU para que times de fluxo não precisem de expertise profunda em engenharia de vídeo; cada bounded context limita o vocabulário e o escopo de decisão de cada time, evitando que um único time precise entender timeline, áudio, cor e render simultaneamente.",
+    "interaction_modes": {
+      "times_fluxo_com_plataforma_media": "X-as-a-Service",
+      "times_fluxo_com_rendering_engine": "X-as-a-Service, com colaboração pontual em integrações",
+      "colaboracao_com_montagem": "colaboração (acoplamento intencional e temporário)",
+      "enabling_com_times_fluxo": "facilitação (temporária, até o time absorver a prática)"
+    },
+    "flow_optimization": "Plataforma self-service de ingestão/render reduz espera dos times de fluxo; gargalos prováveis estão na contenção de GPU para render/transcodificação e na complexidade de sincronização CRDT da colaboração em tempo real. Mitigação: fila assíncrona de render com autoscaling de workers GPU (spot instances), SLAs da plataforma, e versionamento estável das APIs entre contextos.",
+    "independent_streams": "Cada time de fluxo possui repositório e módulo implantável próprio (arquitetura de plugins para efeitos/cor/áudio), comunicando-se via contratos estáveis (schema do modelo de timeline, eventos de asset) e não via acesso direto a banco de dados de outro contexto; versionamento de API permite release independente de cada stream.",
+    "interfaces": [
+      "Media Ingest API",
+      "Timeline Data Model API",
+      "Render Job API",
+      "Asset/Storage API",
+      "Collaboration Sync API (WebSocket/CRDT)",
+      "Export Preset API",
+      "Billing/Subscription API",
+      "Plugin SDK para efeitos e transições"
+    ],
+    "escalabilidade": "API de edição stateless escalada horizontalmente; farm de render com autoscaling de GPU (spot instances); CDN para playback de proxies; sharding de storage de mídia por projeto; filas (Kafka/SQS) desacoplando picos de ingestão/render; réplicas de leitura para metadados de projeto; gateways WebSocket regionais para reduzir latência de colaboração em tempo real.",
+    "custo_infra_estimado": "Servidores de API (Kubernetes, 3 nós): $300/mês; Banco de dados (Postgres gerenciado, RDS): $150/mês; Fila de eventos (SQS/Kafka gerenciado): $80/mês; Storage de mídia (S3, ~10TB): $230/mês; CDN (CloudFront, proxies/preview): $150/mês; Render farm GPU (spot, uso sob demanda): $500-2000/mês conforme volume; WebSocket/colaboração (Redis + gateway): $100/mês. Total base: ~$1.500-3.000/mês dependendo do volume de render.",
+    "custo_por_cliente": "Por projeto médio: ingestão/transcodificação de 20GB de material bruto = $0.09/GB (MediaConvert) = $1.80; storage de projeto (50GB incluindo proxies) = $0.023/GB/mês = $1.15/mês; render final (1h de timeline, GPU) ≈ $0.30; banda de entrega (CDN, 5GB) = $0.085/GB = $0.43. Total ≈ $3.68 por projeto/mês. Cliente Pro com 3 projetos ativos/mês ≈ $11/mês de custo direto de infra.",
+    "monetizacao": "Freemium: Free (1 projeto, export com marca d'água, 720p) para aquisição; Pro $29/mês (projetos ilimitados, export 4K, 500GB storage); Studio/Team $99/mês por seat (colaboração em tempo real, versionamento, 2TB storage); Enterprise sob consulta (SLA, storage dedicado, suporte a codecs profissionais). Métricas-alvo: CAC ~$80 via marketing de conteúdo/comunidade de documentaristas; LTV estimado em $600-900 (churn mensal ~3-4%, ticket médio $35); MRR cresce principalmente via upsell Free→Pro e expansão de seats em Studio.",
+    "stack_sugerida": "Backend: Go/Node.js em microsserviços por bounded context; PostgreSQL (metadados de projeto/billing); Redis (sessões/estado de colaboração); Kafka ou SQS (eventos de ingestão/render); ffmpeg + NVENC/GPU para transcodificação e render; Yjs/CRDT sobre WebSocket para edição colaborativa em tempo real; cliente desktop em C++/Qt ou Electron+Rust para performance de timeline; S3 + CloudFront para storage/CDN; Kubernetes para orquestração; Stripe para cobrança; Auth0/Clerk para autenticação."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": 28,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Ferramenta interna de biblioteca universitária para controlar empréstimos e reservas de livros",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:37:53+00:00",
+  "resposta": {
+    "o_que_construir": "Um sistema interno web para a biblioteca universitária gerenciar o catálogo de livros, controlar empréstimos, devoluções, reservas, multas por atraso e disponibilidade de exemplares, com acesso diferenciado para alunos/professores e bibliotecários.",
+    "como_comecar": "Levantar requisitos com a equipe da biblioteca (regras de empréstimo, prazos, multas, perfis de usuário), modelar o banco de dados (livros, exemplares, usuários, empréstimos, reservas) e construir um MVP com cadastro de livros, empréstimo/devolução e consulta de disponibilidade antes de adicionar reservas e notificações.",
+    "tecnologias": "Backend com API REST, frontend web responsivo, autenticação integrada ao sistema acadêmico (SSO/LDAP se disponível), e um job agendado para verificar atrasos e enviar notificações.",
+    "banco_dados": "Banco relacional (PostgreSQL ou MySQL) para garantir integridade transacional em empréstimos/reservas, com tabelas principais: usuarios, livros, exemplares, emprestimos, reservas, multas e logs de auditoria.",
+    "interfaces": [
+      "Painel do bibliotecário (gestão de acervo, empréstimos, devoluções, multas)",
+      "Portal do usuário (aluno/professor) para consultar acervo, reservar e ver histórico",
+      "API REST para integração com sistema acadêmico",
+      "Tela de relatórios e indicadores (livros mais emprestados, atrasos, etc.)"
+    ],
+    "usuarios": "Bibliotecários/administradores (gestão completa), alunos e professores (consulta, reserva e histórico próprio), e possivelmente a coordenação acadêmica para relatórios.",
+    "escalabilidade": "Como é uma ferramenta interna de escopo institucional (uma ou poucas unidades da universidade), o volume é previsível e moderado; a arquitetura não precisa de alta escala horizontal inicialmente, mas deve separar bem camadas (API, banco, frontend) para permitir crescimento gradual e cache em consultas de catálogo se necessário.",
+    "custos": "Custos baixos a moderados: hospedagem/servidor (nuvem ou infraestrutura própria da universidade), banco de dados, armazenamento de dados (volume pequeno), manutenção e eventual integração com sistemas acadêmicos existentes. Sem custos de aquisição de usuários pois é uso interno.",
+    "monetizacao": "Não há monetização direta, pois é uma ferramenta interna institucional; o valor é a redução de custo operacional (eficiência administrativa, menos perdas de livros, menos trabalho manual) e não geração de receita.",
+    "stack_sugerida": "Backend: Node.js (NestJS) ou Python (Django/FastAPI); Frontend: React ou Vue; Banco: PostgreSQL; Autenticação: SSO institucional ou OAuth2; Infraestrutura: servidor on-premises da universidade ou nuvem (AWS/GCP) com backups agendados."
+  }
+}

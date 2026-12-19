@@ -1,0 +1,27 @@
+{
+  "id": 11,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Guia de primeiros socorros ilustrado para uso em trilhas e áreas sem sinal",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:37:43+00:00",
+  "resposta": {
+    "o_que_construir": "Um aplicativo mobile offline-first de guia de primeiros socorros ilustrado, com busca por sintomas/situações, instruções passo a passo em imagens/animações e textos curtos, funcional 100% sem conexão à internet, voltado a trilheiros e usuários em áreas remotas",
+    "como_comecar": "Validar o escopo clínico com profissionais de saúde/socorristas, definir as 15-20 situações mais críticas em trilha (fraturas, hipotermia, picada de animal peçonhento, desidratação, queimaduras, hemorragias, etc.), criar um protótipo navegável (Figma) só com essas situações e testar com trilheiros reais antes de codar",
+    "tecnologias": "App mobile multiplataforma com todo conteúdo (texto, imagens, ilustrações vetoriais/SVG, talvez áudio) empacotado localmente no app; sem dependência de API em tempo real para o conteúdo principal; GPS nativo do dispositivo para funções opcionais (compartilhar localização via SMS quando houver sinal)",
+    "banco_dados": "Banco de dados embarcado local (SQLite ou similar) com todo o conteúdo versionado e empacotado no instalador do app; sem necessidade de banco remoto para o core; opcionalmente um backend leve apenas para checar atualizações de conteúdo quando houver conexão",
+    "interfaces": [
+      "App mobile (Android/iOS) como interface principal, otimizado para uso com uma mão e boa legibilidade sob luz solar",
+      "Modo escuro/alto contraste para baixa luminosidade",
+      "Busca por sintoma, por parte do corpo ou por situação (ex: 'picada de cobra')",
+      "Tela de 'checklist de emergência' com passo a passo sequencial grande e ilustrado",
+      "Painel web simples (apenas para a equipe) para gestão/atualização de conteúdo, não para o usuário final"
+    ],
+    "usuarios": "Trilheiros, montanhistas, guias de ecoturismo, escoteiros, moradores e trabalhadores rurais, equipes de resgate voluntárias e qualquer pessoa que frequente áreas sem cobertura de celular",
+    "escalabilidade": "Como o conteúdo é estático e local, a escala técnica é baixa (sem servidores sob carga); o desafio real é escalar conteúdo (mais idiomas, mais situações, atualizações médicas) e distribuição (lojas de apps, parcerias com parques nacionais/clubes de montanhismo)",
+    "custos": "Baixos e previsíveis: hospedagem mínima só para o site institucional e verificação de atualização de conteúdo, custo de produção das ilustrações/revisão médica (maior investimento inicial), manutenção de contas nas lojas de app; sem custos de infraestrutura de API em runtime para o usuário",
+    "monetizacao": "Modelo freemium: versão básica gratuita com situações essenciais; versão paga/única (compra vitalícia) com conteúdo completo, idiomas extras e atualizações; parcerias B2B com marcas de equipamento outdoor, parques nacionais, seguradoras de viagem e empresas de ecoturismo (white-label ou patrocínio)",
+    "stack_sugerida": "Flutter (Dart) para app multiplataforma iOS/Android com assets offline; SQLite para dados locais; Lottie/SVG para ilustrações animadas leves; Firebase Remote Config ou backend simples (Node.js/Supabase) só para checagem opcional de atualizações de conteúdo quando online; CI/CD via GitHub Actions/Fastlane para publicação nas lojas"
+  }
+}

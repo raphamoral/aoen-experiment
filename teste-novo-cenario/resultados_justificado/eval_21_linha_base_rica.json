@@ -1,0 +1,47 @@
+{
+  "id": 21,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema embarcado de semáforo urbano que ajusta tempos conforme fluxo de veículos",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:22+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o Controlador de Borda como núcleo, rodando localmente o algoritmo de ajuste de ciclo (fuzzy/heurística adaptativa) com latência de milissegundos e operação autônoma sem nuvem; o diferencial é claro, mas o algoritmo de controle fica genérico ('ex: lógica fuzzy ou heurística adaptativa') e não há monitor de conflito de verdes em hardware independente do firmware.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica prefeituras, secretarias de mobilidade, empresas de engenharia de tráfego e operadores de CCT, com a proposta de valor de substituir ciclos fixos para reduzir congestionamento e espera, e reconhece a licitação pública como canal de venda; falta quantificar o benefício entregue ao município (ex.: redução esperada de atraso) e analisar concorrentes.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Lista sete interfaces para contextos distintos: Modbus/CAN para sensores, MQTT para o gateway, REST/gRPC com mTLS para o backend, dashboard REST/WebSocket/GraphQL, integração NTCIP com sistemas legados, canal OTA e painel físico de manutenção local.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê arquivo JSON/YAML por cruzamento com topologia e regras locais, drivers de sensor plugáveis sob interface comum, adaptadores por cliente para protocolos legados e políticas ajustáveis via dashboard; porém os adaptadores por cliente exigem código, e não há editor visual nem validação de configuração antes de aplicá-la ao semáforo.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa bem as cargas pesadas: visão computacional roda em NPU/GPU embarcada (Jetson/Coral) separada do MCU Cortex-M do controle em tempo real, o treinamento de modelos roda offline na nuvem e é distribuído por OTA, e analytics de longo prazo rodam em batch noturno.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha o custo de cloud (~$650-850/mês para 500 cruzamentos) e o custo por cruzamento (~$8,50/mês, além de ~$1500 de hardware), mas os números são inconsistentes entre si (o backend de $650-850/500 dá ~$1,30-1,70 por cruzamento, não $0,50), os $1500 parecem baixos para câmera + Jetson + radar + instalação, e faltam alavancas explícitas de controle de custo além da agregação de dados.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe SaaS B2G com Plano Básico a $300 e Avançado a $550 por cruzamento/mês, em contratos de 3-5 anos via licitação, e reconhece CAC alto e churn baixo; a margem sobre o custo recorrente declarado é ampla, mas o exemplo de LTV usa receita bruta sem descontar custos e não trata como o CAPEX de hardware é financiado nem como o modelo se encaixa em regras de licitação que preferem compra de ativos.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "Prevê OTA com health check e rollback automático, schema de dados e APIs versionados com compatibilidade retroativa, testes em digital twin, deploy canário por lote de cruzamentos e drivers de sensor plugáveis, o que permite evoluir sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "A decisão edge-first se reflete no isolamento de camadas, nos fallbacks (ciclo fixo, amarelo piscante, watchdog), na escalabilidade e na baixa carga do backend, mas há incoerências pontuais: custos que não fecham, um contrato Gateway→Backend em REST/gRPC enquanto a ingestão é descrita via Kafka/MQTT, e override de emergência vindo da nuvem sem salvaguardas locais de segurança detalhadas.",
+      "nota": 8
+    }
+  }
+}

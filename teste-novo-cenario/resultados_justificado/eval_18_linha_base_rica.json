@@ -1,0 +1,47 @@
+{
+  "id": 18,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Gerador de dados fictícios para popular bancos de teste com registros realistas",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:17+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o 'Motor de Geração' como núcleo, responsável por respeitar 'tipos, constraints e relacionamentos (FKs, unicidade, cardinalidade)', o que é tecnicamente claro; porém não explica o que o diferencia de soluções existentes baseadas em Faker, e a base declarada é 'Faker.js/Gofakeit estendida'.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica público (dev/QA, engenheiros de dados, startups a grandes empresas) e dor concreta ('sem risco de vazamento de dados reais (LGPD/GDPR)'), mas não analisa concorrentes nem o tamanho do mercado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê 'CLI em pipelines de CI, via API em integrações programáticas, ou via UI web', além de SDK Node/Python, webhooks e interfaces de plugin, e mapeia cada uma a um contexto de uso distinto.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Permite importar schema por 'SQL DDL, Prisma, JSON Schema ou UI visual' e configurar 'regras de geração por coluna (tipo semântico...)', locale, seed e volume por projeto sem código; providers customizados, porém, exigem plugin programado.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola a geração pesada em 'Worker Pool assíncrono (filas com Redis/SQS)' com autoscaling por profundidade de fila, 'chunking' de 10k linhas, streaming e staging em S3 'evitando sobrecarregar o banco de controle'; não trata como garantir unicidade global entre chunks paralelos.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura mensal (~$380-500) e o custo unitário ('≈ $0.05' por job de 1M registros), com controles como instâncias spot, lifecycle de 7 dias no S3 e limites por plano.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Define um freemium com tiers baseados em volume (Free/Starter $29/Pro $99/Enterprise $499+) e métricas de LTV:CAC; porém o MRR de '≈ $35.000' é inconsistente com o mix declarado, que resulta em cerca de $48.500.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Prevê 'Providers... plugins versionados independentemente', contratos de Output Adapter com testes de contrato, migrations versionadas, feature flags e 'deprecation window de 6 meses', isolando o que muda em ritmos diferentes.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "A decomposição, o fluxo, o tratamento de falhas e os custos se reforçam (ex.: checkpoint por chunk alinhado ao chunking), com pequenas tensões: o 'fallback para valor genérico' pode violar as constraints que o núcleo promete respeitar, e há divergência no cálculo de MRR.",
+      "nota": 8
+    }
+  }
+}

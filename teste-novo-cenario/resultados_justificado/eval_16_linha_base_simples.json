@@ -1,0 +1,47 @@
+{
+  "id": 16,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Utilitário de linha de comando que compara estruturas de bancos de dados entre ambientes",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:18+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo a introspecção de metadados, normalização em 'estrutura interna comum' e algoritmo de diff com geração de scripts de migração, mas não explicita o que a diferencia de ferramentas já existentes (ex: migra, Liquibase diff, Atlas, SchemaCrawler).",
+      "nota": 6
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica público claro ('engenheiros de banco de dados, DevOps/SRE, desenvolvedores backend e equipes de QA') e a dor de 'paridade de esquema entre ambientes antes de deploys', porém sem análise de concorrência ou dimensionamento de mercado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê CLI com comandos distintos, saídas em 'texto colorido, JSON, HTML, Markdown', uso em 'pipelines CI/CD com saída machine-readable (JSON/exit codes)' e um 'dashboard web opcional (fase futura)', cobrindo uso interativo, automatizado e visual.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Usa 'arquivo de configuração YAML/TOML para definir conexões de ambientes' com Viper, mas não menciona regras configuráveis de comparação (ignorar objetos, tolerâncias, filtros de schema) que seriam essenciais para personalização sem código.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "Menciona 'processamento incremental/paralelo' e 'cache de snapshots' em SQLite para schemas grandes, mas não descreve separação explícita entre extração, diff e geração de saída como componentes isolados.",
+      "nota": 5
+    },
+    "consideracao_custo": {
+      "justificativa": "Reconhece 'baixo custo operacional' por ser 'client-side/CLI sem infraestrutura própria obrigatória' e aponta que custos e riscos (credenciais) surgem apenas numa eventual versão SaaS, embora sem estratégias concretas de controle nesse cenário.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Propõe 'modelo open-core' com CLI gratuita e versão 'Pro/Enterprise' com SGBDs adicionais, migrations automáticas, SSO/governança e alternativa SaaS por assinatura, um modelo viável e comprovado no segmento de dev tools.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A 'arquitetura de adaptadores/plugins' por SGBD, a 'estrutura interna comum' normalizada e o MVP focado em PostgreSQL permitem expandir para MySQL, SQL Server e Oracle sem reescrever o núcleo de diff.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As escolhas se reforçam (Go com binário único para distribuição via Homebrew/Scoop, testcontainers-go para validar adaptadores, SQLite local coerente com ausência de infraestrutura), com leve inconsistência ao listar 'suporte a SGBDs adicionais' como recurso pago enquanto a arquitetura de plugins sugere extensibilidade aberta.",
+      "nota": 8
+    }
+  }
+}

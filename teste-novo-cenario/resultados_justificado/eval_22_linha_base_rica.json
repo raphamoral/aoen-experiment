@@ -1,0 +1,47 @@
+{
+  "id": 22,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de máquina de café que controla moagem, temperatura e tempo de extração",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:35+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta aponta o Controlador de Extração em Tempo Real (malha PID de temperatura e pressão em task RTOS, com impacto em segurança e qualidade) como componente mais crítico, mas não explica por que ele seria superior às soluções de controle já existentes no mercado.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica quatro públicos (OEMs, cafeterias, times de manutenção e usuários finais) e uma dor clara, a variabilidade humana, o desgaste por operação incorreta e a falta de rastreabilidade, embora não quantifique o tamanho do mercado nem cite concorrentes.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Lista interfaces para vários contextos: botões/touchscreen, app via MQTT/CoAP, dashboard REST/WebSocket, BLE para pareamento, bootloader OTA e USB/serial para bancada, com contratos versionados em JSON/Protobuf.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Trata receitas como dados ajustáveis via app sem recompilar, usa feature flags licenciadas por chave e mantém limites de segurança hardcoded; a customização de hardware por OEM via Kconfig, porém, exige rebuild.",
+      "nota": 9
+    },
+    "isolamento_processamento": {
+      "justificativa": "Executa o filtro de Kalman e a análise preditiva em baixa prioridade ou no núcleo secundário, nunca bloqueando a malha PID, envia ML e analytics agregado para a cloud e coloca Wi-Fi/BLE em um coprocessador ESP32 separado.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos por componente (~$350/mês para 5.000 máquinas) e por máquina (~$0,005/mês), mas os dois números não fecham entre si (1.000 máquinas a ~$5/mês contra $350 fixos), e 200 bytes por ciclo parece pouco para armazenar as curvas de temperatura e pressão.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Combina setup fee de $15k-50k, royalty de $2-5 por unidade e tiers SaaS (Básico, Pro a $15/máquina/mês, Enterprise), cita LTV, CAC e ciclo de vendas de 6-12 meses, mas não valida se o preço do plano Pro se sustenta para cafeterias.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A HAL permite reusar o core em diferentes hardwares, as receitas são versionadas separadamente do firmware, e o OTA assinado com partição A/B, rollout canary e testes HIL permite evoluir sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (watchdog independente em hardware, limites em fuses imunes a OTA, store-and-forward offline e telemetria alimentando o tier Pro preditivo), com pequenas incoerências nos números de custo e na ambiguidade sobre onde roda a API REST.",
+      "nota": 8
+    }
+  }
+}

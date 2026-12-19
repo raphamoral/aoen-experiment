@@ -1,0 +1,47 @@
+{
+  "id": 29,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema interno de folha de pagamento customizado para cálculo de salários e benefícios",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:40+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta identifica o motor de folha com regras versionadas (Drools ou código) para legislação variável (CLT, INSS, IRRF, FGTS, convenções coletivas) como núcleo, o que é claro e adequado, embora seja mais uma necessidade central do domínio do que um diferencial tecnológico inovador.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "O item_09 define o sistema como de uso corporativo próprio, com valor em redução de custo operacional, conformidade legal e eliminação de multas, e o item_06 mapeia bem os públicos internos (RH, gestores, colaboradores, contabilidade, auditoria), mas falta quantificar o ganho esperado ou comparar com soluções de mercado (build vs. buy).",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "O item_05 prevê painel administrativo de RH, portal do colaborador, API de integração com ponto/ERP/contabilidade, painel de auditoria e exportação para eSocial/DARF, cobrindo bem os diferentes contextos de uso.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "O motor de regras para legislação variável e o histórico versionado de verbas/benefícios por competência permitem ajustar o comportamento, mas a proposta deixa em aberto a opção de 'regras versionadas em código' e não explicita se o RH poderá configurar verbas e convenções sem depender de desenvolvedores.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "O item_07 separa explicitamente a carga transacional diária do cálculo pesado de fechamento, usando filas assíncronas (Kafka/RabbitMQ) e processamento em lote paralelizado por departamento/filial.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "O item_08 lista os custos de infraestrutura on-premise/cloud privada, licenciamento do motor de regras, manutenção legislativa e integração com legados, mas não propõe mecanismos concretos de controle, como dimensionamento elástico só na janela de fechamento.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O item_09 declara que não há monetização direta por ser um sistema interno e justifica o valor por economia e conformidade, o que é coerente com o contexto, mas não apresenta métricas de retorno ou modelo de rateio/custo interno.",
+      "nota": 5
+    },
+    "evolucao": {
+      "justificativa": "O versionamento de regras por competência, o motor de regras desacoplado, a API de integração, a mensageria e o Kubernetes permitem incorporar mudanças legais e novas integrações sem reescrever o núcleo, embora a proposta não detalhe a modularização interna do backend.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As escolhas se reforçam mutuamente: tipagem forte e banco relacional para consistência de cálculos críticos, log de auditoria imutável para rastreabilidade fiscal, infraestrutura privada por compliance de dados sensíveis e filas alinhadas à carga em lote concentrada.",
+      "nota": 9
+    }
+  }
+}

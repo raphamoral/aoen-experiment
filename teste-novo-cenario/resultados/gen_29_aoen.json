@@ -1,0 +1,42 @@
+{
+  "id": 29,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema interno de folha de pagamento customizado para cálculo de salários e benefícios",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:40:53+00:00",
+  "resposta": {
+    "fase1_core": "Motor de cálculo de folha de pagamento: engine que processa eventos de entrada (horas trabalhadas, faltas, benefícios, impostos, convenções coletivas) e transforma em saídas (holerite, encargos, guias de recolhimento, provisões contábeis). O diferencial não é a tela, é a corretude e auditabilidade do cálculo frente a regras legais/fiscais que mudam constantemente.",
+    "fase1_mercado": "Mercado interno corporativo: empresas de médio/grande porte com folhas complexas (múltiplas convenções coletivas, benefícios variados, múltiplas filiais/CNPJs) que não se encaixam bem em sistemas de folha genéricos de prateleira. Inicialmente uso interno da própria empresa, com potencial de evoluir para produto para empresas do mesmo grupo econômico ou setor.",
+    "fase1_extensivel": "Sim. O motor de cálculo deve ser desenhado com regras de cálculo plugáveis (interface 'RegraDeCalculo') e não depender de um único provedor de dados legais (ex: tabelas de INSS/IRRF/FGTS) — essas tabelas ficam externas e versionadas, não hardcoded. Isso permite trocar fonte de tabelas fiscais, motor de regras (rules engine) ou até o provedor de cálculo de impostos sem reescrever o core.",
+    "fase2_interfaces": [
+      "Portal Web RH (administração completa: cadastro, parametrização, aprovação de folha)",
+      "App/Portal do Colaborador (consulta de holerite, benefícios, solicitação de recibos)",
+      "API/Integração com ERP e sistemas de ponto eletrônico",
+      "Exportação para contabilidade (arquivos SPED, eSocial)",
+      "Dashboard gerencial para diretoria/financeiro (custos, provisões)"
+    ],
+    "fase2_justificativa_mercado": "Portal RH abre o mercado de usuários operacionais que fecham a folha mensalmente. App do Colaborador atende toda a base de funcionários (volume alto, baixa complexidade, mobile-first). API de integração abre mercado de empresas que já têm ERP/ponto eletrônico e não querem retrabalho manual. Exportação fiscal (eSocial/SPED) é obrigatória para operar legalmente no Brasil — sem ela o produto não é viável comercialmente. Dashboard gerencial atende tomadores de decisão que não usam o sistema no dia a dia mas decidem sobre contratá-lo/mantê-lo.",
+    "fase2_service_layer": "Uma camada de serviços (PayrollService, BenefitsService, ReportingService) expõe operações de negócio (calcularFolha, fecharCompetencia, gerarHolerite, consultarSaldoBeneficio) independentes de canal. Portal Web, App e API chamam os mesmos serviços via contratos internos (REST/gRPC), nunca acessando o motor de cálculo ou banco diretamente. Isso permite adicionar uma nova interface (ex: chatbot de RH) sem tocar na lógica de cálculo.",
+    "fase3_fluxo_fixo": "O fluxo de competência é fixo: abertura de competência → coleta de eventos (ponto, afastamentos, admissões/demissões) → aplicação das regras de cálculo → geração de prévia → validação/aprovação → fechamento → geração de holerites e encargos → exportação fiscal/contábil. Esse pipeline não muda entre empresas.",
+    "fase3_parametros_configuraveis": [
+      "Convenções coletivas e tabelas salariais por categoria/sindicato",
+      "Tipos e regras de benefícios (VR, VA, plano de saúde, seguro de vida) e percentuais de coparticipação",
+      "Calendário de competências e datas de corte por filial",
+      "Regras de aprovação (alçadas, workflow de aprovação por filial/departamento)",
+      "Tabelas fiscais vigentes (INSS, IRRF, FGTS) versionadas por período",
+      "Políticas de arredondamento e rateio de encargos entre centros de custo",
+      "Layout de exportação (eSocial, SPED, banco para folha)"
+    ],
+    "fase3_novo_cliente": "Nova empresa/filial = novo registro de configuração (convenções, benefícios, calendário, alçadas) cadastrado via painel administrativo ou importação de planilha/JSON de onboarding, sem deploy de código novo. O motor de cálculo interpreta a configuração em tempo de execução.",
+    "fase4_core_isolado": "O motor de cálculo de folha roda como worker assíncrono isolado, consumindo uma fila (ex: SQS/RabbitMQ) com jobs 'calcularFolha(competencia, empresaId)'. Cálculos são pesados e podem ser reprocessados sem afetar portal web/app, que apenas enfileiram o job e consultam status/resultado. Isso evita que um cálculo pesado de uma empresa trave a experiência de consulta de holerite de outra.",
+    "fase4_custo_infra_estimado": "Servidor (API + workers, 2 instâncias médias): $120/mês. Banco de dados (Postgres gerenciado): $80/mês. Fila (SQS/RabbitMQ gerenciado): $20/mês. Armazenamento de holerites/PDFs (S3): $15/mês. CDN para assets do portal/app: $10/mês. Banda estimada: $15/mês. Total infra base: ~$260/mês (uso interno, baixo volume inicial).",
+    "fase4_custo_por_cliente": "Por competência processada: CPU do worker de cálculo ≈ $0.02/colaborador (tempo de processamento + regras aplicadas), armazenamento do holerite em PDF ≈ $0.002/colaborador, geração/entrega (e-mail/app) ≈ $0.001/colaborador. Total ≈ $0.023/colaborador/mês. Empresa com 500 colaboradores: 500 x $0.023 = $11,50/mês em custo direto de processamento, mais a fração proporcional da infra fixa (~$260/mês dividida entre empresas atendidas).",
+    "fase4_margem_por_cliente": "Como é sistema interno (não vendido a terceiros), a 'margem' é custo evitado vs. terceirização/BPO de folha. Se o custo de uma folha terceirizada é, por exemplo, R$15–R$30 por colaborador/mês, e o custo interno calculado é de ~$0.023/colaborador + rateio de infra fixa, o sistema é claramente mais barato em escala acima de poucas centenas de colaboradores, justificando o investimento de desenvolvimento interno. Se evoluir para produto externo, cada cliente pagaria assinatura por colaborador, cobrindo custo + margem.",
+    "fase4_continuidade": "Se o worker de cálculo cair ou falhar, os jobs ficam na fila (com retry e dead-letter queue) e o portal/app continuam funcionando normalmente para consultas de dados já calculados. Nenhuma falha no motor de cálculo derruba o acesso a holerites já emitidos ou cadastros.",
+    "fase4_manutencao": "O motor de cálculo é um serviço versionado e stateless por trás de uma fila — pode-se subir uma nova versão do worker em paralelo, migrar tráfego gradualmente (blue-green) e só então desligar a versão antiga, sem downtime da folha nem das interfaces de consulta.",
+    "monetizacao": "Como sistema interno, não há monetização direta por assinatura externa — o retorno é via redução de custo operacional (substituição de BPO/terceirização de folha) e eliminação de erros de cálculo (passivos trabalhistas). Métrica-chave: custo por colaborador/mês do sistema interno vs. custo de mercado de terceirização (benchmark ~R$15–R$40/colaborador). Se o produto evoluir para oferta a outras empresas do grupo ou mercado externo, modelo sugerido: SaaS por colaborador ativo/mês, com tiers (Básico: regras simples, 1 convenção; Pro: múltiplas convenções e filiais; Enterprise: integrações customizadas e SLA). LTV e CAC só fazem sentido nesse cenário de expansão externa.",
+    "stack_sugerida": "Backend: Java/Kotlin ou .NET (robustez e tipagem forte para regras fiscais) ou Node.js/TypeScript para times menores. Motor de regras: engine de regras configurável (ex: Drools, ou motor próprio orientado a dados). Fila: RabbitMQ ou AWS SQS. Banco: PostgreSQL (dados transacionais) + S3 para armazenamento de holerites/PDFs. Frontend: React/Next.js para portal RH, React Native ou PWA para app do colaborador. Infra: containers (Docker/Kubernetes ou ECS) para separar API e workers de cálculo."
+  }
+}

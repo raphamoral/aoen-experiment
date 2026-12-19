@@ -1,0 +1,47 @@
+{
+  "id": 26,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Plataforma interna de escalas de trabalho para gerenciar turnos de funcionários de fábrica",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:13+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza o núcleo como um 'motor de alocação e validação de escalas de turno' com entrada (funcionários + regras + demanda), transformação (otimização + validação de compliance) e saída (escala validada + alertas), embora não explique o que o diferencia de solvers e soluções de WFM já existentes no mercado.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica 'indústrias de médio e grande porte com operação em turnos (3x3, 5x2, 12x36, revezamento)' e uma expansão para 'grupos industriais com múltiplas plantas', ligando cada interface a um público (RH decisor, funcionário, diretoria), mas não traz dimensionamento de mercado nem análise de concorrentes.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê cinco interfaces com contextos distintos (painel web para RH, app mobile, 'totem/kiosk no chão de fábrica' para funcionários sem smartphone, API/Webhook para folha e ponto, e dashboard gerencial), todas consumindo 'os mesmos serviços de domínio' via Service Layer único.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista oito parâmetros configuráveis (regime, CLT/convenção coletiva, descanso mínimo, política de troca, limites de hora extra) e um onboarding via wizard em que 'nenhuma linha de código nova é escrita', mas o 'fluxo fixo' do item_07 e a promessa de cobrir qualquer convenção sindical apenas com configuração soam otimistas.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "O motor roda como 'worker assíncrono separado, disparado via fila (SQS/RabbitMQ)' com autoscale de 0 a 3 instâncias e retry com DLQ, de modo que a API 'apenas enfileira o job e retorna', o que isola bem o processamento pesado.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura fixa (~$205/mês) e o custo variável por cliente (~$7,58/mês), mas omite o Redis citado na stack, usa $0,005 por SMS (valor provavelmente subestimado, sobretudo no Brasil), ignora o hardware dos totens e não define mecanismos de controle como limites de recálculo ou cotas de SMS.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Define tiers por número de funcionários (Starter $99, Profissional $299, Enterprise $799 + add-ons de ERP) e métricas de LTV, CAC e payback coerentes entre si, porém o LTV de ~$10.764 é calculado sobre o ticket e não sobre a margem, e a retenção de 36 meses não tem justificativa.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O motor é 'abstraído por trás de uma interface de Regras de Escala', o que permite trocar entre heurística, OR-Tools/CP-SAT ou IA, com regras 'plugáveis por país/convenção' e rolling deployment do worker, mas não trata versionamento do contrato da fila nem a evolução do modelo multi-tenant para multi-planta.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam: o motor desacoplado sustenta o worker isolado, que viabiliza o custo variável baixo e a margem de ~97,5%, e o Service Layer único alimenta as cinco interfaces, havendo apenas pequenas tensões entre o 'fluxo fixo' e a configurabilidade e entre a stack e os custos estimados.",
+      "nota": 8
+    }
+  }
+}

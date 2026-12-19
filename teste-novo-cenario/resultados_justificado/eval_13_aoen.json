@@ -1,0 +1,47 @@
+{
+  "id": 13,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Aplicativo de identificação de plantas e fungos comestíveis por fotos armazenadas localmente",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:48+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo não apenas a identificação de espécies, mas o 'sistema de alerta de segurança baseado em confiança + base de lookalikes tóxicos', um diferenciador claro e justificado pelo risco físico de intoxicação, embora não detalhe como a base de lookalikes será curada e validada.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Lista segmentos concretos (foragers, campistas, preppers, comunidades off-grid, educação) e ancora o mercado inicial na necessidade de 'resposta offline (sem sinal de internet na trilha)', mas não dimensiona o mercado nem aborda a responsabilidade legal de recomendar comestibilidade.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê app mobile offline-first, app web, API/SDK B2B e painel de administração white-label, cada um justificado por um contexto de uso distinto (campo, planejamento, parceiros), todos consumindo o mesmo IdentificationService.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Define parâmetros configuráveis (região, idioma, limiar de confiança, lista de tóxicos por região, branding, disclaimers por jurisdição, módulos premium) aplicados via 'arquivo/dashboard de configuração... sem precisar de deploy de código novo', faltando apenas detalhar como configurações regionais chegam ao modelo on-device offline.",
+      "nota": 9
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa a inferência on-device síncrona da inferência cloud e revisão humana premium, que rodam 'como worker assíncrono separado, consumindo de uma fila (ex.: SQS/Redis)', de modo que sua falha não afeta a identificação básica.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infra fixa (~$330/mês) e o custo por operação premium ($0,027), mas o cálculo omite o custo da 'revisão por especialista humano', que tende a dominar o custo unitário, e um GPU sob demanda de $80/mês é otimista.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Combina freemium, premium ($4,99/mês ou $39,99/ano) e licenças B2B ($2.000–$10.000/ano) com métricas de LTV, CAC e conversão, porém a margem de 73% ignora o custo da revisão humana e o LTV de 18 meses é uma premissa otimista e não fundamentada.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "O classificador abstrato com backends intercambiáveis e a base de espécies versionada e desacoplada favorecem a evolução, mas a afirmação de migrar 'de TFLite para ONNX' 'sem exigir atualização obrigatória imediata do app' é tecnicamente frágil, pois o runtime de inferência vem embutido no binário do app.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (offline-first ⇒ inferência on-device ⇒ custo marginal ~$0 no free ⇒ funil para premium e B2B, com o mesmo pipeline para todos os clientes), com pequenas tensões como o custo omitido da revisão humana e o encaixe pouco justificado de 'seguradoras de saúde' como cliente B2B.",
+      "nota": 8
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": 1,
+  "tipo": "jogo digital",
+  "ideia": "Simulador de fazenda medieval onde o jogador gerencia colheitas, clima e comércio local",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:38:17+00:00",
+  "resposta": {
+    "fase1_core": "Motor de simulação agrícola-econômica medieval: um sistema de regras que transforma entradas (clima, tipo de solo, insumos, mão de obra) em saídas (colheita, preço de mercado, eventos aleatórios), governado por um motor de simulação temporal (ticks de dia/estação/ano) desacoplado de qualquer engine gráfica específica.",
+    "fase1_mercado": "Jogadores casuais e de nicho de simulação/estratégia (fãs de Stardew Valley, Farming Simulator, Banished), faixa etária 16-45, que buscam gestão de recursos com tema histórico/medieval. Mercado-alvo inicial: PC (Steam) e mobile casual.",
+    "fase1_extensivel": "Sim. O motor de simulação é escrito como biblioteca pura (lógica de domínio) sem dependência de engine gráfica. Pode rodar sob Unity, Godot, ou headless (servidor) para multiplayer futuro. Fornecedores de clima/eventos são plugáveis via interface de 'gerador de eventos', permitindo trocar de um sistema procedural simples para um modelo mais avançado (ou IA generativa de eventos) sem reescrever o core.",
+    "fase2_interfaces": [
+      "Cliente PC (Steam/Windows/Linux/Mac - Unity ou Godot)",
+      "Cliente Mobile (iOS/Android - versão simplificada)",
+      "Modo Web/Demo (WebGL leve para marketing e aquisição)",
+      "Painel de Mods/Editor de Cenários (comunidade, desktop)"
+    ],
+    "fase2_justificativa_mercado": "PC abre o mercado de simulação hardcore (sessões longas, mods, Steam Workshop). Mobile abre o mercado casual de alto volume (sessões curtas, monetização por IAP/ads). Web/Demo é porta de entrada de baixo atrito para conversão e marketing viral. Editor de Mods abre mercado de criadores de conteúdo, gerando retenção e conteúdo gratuito gerado pela comunidade.",
+    "fase2_service_layer": "Uma camada de serviço (Simulation Service) expõe comandos como 'plantar', 'colher', 'negociar', 'avançar_tempo' e consultas de estado via uma API interna (ou local, ou remota para save em nuvem). Cada interface (PC, mobile, web) consome apenas essa API/service, nunca a lógica de simulação diretamente — a UI é só uma camada de apresentação e input que chama o service e renderiza o estado retornado.",
+    "fase3_fluxo_fixo": "O ciclo fixo é: carregar estado da fazenda → aplicar clima do dia → processar crescimento das culturas → processar consumo/produção de recursos → atualizar preços de mercado → disparar eventos aleatórios → persistir novo estado. Esse pipeline de simulação (ordem e lógica das transformações) é código, não configuração.",
+    "fase3_parametros_configuraveis": [
+      "Região/bioma (afeta tabela de clima e culturas disponíveis)",
+      "Tabela de culturas (tempo de crescimento, rendimento, preço base)",
+      "Dificuldade econômica (multiplicadores de custo/preço)",
+      "Calendário de eventos sazonais e festivais",
+      "Regras de comércio local (impostos, NPCs compradores, flutuação de preço)",
+      "Skin/tema visual da fazenda (medieval europeu, nórdico, oriental) para expansões de conteúdo",
+      "Idioma e localização"
+    ],
+    "fase3_novo_cliente": "Novo 'cliente' no contexto de jogo single-player não é um tenant tradicional, mas sim: (a) novo mercado regional = novo arquivo de configuração de localização/cultura/moeda sem alterar código; (b) parceiro de publishing (ex: versão white-label para outra editora) = novo pacote de configuração de tema, economia e marca, reaproveitando o mesmo motor. Em ambos os casos, onboarding é via arquivos de config (JSON/YAML) carregados pelo motor, sem deploy de novo código.",
+    "fase4_core_isolado": "O motor de simulação roda como processo/worker separado da camada de renderização e rede. Em modo single-player local, roda em thread dedicada para não travar o frame rate da UI. Se houver features online (ex: leaderboard, cloud save, eventos ao vivo sincronizados), essas rodam em workers assíncronos via fila (ex: SQS/RabbitMQ) consumidos por serviços backend, desacoplados do cliente do jogo.",
+    "fase4_custo_infra_estimado": "Infra mínima viável (serviços online de suporte, não o jogo em si que roda local): Servidor de backend (auth, cloud save, leaderboard): $20-40/mês (ex: instância pequena EC2/DigitalOcean). Banco de dados (saves, perfis): $15/mês (RDS/managed Postgres pequeno). CDN para assets/downloads: $5-10/mês (Cloudflare/S3+CloudFront em volume baixo). Armazenamento de saves e assets: $5/mês (S3). Banda: $10-20/mês dependendo de downloads. Total estimado inicial: ~$55-90/mês para base de usuários pequena/média (até ~10k usuários ativos).",
+    "fase4_custo_por_cliente": "Não há custo de IA/GPU recorrente por jogador (simulação roda no cliente). Custo variável por jogador ativo mensal: cloud save (storage + requests) ≈ $0.002/usuário + banda de atualizações/patches ≈ $0.01/usuário + CDN de assets ≈ $0.005/usuário = ~$0.017/usuário/mês. Com 10.000 usuários ativos: ~$170/mês de custo variável, somado aos ~$70/mês fixo de infra = ~$240/mês total para 10k usuários, ou $0.024/usuário/mês.",
+    "fase4_margem_por_cliente": "Modelo de venda única (premium $14,99) ou freemium com IAP. Se preço médio efetivo (considerando descontos/bundles) for ~$8 por jogador convertido, e custo variável por jogador é ~$0.024/mês recorrente (cloud save) + custo de distribuição único (~$2-4 via taxa de plataforma 30% sobre $14,99), margem líquida por venda ≈ $10,50 menos custos operacionais de infra, resultando em margem alta (>90%) pois o core não depende de custo marginal por sessão de jogo. Negócio é sustentável mesmo em escala baixa.",
+    "fase4_continuidade": "Como a simulação roda localmente no cliente, falha no backend (cloud save, leaderboard) não impede o jogador de continuar jogando — apenas desabilita sync online temporariamente, com fallback para save local e fila de retry quando o serviço voltar.",
+    "fase4_manutencao": "O motor de simulação é uma biblioteca versionada independente da engine gráfica (Unity/Godot) e dos serviços de backend. Atualizações no motor (ex: rebalanceamento econômico, nova lógica de clima) são distribuídas via patch de conteúdo/configuração sem exigir rebuild completo do cliente, e serviços de backend podem ser atualizados com deploy rolling sem downtime perceptível pelo jogador, já que o core de jogo não depende deles em tempo real.",
+    "monetizacao": "Modelo híbrido: (1) Compra única premium PC via Steam a $14,99-19,99 (mercado hardcore, sem fricção de microtransação); (2) Freemium mobile com download gratuito + IAP para expansões de conteúdo (novos biomas/temas, $1,99-4,99 cada) e opcionalmente ads não-intrusivos entre sessões; (3) DLCs sazonais pagos no PC ($4,99 cada). Métricas-alvo: CAC baixo via marketing orgânico/influencers de nicho (~$2-5 por instalação mobile, ~$8-12 por venda Steam via wishlist/ads); LTV mobile estimado em $3-6/usuário (ads + IAP); LTV PC estimado em $20-30/usuário considerando DLCs; MRR relevante apenas com volume mobile (ads) e lançamentos recorrentes de DLC no PC.",
+    "stack_sugerida": "Motor de simulação: C# (biblioteca pura, testável, sem dependência de engine). Engine de renderização: Unity (melhor suporte multiplataforma PC/mobile) ou Godot (custo zero de licença). Backend de suporte: Node.js/TypeScript ou Go para serviços leves (auth, cloud save, leaderboard), PostgreSQL gerenciado, Redis para filas leves, S3-compatível para assets/saves, Cloudflare como CDN. CI/CD simples via GitHub Actions."
+  }
+}

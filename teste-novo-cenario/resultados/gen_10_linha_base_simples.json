@@ -1,0 +1,26 @@
+{
+  "id": 10,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Dicionário de línguas indígenas brasileiras com pronúncia em áudio e tradução offline",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:34:58+00:00",
+  "resposta": {
+    "o_que_construir": "Um aplicativo multiplataforma (mobile-first) de dicionário para línguas indígenas brasileiras, permitindo busca de palavras/expressões com tradução para português, reprodução de áudio com pronúncia nativa gravada por falantes, funcionamento 100% offline após download do pacote de idioma, e suporte a múltiplas línguas indígenas (Guarani, Tikuna, Kaingang, Yanomami, etc.) com possibilidade de contribuição de comunidades indígenas e linguistas.",
+    "como_comecar": "1) Validar escopo com linguistas/antropólogos e lideranças indígenas (ex.: parcerias com FUNAI, museus, universidades como USP/UFRJ, ISA - Instituto Socioambiental) para garantir respeito cultural e dados confiáveis. 2) Escolher 1-2 línguas piloto com material lexicográfico já documentado. 3) Criar protótipo mínimo: app simples com busca de texto + áudio para uma língua, testar fluxo offline. 4) Desenhar schema de dados extensível para múltiplas línguas antes de escalar conteúdo.",
+    "tecnologias": "Flutter (app único para Android/iOS com bom suporte offline), SQLite/Drift para armazenamento local, ffmpeg ou codecs leves (Opus/AAC) para compressão de áudio, Firebase ou backend próprio (Node.js/NestJS ou Python/FastAPI) para sincronização e CMS de conteúdo, busca fuzzy local (ex.: biblioteca de matching fonético para grafias variantes), CDN (Cloudflare R2/S3) para distribuição de pacotes de áudio.",
+    "banco_dados": "SQLite embarcado no dispositivo para consulta offline (palavras, traduções, metadados, referência a arquivos de áudio locais). Backend central com PostgreSQL para o CMS mestre (gestão de verbetes, versionamento, autoria, revisão por especialistas), gerando pacotes exportáveis (JSON + áudio compactado) por idioma que o app baixa e sincroniza.",
+    "interfaces": [
+      "App mobile (Android/iOS) com busca, player de áudio, favoritos, modo offline",
+      "Painel web administrativo (CMS) para linguistas/colaboradores cadastrarem e revisarem verbetes",
+      "API REST/GraphQL para sincronização de pacotes de idiomas e futura integração com terceiros (educação, pesquisa)",
+      "Versão web leve (PWA) para acesso via navegador em escolas com conectividade limitada"
+    ],
+    "usuarios": "Estudantes e professores de escolas indígenas e não-indígenas, linguistas e pesquisadores, membros de comunidades indígenas buscando preservar/revitalizar sua língua, tradutores e intérpretes, turistas e curiosos culturais, ONGs e órgãos públicos (educação indígena).",
+    "escalabilidade": "Arquitetura de pacotes de idioma independentes (download sob demanda) evita inchar o app; CDN para distribuição de áudio; CMS com fluxo de revisão colaborativo para escalar número de línguas e verbetes sem sobrecarregar equipe central; cache e sincronização incremental (apenas deltas) para atualizações de conteúdo.",
+    "custos": "Armazenamento e banda (CDN) para arquivos de áudio - mitigado com compressão eficiente; custos de curadoria e revisão linguística (pagamento justo a falantes nativos e linguistas, maior custo real); infraestrutura de backend modesta (CMS de baixo tráfego); custos de gravação de áudio em campo (equipamento, viagens a comunidades).",
+    "monetizacao": "Modelo sem fins lucrativos com núcleo gratuito (acesso e preservação cultural como missão); receita complementar via: parcerias institucionais/governamentais (editais de cultura, MEC, MinC), licenciamento de conteúdo para editoras educacionais e plataformas de ensino, doações/crowdfunding, versão B2B/B2G para secretarias de educação com relatórios de uso pedagógico. Evitar monetizar diretamente o acesso das comunidades indígenas às próprias línguas.",
+    "stack_sugerida": "Frontend mobile: Flutter + Drift (SQLite). Backend/CMS: Node.js (NestJS) ou Python (FastAPI) + PostgreSQL. Armazenamento de mídia: S3-compatível (Cloudflare R2) + CDN. Autenticação: Auth simples (Firebase Auth ou Supabase Auth) para colaboradores do CMS. Áudio: formato Opus/AAC para pacotes compactos. Infraestrutura: hospedagem de baixo custo (Railway/Fly.io ou servidor institucional parceiro) dado o caráter social do projeto."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": 12,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Calculadora de trilhas que registra rotas por GPS e mostra altimetria do percurso",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:36:45+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do usuário (registrar e entender uma trilha percorrida) → Captura de dados GPS em campo → Processamento e suavização da rota → Cálculo de altimetria e métricas (distância, ganho/perda de elevação, duração) → Armazenamento do histórico → Visualização em mapa e gráfico de elevação → Compartilhamento/exportação da trilha",
+    "wardley_map": {
+      "captura_gps_dispositivo": "commodity (sensores de GPS em smartphones são padrão de mercado)",
+      "mapas_base_tiles": "commodity (provedores de mapas como serviço)",
+      "dados_de_elevacao_dem": "produto (datasets SRTM/ASTER/Copernicus disponíveis via provedores)",
+      "autenticacao_usuario": "commodity (Auth-as-a-Service)",
+      "armazenamento_arquivos_gpx": "commodity (object storage)",
+      "algoritmo_de_calculo_de_altimetria_e_suavizacao_de_rota": "sob medida (diferencial técnico do produto)",
+      "experiencia_de_trilha_offline_e_sincronizacao": "sob medida (UX offline-first é ponto de diferenciação)",
+      "motor_de_metricas_de_performance_esportiva": "gênese/sob medida (se evoluir para analytics avançado de esforço, pace, zonas de treino)",
+      "notificacoes_push": "commodity"
+    },
+    "build_buy_decisions": {
+      "construir": "Algoritmo de suavização de trilha GPS e cálculo de altimetria (cruzamento com DEM), motor de métricas de trilha, experiência offline-first de gravação — são o diferencial competitivo",
+      "comprar": "Serviço de mapas/tiles (Mapbox, MapLibre+provedor, Google Maps), dataset de elevação (Open-Elevation, Mapbox Terrain, OpenTopoData), Auth-as-a-Service (Auth0/Firebase Auth), push notifications (FCM/APNs)",
+      "usar_como_commodity": "Object storage (S3/GCS) para arquivos GPX/FIT, CDN para tiles e assets estáticos, infraestrutura de banco gerenciado (RDS/Cloud SQL)"
+    },
+    "core_domain": "Captura e processamento de trilhas (GPS tracking, suavização de rota e cálculo de altimetria), porque é onde reside a precisão e a experiência percebida pelo usuário como valor central — o diferencial frente a apps genéricos de mapa",
+    "bounded_contexts": {
+      "gravacao_de_trilha": "Linguagem ubíqua: trilha, ponto GPS, segmento, pausa, gravação ativa/encerrada",
+      "processamento_de_altimetria": "Linguagem ubíqua: elevação, ganho acumulado, perda acumulada, perfil altimétrico, suavização, ruído de sinal",
+      "catalogo_de_trilhas_do_usuario": "Linguagem ubíqua: histórico, favoritos, trilha salva, pasta/coleção",
+      "visualizacao_e_mapa": "Linguagem ubíqua: camada, tile, marcador, zoom, overlay de elevação",
+      "conta_e_identidade": "Linguagem ubíqua: usuário, sessão, assinatura, plano",
+      "compartilhamento_social": "Linguagem ubíqua: trilha pública, link, seguidor, comentário"
+    },
+    "context_mapping": {
+      "gravacao_de_trilha_para_processamento_de_altimetria": "cliente-fornecedor (gravação envia dados brutos de GPS que o processamento consome como entrada)",
+      "processamento_de_altimetria_para_provedor_externo_de_DEM": "camada anticorrupção (isola o domínio de instabilidades/formatos do provedor externo de elevação)",
+      "catalogo_de_trilhas_para_visualizacao": "parceria (evoluem juntos para a experiência principal do app)",
+      "conta_e_identidade_para_demais_contextos": "fornecedor de serviço compartilhado (upstream, consumido como conformista pelos demais)",
+      "compartilhamento_social_para_catalogo": "cliente-fornecedor (social depende de trilhas já catalogadas)"
+    },
+    "team_topologies": {
+      "time_de_fluxo_trilhas": "dono do core domain (gravação, processamento de altimetria, catálogo) — stream-aligned",
+      "time_de_plataforma": "fornece Auth, storage, CI/CD, observabilidade e SDKs internos de mapa como self-service",
+      "subsistema_complicado": "time especializado em algoritmos de geoprocessamento/suavização de sinal GPS e integração com datasets de elevação, isolado por exigir expertise matemática/geoespacial",
+      "time_de_habilitacao": "apoia o time de fluxo em práticas de mobile offline-first e performance de bateria/GPS nos primeiros meses"
+    },
+    "cognitive_load": "O time de fluxo não lida com detalhes de infraestrutura (delegados à plataforma) nem com a matemática de suavização de sinal/DEM (delegada ao subsistema complicado), mantendo seu foco apenas na experiência de trilha; a plataforma expõe APIs simples via X-as-a-Service para reduzir carga extrínseca dos times de fluxo",
+    "interaction_modes": {
+      "fluxo_trilhas_com_plataforma": "X-as-a-Service (consome Auth, storage e observabilidade como serviço)",
+      "fluxo_trilhas_com_subsistema_complicado": "X-as-a-Service para o algoritmo de altimetria exposto como API interna",
+      "habilitacao_com_fluxo_trilhas": "facilitação temporária até o time adquirir autonomia em offline-first mobile",
+      "fluxo_trilhas_com_compartilhamento_social": "colaboração pontual no desenho de contratos de evento (trilha concluída → disponível para compartilhar)"
+    },
+    "flow_optimization": "O fluxo de valor é otimizado isolando o processamento de altimetria como serviço assíncrono (evita acoplar gravação em campo à latência de cálculo pesado); o maior gargalo potencial é a dependência de dataset externo de elevação (latência/custo de chamadas) e a sincronização offline-to-online de trilhas gravadas sem conexão, mitigada com fila de sincronização e cache local de tiles de elevação",
+    "independent_streams": "Gravação de trilha funciona totalmente offline sem depender de catálogo ou social; catálogo e visualização dependem apenas de eventos assíncronos de trilha processada; compartilhamento social é um contexto desacoplado que consome eventos publicados, podendo evoluir e ser desligado sem afetar a gravação ou o cálculo de altimetria",
+    "interfaces": [
+      "API REST/GraphQL de ingestão de trilha (upload de GPX/FIT)",
+      "API interna de cálculo de altimetria (recebe pontos GPS, retorna perfil de elevação)",
+      "SDK mobile de gravação GPS offline-first",
+      "API de catálogo/histórico de trilhas do usuário",
+      "Webhook/evento de 'trilha processada' para consumo por catálogo e social",
+      "API de compartilhamento público de trilha (link/export GPX-KML)",
+      "Integração com provedor de tiles de mapa (Mapbox/MapLibre)",
+      "Integração com provedor de dados de elevação (DEM)"
+    ],
+    "escalabilidade": "Escala horizontalmente separando gravação (stateless, picos ligados a uso em campo/fins de semana) de processamento de altimetria (filas assíncronas com workers escaláveis sob demanda); catálogo usa banco relacional com read replicas para leitura intensiva de histórico; tiles de mapa e elevação são cacheados em CDN para reduzir custo e latência à medida que a base cresce",
+    "custo_infra_estimado": "Servidor/API (ECS/Cloud Run, 2-4 instâncias): $60-120/mês; Banco de dados gerenciado (Postgres + PostGIS, instância pequena): $50/mês; Fila/workers de processamento de altimetria (SQS+Lambda ou similar): $20/mês; Object storage (S3, arquivos GPX e tiles cacheados): $15/mês; CDN (tiles e assets): $25/mês; Provedor de dados de elevação (API DEM, pay-per-request): $30/mês; Auth-as-a-Service: $0-25/mês (free tier inicial); Total estimado inicial: aprox. $200-290/mês para até ~5 mil usuários ativos",
+    "custo_por_cliente": "Cada trilha gravada e processada = $0.002 (consulta DEM por lote de pontos) + $0.001 (armazenamento GPX no S3) + $0.0015 (CPU de suavização/cálculo) + $0.0005 (banda/CDN de tiles) = aprox. $0.005/trilha. Cliente médio ativo gravando 15 trilhas/mês = $0.075/mês de custo direto de infraestrutura por cliente",
+    "monetizacao": "Modelo freemium: Plano Free (trilhas limitadas a 10/mês, histórico de 3 meses, anúncios) = $0; Plano Pro ($4,99/mês ou $39/ano, trilhas ilimitadas, mapas offline, exportação avançada, sem anúncios); Plano Trail+ para equipes/clubes ($14,99/mês, compartilhamento em grupo, estatísticas avançadas). Métricas-alvo: conversão free-to-paid de 3-5%, CAC estimado em $8-12 via marketing orgânico/app store, LTV estimado em $45 (18 meses de retenção média no plano Pro), MRR projetado com 10 mil usuários Pro = $49.900/mês",
+    "stack_sugerida": "Mobile: React Native ou Kotlin/Swift nativo (para acesso fino a GPS e background tracking) com SQLite local para modo offline; Backend: Node.js (NestJS) ou Go, com fila de mensagens (SQS/RabbitMQ) para processamento assíncrono de altimetria; Banco de dados: PostgreSQL com extensão PostGIS para dados geoespaciais; Storage: S3/GCS para arquivos GPX/FIT; Mapas: MapLibre GL + Mapbox ou OpenStreetMap tiles; Dados de elevação: Mapbox Terrain-RGB ou OpenTopoData self-hosted; Auth: Firebase Auth/Auth0; Observabilidade: Grafana + Prometheus; Infra: AWS ou GCP com containers (ECS/Cloud Run) e CDN (CloudFront/Cloudflare)"
+  }
+}

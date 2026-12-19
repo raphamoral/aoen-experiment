@@ -1,0 +1,47 @@
+{
+  "id": 5,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Editor de partituras musicais para compositores transcreverem e imprimirem peças orquestrais completas",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:23+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege explicitamente o 'Motor de Engraving e Transcrição Musical' (espaçamento, resolução de colisões, regras de Gould, geração automática de partes) como núcleo a construir. Isso é coerente com o item_03, embora o reconhecimento de manuscrito via IA, listado como gênese, não seja retomado como diferencial.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Define o público (compositores, arranjadores, editoras, conservatórios) e a jornada no item_01. Porém não analisa concorrentes estabelecidos como Sibelius, Dorico e o gratuito MuseScore, nem explica por que alguém migraria para um editor web.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Lista APIs de modelo musical, exportação MusicXML/MIDI/PDF, WebSocket/CRDT e SDK de playback. Mesmo assim, a única interface de usuário prevista é o editor web em React/Canvas, sem app desktop/offline, tablet com caneta ou entrada via teclado MIDI.",
+      "nota": 5
+    },
+    "configurabilidade": {
+      "justificativa": "A única variação por cliente são os limites por plano (marca d'água, nº de partituras, >20 instrumentos). Não há house styles, templates de engraving, regras de layout ou feature flags configuráveis por editora/instituição sem código.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola renderização de PDF/engraving em 'workers assíncronos/serverless sob picos de impressão em lote' e escala playback e PDF independentemente da edição em tempo real. No entanto, o playback é descrito tanto como Web Audio no cliente quanto como streaming no servidor.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Estima custos fixos (~$450-1700/mês, com licença de samples de $200-1000/mês) e unitários ($0.002 por exportação, $0.01 por sessão de playback, $0.22/cliente/mês). Faltam mecanismos explícitos de controle, como cache de PDFs por versão, cotas por plano ou limites de sessões colaborativas.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Propõe freemium com planos Composer ($15), Studio ($35) e Educacional ($8/aluno/ano), com CAC $40-60, LTV $300-500 e conversão de 3-5%. É viável no papel, mas não confronta a concorrência gratuita do MuseScore nem justifica as premissas de retenção.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Separa sete bounded contexts com camadas anticorrupção, eventos assíncronos, contratos de API versionados e testes de contrato, e o engraving parte de VexFlow/Verovio para 'evoluir internamente'. Ainda assim, admite que mudanças no modelo musical travam múltiplos times, sem estratégia de versionamento do próprio modelo de dados.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões de build/buy, contextos, times e stack em geral se reforçam, mas há contradições internas. O playback roda no cliente via Web Audio enquanto o custo supõe streaming no servidor. O item_08 diz que cada contexto mapeia para no máximo um time de fluxo, mas um único time absorve Notação, Engraving e Extração. A relação Engraving–Áudio é 'Parceria' no item_06 e 'Colaboração' entre Notação e Áudio no item_09.",
+      "nota": 6
+    }
+  }
+}

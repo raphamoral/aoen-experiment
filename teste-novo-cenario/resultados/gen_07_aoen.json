@@ -1,0 +1,41 @@
+{
+  "id": 7,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Software de modelagem 3D para marceneiros projetarem móveis sob medida com cortes precisos",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:35:58+00:00",
+  "resposta": {
+    "fase1_core": "Motor de modelagem paramétrica 3D especializado em marcenaria: geometria de peças, encaixes (juntas, furos, dobradiças), cálculo de cortes otimizados (nesting) e geração de planos de corte prontos para CNC ou corte manual. O diferencial não é 'desenhar em 3D' (CAD genérico já faz isso), é traduzir o desenho em lista de cortes precisa considerando espessura de material, kerf da serra, tipo de junta e restrições físicas da madeira.",
+    "fase1_mercado": "Marceneiros autônomos e pequenas marcenarias (1-10 pessoas) que fazem móveis sob medida, sem equipe de engenharia/CAD dedicada. Mercado secundário: fabricantes de móveis planejados de pequeno/médio porte e makerspaces com CNC.",
+    "fase1_extensivel": "Sim. O core de geometria/cálculo de cortes é abstraído por trás de uma interface própria (ex: 'EngineModelagem') que não depende de um motor gráfico específico — pode rodar sobre bibliotecas open-source (OpenCascade, three.js para render) ou trocar por um motor comercial depois. Exportação de planos de corte usa formatos abertos (DXF, SVG, G-code) em vez de lock-in num único software CAM.",
+    "fase2_interfaces": [
+      "Aplicativo desktop (Windows/Mac) para marcenaria tradicional sem internet confiável na oficina",
+      "Aplicativo mobile/tablet para medições em campo e visualização rápida com o cliente final",
+      "Interface web para orçamento colaborativo com o cliente (visualização 3D sem precisar instalar nada)",
+      "Painel integrado para operador de CNC (exportação direta de G-code/DXF)"
+    ],
+    "fase2_justificativa_mercado": "Desktop abre o mercado de marcenarias tradicionais com oficina fixa e CNC. Mobile abre o mercado de marceneiros autônomos que medem no cliente e precisam orçar na hora. Web abre o mercado de venda consultiva (cliente final aprova o projeto remotamente, aumentando taxa de fechamento). O painel CNC abre o mercado de marcenarias industrializadas que precisam de integração direta com máquina, sem exportar/importar manualmente.",
+    "fase2_service_layer": "Toda regra de negócio (cálculo de corte, validação de juntas, otimização de nesting, precificação de material) vive em uma camada de serviços (API REST/gRPC) consumida por todas as interfaces. Desktop, mobile e web são apenas camadas de apresentação que chamam os mesmos endpoints — nenhuma lógica de corte é duplicada na UI.",
+    "fase3_fluxo_fixo": "Fluxo fixo: criar projeto → definir peças e medidas → aplicar tipo de junta/encaixe → motor calcula lista de cortes e otimização de chapa → gerar plano de corte (DXF/PDF/G-code) → exportar orçamento.",
+    "fase3_parametros_configuraveis": [
+      "Catálogo de materiais (tipo de madeira, espessura, dimensões de chapa padrão) por cliente",
+      "Biblioteca de tipos de junta/encaixe disponíveis",
+      "Kerf da serra/ferramenta usada",
+      "Tabela de preços de material e mão de obra por região/cliente",
+      "Templates de móveis (armário, mesa, gaveteiro) customizáveis",
+      "Formato de exportação (DXF, G-code, PDF) conforme a máquina do cliente",
+      "Marca/identidade visual nos orçamentos (white-label para marcenarias maiores)"
+    ],
+    "fase3_novo_cliente": "Onboarding via configuração: cadastro do catálogo de materiais, upload da tabela de preços, seleção dos templates de móveis desejados e configuração da máquina CNC (se houver). Nenhuma linha de código nova é escrita — tudo via formulários de configuração e banco de dados multi-tenant.",
+    "fase4_core_isolado": "O motor de cálculo de corte e nesting (CPU-intensivo, pode envolver otimização combinatória) roda como worker assíncrono separado (fila com Redis/RabbitMQ + workers em containers). A API principal apenas enfileira o job de cálculo e retorna um ID; o worker processa e notifica via webhook/websocket quando pronto. Isso isola o processamento pesado da API de atendimento em tempo real.",
+    "fase4_custo_infra_estimado": "Servidor API (2 vCPU/4GB, ex: DigitalOcean/AWS): $40/mês. Workers de processamento (auto-scaling, 2-4 instâncias): $80/mês. Banco de dados gerenciado (Postgres, ex: RDS): $35/mês. Fila (Redis gerenciado): $15/mês. Storage de arquivos (projetos, DXF, G-code) em S3: $10/mês. CDN para assets e modelos 3D: $8/mês. Banda estimada: $15/mês. Total infra base: ~$203/mês para suportar até ~200 clientes ativos.",
+    "fase4_custo_por_cliente": "Cada cálculo de nesting/corte = $0.02 (CPU do worker, ~3s de processamento) + $0.005 (storage do arquivo gerado) + $0.002 (banda de exportação) = $0.027/operação. Cliente médio faz ~40 projetos/mês = $1.08/mês em processamento direto. Somando custo de infra fixa rateada (infra base $203 / 200 clientes = $1.02/mês por cliente), custo total por cliente ≈ $2.10/mês.",
+    "fase4_margem_por_cliente": "Plano Profissional a $29/mês - custo de $2.10/mês = margem de $26.90/cliente (~93% de margem bruta). Plano Oficina a $79/mês - mesmo custo variável (uso maior é absorvido por auto-scaling, aumentando levemente para ~$3/mês) = margem de ~$76/cliente (~96%). Negócio é altamente sustentável nesse modelo, já que o custo marginal por operação é baixo comparado ao valor de precisão/tempo economizado entregue.",
+    "fase4_continuidade": "Se o worker de cálculo cair, a API continua respondendo (login, visualização de projetos salvos, orçamentos antigos) — apenas novos cálculos de corte ficam na fila aguardando o worker voltar. O usuário recebe status 'processando' em vez de erro total do sistema.",
+    "fase4_manutencao": "Como o worker é um processo isolado comunicando via fila com contrato de mensagem estável (input: dimensões/material/juntas; output: lista de cortes), pode-se trocar o algoritmo de nesting ou a lib de geometria por trás sem alterar a API nem o frontend — basta manter o mesmo contrato de entrada/saída e fazer deploy incremental (blue-green) dos workers.",
+    "monetizacao": "SaaS por assinatura com 3 tiers: (1) Autônomo - $19/mês: até 15 projetos/mês, exportação PDF/DXF, 1 usuário. (2) Profissional - $29/mês: até 50 projetos/mês, exportação G-code, integração CNC, 3 usuários. (3) Oficina - $79/mês: projetos ilimitados, white-label para orçamento ao cliente final, múltiplos usuários, suporte prioritário. CAC estimado via marketing de nicho (grupos de marceneiros, feiras) ~$40. LTV com churn mensal de 4% e ticket médio $35/mês ≈ $875. Relação LTV/CAC de ~22x, muito saudável. MRR-alvo inicial: 100 clientes no plano médio = $3.500 MRR.",
+    "stack_sugerida": "Backend: Node.js/TypeScript ou Python (FastAPI) para a API de serviços; worker de cálculo em Python (com bibliotecas de geometria como Shapely/OpenCascade) ou Rust para performance de nesting. Fila: Redis + BullMQ ou RabbitMQ. Banco: PostgreSQL (multi-tenant). Frontend web: React + three.js (visualização 3D). Mobile: React Native ou Flutter. Desktop: Electron (reuso do frontend web) ou Tauri para menor footprint. Infra: containers Docker orquestrados via AWS ECS ou DigitalOcean App Platform com auto-scaling dos workers."
+  }
+}

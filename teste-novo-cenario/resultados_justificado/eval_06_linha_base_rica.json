@@ -1,0 +1,47 @@
+{
+  "id": 6,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Programa de edição de vídeo voltado para montagem de documentários em múltiplas faixas",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:20+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege o 'Motor de Timeline Multi-faixa' como núcleo, mas esse componente é comum a qualquer NLE (Premiere, Resolve); os elementos de fato específicos para documentários, como transcrição com timestamps por palavra, sincronização de entrevistas e busca textual em rushes, aparecem como serviços periféricos e não como o núcleo diferenciador.",
+      "nota": 6
+    },
+    "visao_mercado": {
+      "justificativa": "Define com clareza o público (documentaristas, produtoras independentes, jornalistas audiovisuais e estúdios pequenos com mídia em disco local ou NAS) e a dor específica de 'dezenas de horas de material bruto' mal atendida por editores genéricos focados em vídeos curtos.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê UI desktop, CLI para render headless, API REST/gRPC de transcrição, API de plugins OpenFX, intercâmbio OTIO/XML com outros NLEs, integração com storage e webhooks, o que cobre bem contextos interativos, automatizados e de interoperabilidade.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Trata variações (formatos de câmera, presets de cor por estúdio, templates de timeline, idioma de transcrição, tipo de storage) via 'sistema de plugins/preferências por projeto e perfis de usuário configuráveis', mas não detalha perfis de organização ou estúdio gerenciados centralmente nem como essas configurações são distribuídas à equipe.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola explicitamente proxies, transcrição, renderização e color grading em filas assíncronas, GPU e workers cloud 'fora da thread principal', separa a edição da renderização via formato intermediário tipo OTIO e mantém o processamento pesado de edição no cliente.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura (~$385/mês) e o custo por projeto (~$3,05), mas há inconsistências: 1000 usuários a ~$15,25/mês de custo variável somariam ~$15k/mês, muito acima dos $200 para workers GPU, e 120 min por documentário contradiz as 'dezenas de horas' de material citadas no problema; além disso, faltam mecanismos explícitos de controle de custo além de cotas de transcrição.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O freemium com Free/Pro $29/Studio $99, cota de 10h de transcrição no Pro, add-ons de transcrição e templates, CAC de $40 e LTV de $600 forma um modelo viável e alinhado ao custo da IA, embora 'transcrição ilimitada' no Studio represente um risco de margem não endereçado.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A separação em 9 módulos, os plugins isolados e atualizáveis independentemente, a API de transcrição versionada para trocar de provedor, as feature flags, os testes de regressão A/V e os ciclos de release separados entre desktop e backend permitem evoluir sem reescrever.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões em geral se reforçam (processamento local mais cloud opcional, OTIO tanto no contrato interno quanto na interoperabilidade, cotas de transcrição ligadas aos planos), mas a coerência é enfraquecida pela indecisão entre 'Qt ou Electron+React' para um app de performance crítica e pelas inconsistências entre volume de mídia, custo variável e orçamento de infraestrutura.",
+      "nota": 7
+    }
+  }
+}

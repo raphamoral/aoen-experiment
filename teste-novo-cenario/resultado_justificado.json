@@ -1,0 +1,153 @@
+{
+  "n": 30,
+  "medias": {
+    "aoen": [
+      7.729629629629629,
+      0.4008115791149302
+    ],
+    "arch_flow_rico": [
+      6.9,
+      0.4036339822859615
+    ],
+    "linha_base_rica": [
+      7.625925925925926,
+      0.37874940785326394
+    ],
+    "linha_base_simples": [
+      6.844444444444444,
+      0.43043039832133534
+    ]
+  },
+  "comparacoes": {
+    "arch_flow_rico": {
+      "dif": 0.8296296296296296,
+      "ic": [
+        0.6490352110837776,
+        1.0102240481754816
+      ],
+      "vit_emp_der": [
+        28,
+        1,
+        1
+      ]
+    },
+    "linha_base_rica": {
+      "dif": 0.10370370370370376,
+      "ic": [
+        -0.050356777306855324,
+        0.2577641847142628
+      ],
+      "vit_emp_der": [
+        15,
+        3,
+        12
+      ]
+    },
+    "linha_base_simples": {
+      "dif": 0.8851851851851852,
+      "ic": [
+        0.6998062306710184,
+        1.070564139699352
+      ],
+      "vit_emp_der": [
+        28,
+        2,
+        0
+      ]
+    }
+  },
+  "criterios": {
+    "core_diferenciador": {
+      "aoen": 8.1,
+      "arch_flow_rico": 8.466666666666667,
+      "linha_base_rica": 7.4,
+      "linha_base_simples": 6.233333333333333
+    },
+    "visao_mercado": {
+      "aoen": 7.466666666666667,
+      "arch_flow_rico": 6.3,
+      "linha_base_rica": 7.333333333333333,
+      "linha_base_simples": 6.733333333333333
+    },
+    "multi_interface": {
+      "aoen": 8.666666666666666,
+      "arch_flow_rico": 6.9,
+      "linha_base_rica": 8.166666666666666,
+      "linha_base_simples": 8.266666666666667
+    },
+    "configurabilidade": {
+      "aoen": 8.133333333333333,
+      "arch_flow_rico": 4.566666666666666,
+      "linha_base_rica": 7.266666666666667,
+      "linha_base_simples": 4.6
+    },
+    "isolamento_processamento": {
+      "aoen": 8.3,
+      "arch_flow_rico": 7.533333333333333,
+      "linha_base_rica": 8.733333333333333,
+      "linha_base_simples": 7.066666666666666
+    },
+    "consideracao_custo": {
+      "aoen": 6.566666666666666,
+      "arch_flow_rico": 6.766666666666667,
+      "linha_base_rica": 6.9,
+      "linha_base_simples": 6.4
+    },
+    "monetizacao": {
+      "aoen": 6.833333333333333,
+      "arch_flow_rico": 6.6,
+      "linha_base_rica": 6.766666666666667,
+      "linha_base_simples": 7.333333333333333
+    },
+    "evolucao": {
+      "aoen": 8.333333333333334,
+      "arch_flow_rico": 7.9,
+      "linha_base_rica": 8.466666666666667,
+      "linha_base_simples": 7.466666666666667
+    },
+    "coerencia": {
+      "aoen": 7.166666666666667,
+      "arch_flow_rico": 7.066666666666666,
+      "linha_base_rica": 7.6,
+      "linha_base_simples": 7.5
+    }
+  },
+  "tipos": {
+    "jogo digital": {
+      "aoen": 7.511111111111111,
+      "arch_flow_rico": 6.777777777777778,
+      "linha_base_rica": 7.4222222222222225,
+      "linha_base_simples": 6.511111111111111
+    },
+    "programa de computador instalado, vendido por licença única": {
+      "aoen": 7.777777777777778,
+      "arch_flow_rico": 6.8,
+      "linha_base_rica": 7.511111111111111,
+      "linha_base_simples": 6.866666666666666
+    },
+    "aplicativo de celular que funciona sem internet": {
+      "aoen": 7.622222222222223,
+      "arch_flow_rico": 6.644444444444445,
+      "linha_base_rica": 7.622222222222222,
+      "linha_base_simples": 6.888888888888889
+    },
+    "ferramenta ou biblioteca para desenvolvedores": {
+      "aoen": 7.644444444444445,
+      "arch_flow_rico": 7.111111111111112,
+      "linha_base_rica": 7.622222222222223,
+      "linha_base_simples": 7.044444444444444
+    },
+    "software embarcado em equipamento físico": {
+      "aoen": 8.133333333333333,
+      "arch_flow_rico": 7.2,
+      "linha_base_rica": 7.933333333333334,
+      "linha_base_simples": 7.2
+    },
+    "sistema interno de uso exclusivo de uma organização": {
+      "aoen": 7.688888888888889,
+      "arch_flow_rico": 6.866666666666667,
+      "linha_base_rica": 7.644444444444444,
+      "linha_base_simples": 6.555555555555555
+    }
+  }
+}

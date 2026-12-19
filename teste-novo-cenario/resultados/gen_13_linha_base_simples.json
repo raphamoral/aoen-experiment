@@ -1,0 +1,27 @@
+{
+  "id": 13,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Aplicativo de identificação de plantas e fungos comestíveis por fotos armazenadas localmente",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:33:21+00:00",
+  "resposta": {
+    "o_que_construir": "Um aplicativo mobile que usa a câmera ou fotos salvas localmente para identificar plantas e fungos, indicando probabilidade de comestibilidade com fortes avisos de segurança, já que erros na identificação de cogumelos podem ser fatais. O app funciona majoritariamente offline, com um modelo de visão computacional local para classificação inicial e, opcionalmente, confirmação online por especialistas ou modelos maiores na nuvem.",
+    "como_comecar": "Começar com um MVP focado em poucas espécies bem documentadas de uma região específica (ex. cogumelos comuns no Brasil), usando um dataset público (iNaturalist, GBIF, Mushroom Observer) para treinar/ajustar um classificador de imagens. Validar a acurácia com micologistas/botânicos antes de qualquer lançamento público, e desde o início incluir disclaimers legais e fluxo de 'baixa confiança = não coma'.",
+    "tecnologias": "App mobile em Flutter ou React Native (cross-platform); modelo on-device via TensorFlow Lite ou Core ML/ONNX Runtime para classificação de imagens; backend leve em Python (FastAPI) para sincronização opcional, atualização de modelos e consulta a uma API de banco de dados taxonômico; fine-tuning de um modelo de visão (ex. EfficientNet ou ViT) sobre datasets de fungos/plantas.",
+    "banco_dados": "Armazenamento local das fotos e metadados (espécie sugerida, confiança, localização, data) em SQLite criptografado no dispositivo, já que as fotos ficam armazenadas localmente por design. Um banco remoto (PostgreSQL) guarda apenas a base de conhecimento de espécies (taxonomia, toxicidade, imagens de referência) e, se o usuário optar por backup/sincronização, dados anonimizados/criptografados na nuvem.",
+    "interfaces": [
+      "App mobile (câmera + galeria local)",
+      "Tela de resultado com nível de confiança e avisos de segurança",
+      "Biblioteca pessoal de identificações salvas",
+      "Painel web opcional para especialistas revisarem/validarem casos ambíguos",
+      "API interna para atualização de modelos e base de espécies"
+    ],
+    "usuarios": "Amantes de natureza, caminhantes, forrageadores (foraging), cozinheiros amadores e estudantes de botânica/micologia; também pode interessar a comunidades rurais e educadores ambientais.",
+    "escalabilidade": "Sim: manter o modelo de inferência on-device para reduzir custo de servidor e permitir uso offline; escalar a base de conhecimento taxonômico via CDN/cache; usar filas assíncronas para processamento quando houver confirmação na nuvem; regionalizar modelos (flora/fungos variam muito por bioma) para melhorar acurácia sem crescer um único modelo gigante.",
+    "custos": "Custos principais: treinamento e re-treinamento periódico do modelo, hospedagem da base de dados taxonômica, revisão humana especializada para validação (custo recorrente relevante dado o risco de segurança), e possível seguro/responsabilidade legal por recomendações incorretas. Inferência on-device minimiza custo de nuvem por usuário.",
+    "monetizacao": "Modelo freemium: identificação básica gratuita com limite diário; assinatura premium para identificações ilimitadas, histórico avançado, mapas de ocorrência e validação por especialista humano; parcerias com guias de campo, ONGs ambientais ou associações de micologia; nunca monetizar via recomendação de comestibilidade sem disclaimers claros, para evitar responsabilidade por danos à saúde.",
+    "stack_sugerida": "Frontend: Flutter (iOS/Android) com TensorFlow Lite embarcado. Backend: FastAPI + PostgreSQL + Redis (cache) + S3-compatible storage para imagens de referência. Infraestrutura: Docker + Kubernetes (ou serverless) na nuvem apenas para a base de conhecimento e sincronização opcional. ML: PyTorch para treino, exportado para TFLite/ONNX; dataset curado com apoio de especialistas em micologia e botânica."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": 23,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Software de bomba de infusão hospitalar que regula dosagem de medicamentos intravenosos",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:35:52+00:00",
+  "resposta": {
+    "value_chain": "Necessidade clínica (administrar medicamento IV com precisão e segurança) → Prescrição médica/protocolo → Configuração da bomba com biblioteca de medicamentos → Infusão controlada no paciente → Monitoramento contínuo e alarmes → Registro no prontuário (EHR) → Auditoria e rastreabilidade regulatória → Manutenção/atualização de firmware e biblioteca de drogas na frota instalada.",
+    "wardley_map": {
+      "genese": [
+        "Algoritmo de segurança de dosagem adaptativo (ex: predição de oclusão por padrão de pressão)"
+      ],
+      "sob_medida": [
+        "Motor de cálculo e controle de dosagem (malha fechada)",
+        "Biblioteca de medicamentos com limites clínicos (DERS - Dose Error Reduction System)",
+        "Lógica de alarmes e interlocks de segurança",
+        "Motor de regras de interoperabilidade clínica específicas do hospital"
+      ],
+      "produto": [
+        "Dashboard de gestão de frota de bombas",
+        "Módulo de telemetria/monitoramento remoto",
+        "Interface HL7 FHIR / IEEE 11073 para EHR",
+        "Sistema de atualização OTA de firmware"
+      ],
+      "commodity": [
+        "RTOS embarcado (VxWorks/QNX/FreeRTOS)",
+        "Infraestrutura de nuvem (AWS/Azure)",
+        "Banco de dados relacional e time-series",
+        "Protocolo de conectividade sem fio (Wi-Fi/Bluetooth)",
+        "Hardware de tela e motor de bomba peristáltica"
+      ]
+    },
+    "build_buy_decisions": {
+      "construir": "Motor de cálculo de dosagem e malha de controle, biblioteca de medicamentos (DERS), lógica de alarmes/interlocks de segurança — porque são o diferencial clínico e regulatório (IEC 62304 Classe C), não podem ser terceirizados sem perder controle sobre risco ao paciente.",
+      "comprar": "RTOS certificado (ex: QNX com histórico médico), stack de hardware de bomba peristáltica/sensores de pressão, motor de interoperabilidade HL7 FHIR pronto, plataforma de nuvem com certificação HIPAA/ISO 13485 — porque são componentes maduros e a diferenciação não está neles.",
+      "commodity": "Infraestrutura cloud (compute, storage, rede), banco de dados, CDN para dashboards web, protocolo de conectividade — porque são totalmente padronizados e disponíveis como utilidade."
+    },
+    "core_domain": "Motor de Segurança de Dosagem (cálculo de taxa de infusão, validação contra biblioteca de medicamentos, detecção de oclusão/anomalias e interlocks de alarme) — é o que justifica investimento sob medida porque erro aqui causa dano direto ao paciente e é o núcleo da vantagem competitiva e da certificação regulatória (FDA Classe II/III, ANVISA).",
+    "bounded_contexts": [
+      {
+        "nome": "Controle de Infusão (Firmware)",
+        "linguagem_ubiqua": "taxa de infusão, bolus, VTBI (volume a ser infundido), oclusão, pressão de linha, KVO (keep vein open)"
+      },
+      {
+        "nome": "Biblioteca de Medicamentos (DERS)",
+        "linguagem_ubiqua": "perfil clínico, limite rígido/flexível, concentração, unidade de dose, protocolo de cuidado"
+      },
+      {
+        "nome": "Gestão de Alarmes e Segurança",
+        "linguagem_ubiqua": "prioridade de alarme, evento adverso, interlock, condição de falha segura"
+      },
+      {
+        "nome": "Telemetria e Frota de Dispositivos",
+        "linguagem_ubiqua": "device twin, status de bateria, versão de firmware, ciclo de manutenção"
+      },
+      {
+        "nome": "Interoperabilidade Clínica (EHR)",
+        "linguagem_ubiqua": "prescrição eletrônica, MAR (medication administration record), encontro clínico, FHIR Resource"
+      },
+      {
+        "nome": "Conformidade e Auditoria Regulatória",
+        "linguagem_ubiqua": "rastreabilidade, CAPA, registro de evento adverso, versão validada"
+      }
+    ],
+    "context_mapping": [
+      "Controle de Infusão ↔ Biblioteca de Medicamentos: Cliente-Fornecedor (Infusão consome limites e validações, não pode alterar regra clínica localmente)",
+      "Controle de Infusão ↔ Gestão de Alarmes: Parceria (evoluem juntos, mesmo ciclo de certificação de segurança)",
+      "Interoperabilidade Clínica ↔ EHR de terceiros (Epic, Cerner): Camada Anticorrupção (ACL) traduzindo HL7 FHIR externo para modelo interno",
+      "Telemetria e Frota ↔ Conformidade e Auditoria: Cliente-Fornecedor (auditoria consome eventos de telemetria como fonte de verdade)",
+      "Biblioteca de Medicamentos ↔ Conformidade e Auditoria: Conformista (biblioteca deve seguir formato regulatório imposto pela auditoria)"
+    ],
+    "team_topologies": {
+      "fluxo": [
+        "Time de Biblioteca de Medicamentos",
+        "Time de Interoperabilidade Clínica",
+        "Time de Telemetria e Frota"
+      ],
+      "plataforma": [
+        "Plataforma de conectividade e OTA (atualização segura de firmware)",
+        "Plataforma de nuvem/observabilidade"
+      ],
+      "subsistema_complicado": [
+        "Núcleo de Controle de Infusão e Segurança (malha de controle + interlocks, exige especialistas em engenharia de controle, farmacologia e certificação IEC 62304 Classe C)"
+      ],
+      "habilitacao": [
+        "Time de Conformidade Regulatória e Qualidade (apoia todos os times em validação, documentação FDA/ANVISA e gestão de risco ISO 14971)"
+      ]
+    },
+    "cognitive_load": "O subsistema complicado (Controle de Infusão) é isolado para que times de fluxo não precisem entender malha de controle em tempo real nem certificação de segurança de vida. Times de plataforma absorvem complexidade de infraestrutura (nuvem, OTA, conectividade) via self-service, expondo APIs simples. O time de habilitação de Conformidade reduz carga cognitiva regulatória dos times de fluxo, fornecendo templates e revisões, não execução direta. Contextos delimitados mantêm cada time com um domínio de linguagem único, evitando sobreposição de responsabilidades.",
+    "interaction_modes": [
+      "Controle de Infusão (subsistema complicado) → times de fluxo: X-as-a-Service via API de validação de dosagem bem definida e versionada",
+      "Plataforma de Conectividade/OTA → times de fluxo: X-as-a-Service (self-service de deploy de firmware e telemetria)",
+      "Conformidade Regulatória → todos os times: Facilitação (workshops de risco, revisões de documentação)",
+      "Controle de Infusão ↔ Gestão de Alarmes: Colaboração intensa e contínua (mesmo ciclo de release de segurança)"
+    ],
+    "flow_optimization": "O fluxo de valor é otimizado isolando o núcleo de segurança (alta rigidez regulatória, ciclos longos de validação) dos times de fluxo que podem iterar rápido em dashboards, telemetria e integração. Gargalo principal: qualquer mudança no Motor de Dosagem exige recertificação completa (IEC 62304), travando releases dos times de fluxo que dependem dele via versão estável da API. Mitigação: contrato de interface estável e testado, com mudanças de contrato batched e planejadas com antecedência regulatória.",
+    "independent_streams": "Os fluxos de Biblioteca de Medicamentos, Telemetria/Frota e Interoperabilidade EHR evoluem de forma independente porque consomem o Motor de Dosagem apenas por API estável e versionada (Cliente-Fornecedor), sem acesso a dados internos. Cada contexto tem seu próprio modelo de dados e ciclo de deploy, sincronizando apenas em contratos publicados, permitindo que mudanças em um hospital-cliente (ex: novo EHR) não afetem o núcleo de segurança nem outros fluxos.",
+    "interfaces": [
+      "API de validação de dosagem (Controle de Infusão)",
+      "HL7 FHIR / IEEE 11073 PHD para integração com EHR",
+      "API de telemetria de dispositivo (device twin)",
+      "Protocolo de atualização OTA assinada de firmware",
+      "Dashboard web de gestão de frota (farmácia/TI hospitalar)",
+      "Interface física da bomba (touchscreen, botões físicos de emergência)"
+    ],
+    "escalabilidade": "Escala horizontalmente por hospital/tenant no backend de telemetria e dashboard (multi-tenant com isolamento por rede hospitalar), com cada bomba operando de forma autônoma e offline-first (a segurança do paciente nunca depende de conectividade). A nuvem escala elasticamente via auto-scaling para ingestão de telemetria (milhares de bombas enviando dados), enquanto o firmware embarcado escala por unidade física sem necessidade de mudança arquitetural.",
+    "custo_infra_estimado": "Backend de telemetria e gestão de frota (por região/cloud): Compute (EKS/ECS): $400/mês, RDS PostgreSQL (dados clínicos/auditoria): $250/mês, TimescaleDB/InfluxDB para telemetria: $200/mês, S3 para logs e firmware OTA: $60/mês, CDN para dashboard: $30/mês, IoT Core/MQTT broker (conectividade de dispositivos): $150/mês, backup e DR (requisito regulatório): $100/mês. Total estimado: ~$1.190/mês para suportar até ~2.000 bombas conectadas.",
+    "custo_por_cliente": "Por bomba conectada/mês: telemetria (ingestão + storage) = $0.08, atualização OTA de firmware (amortizado) = $0.03, armazenamento de auditoria/logs regulatórios = $0.02, suporte de interoperabilidade EHR = $0.015. Total ≈ $0.145/bomba/mês. Hospital com 100 bombas = $14,50/mês em custo de infraestrutura cloud (excluindo hardware da bomba e certificação, que são custos de capital/produto, não operacionais).",
+    "monetizacao": "Modelo híbrido: (1) Venda de hardware/capital equipment por bomba (preço único, ex: $3.000-$8.000/unidade); (2) Licença de software e biblioteca de medicamentos por assinatura anual por bomba, ex: $300-$600/bomba/ano; (3) Contrato de suporte/manutenção e atualizações de firmware, ex: 15-20% do valor do hardware ao ano; (4) SaaS de gestão de frota e analytics clínicos cobrado por hospital/mês baseado em número de leitos. Métricas: MRR cresce com nº de bombas ativas x assinatura; LTV alto (ciclo de vida de bomba 8-10 anos) com CAC concentrado em vendas B2B consultivas a hospitais (ciclo de venda longo, decisão por comitê clínico/compras).",
+    "stack_sugerida": {
+      "firmware_bomba": "C/C++ sobre RTOS certificado (QNX ou VxWorks) com ciclo de desenvolvimento IEC 62304 Classe C, testes MISRA-C",
+      "backend_telemetria": "Go ou Java (Spring Boot) para serviços de domínio, Kafka/MQTT para ingestão de eventos de dispositivos",
+      "dados": "PostgreSQL para dados clínicos/auditoria, TimescaleDB/InfluxDB para séries temporais de telemetria",
+      "interoperabilidade": "HAPI FHIR server para integração HL7 FHIR com EHRs",
+      "frontend": "React/TypeScript para dashboard de gestão de frota hospitalar",
+      "infraestrutura": "AWS ou Azure com certificação HIPAA/HITRUST, Kubernetes para orquestração de serviços de fluxo, Terraform para IaC",
+      "seguranca": "Assinatura criptográfica para OTA de firmware, mTLS entre dispositivo e nuvem, SIEM para auditoria contínua"
+    }
+  }
+}

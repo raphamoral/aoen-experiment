@@ -1,0 +1,47 @@
+{
+  "id": 28,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Ferramenta interna de biblioteca universitária para controlar empréstimos e reservas de livros",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:27+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza o núcleo sob medida como o motor de regras de empréstimo, reserva e multas (prazos por tipo de usuário, prioridade de reserva, limites por curso) e compra ou terceiriza autenticação, notificações e infraestrutura, embora chamar isso de 'diferencial competitivo' em uma ferramenta interna seja um certo exagero.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica os usuários (alunos, professores, bibliotecários) e a proposta de valor de reduzir o trabalho manual, mas a visão de mercado externo se resume a uma sugestão hipotética de SaaS com tiers, sem análise de concorrentes, como os sistemas de gestão bibliotecária já existentes que a própria proposta cita como alternativa.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê um dashboard administrativo para bibliotecários, um portal de autoatendimento para alunos e professores e APIs REST por contexto, mas não considera canais como app mobile, totem de autoatendimento ou integração com leitor de código de barras ou RFID no balcão.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "Reconhece que as políticas 'mudam com frequência' e propõe um 'motor de regras' sob medida, mas não explicita a parametrização sem código (tabelas de políticas, painel de configuração por perfil ou campus), o que deixa implícito que mudanças de regra exigem deploy.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "Delega notificações a serviços externos e cita Elasticsearch e réplica de leitura para busca, mas não prevê filas ou processamento assíncrono para tarefas como cálculo de multas em lote, envio de lembretes e geração de relatórios, que ficam acoplados à aplicação principal.",
+      "nota": 4
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha os custos por componente (~$105/mês) e calcula o custo por operação e por usuário com premissas explícitas, embora conte o e-mail/SMS duas vezes (já incluído nos $105 e somado de novo como $0.002/operação) e não descreva mecanismos de controle além do auto-scaling leve.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Propõe um modelo interno coerente de chargeback por departamento ou campus e tiers SaaS opcionais ($150/$400/$1.200), mas a arquitetura descrita é single-tenant, com banco único, sem previsão de multi-tenancy que sustente a comercialização.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A separação em bounded contexts (Catálogo, Empréstimos, Reservas, Multas) com contratos de API estáveis, camada anticorrupção para o SSO e a busca trocável entre PostgreSQL full-text e Elasticsearch permitem evoluir de forma incremental, embora a evolução para multi-tenant ou multi-campus exigisse uma refatoração relevante.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam bem: o domínio central sob medida corresponde ao time de fluxo único, o time de plataforma corresponde às commodities compradas, e a escala moderada corresponde ao custo baixo e à stack simples, com pequenas tensões apenas no discurso de 'diferencial competitivo' e no SaaS sem suporte multi-tenant.",
+      "nota": 8
+    }
+  }
+}

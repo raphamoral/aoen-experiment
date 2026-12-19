@@ -1,0 +1,87 @@
+{
+  "id": 9,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Ferramenta de desenho técnico para engenheiros civis criarem plantas arquitetônicas detalhadas",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:36:39+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do engenheiro civil de criar/editar plantas técnicas precisas e normatizadas -> Interface de desenho CAD vetorial -> Motor geométrico de precisão -> Validação de normas técnicas (ABNT/código de obras) -> Gestão de camadas e elementos arquitetônicos -> Exportação em formatos técnicos (DWG/DXF/PDF/IFC) -> Colaboração e versionamento de projetos -> Entrega da planta aprovada ao cliente/órgão regulador",
+    "wardley_map": {
+      "genese": "Validação automática de normas técnicas por IA/ML (inovador, ainda incerto)",
+      "sob_medida": "Motor de desenho paramétrico específico para engenharia civil, validação de normas regionais (ABNT NBR, códigos de obra municipais), integração com cálculo estrutural",
+      "produto": "Interface de desenho vetorial 2D/3D, gestão de camadas, biblioteca de símbolos/blocos arquitetônicos, colaboração em tempo real, versionamento de projetos",
+      "commodity": "Autenticação/autorização, armazenamento de arquivos, renderização de PDF, infraestrutura cloud (compute/storage/CDN), billing/pagamentos, notificações"
+    },
+    "build_buy_decisions": {
+      "construir": "Motor de desenho geométrico/paramétrico, validador de normas técnicas regionais, exportador DWG/DXF/IFC (compatibilidade com AutoCAD/Revit) — são o diferencial competitivo e exigem domínio profundo do negócio",
+      "comprar": "Auth (Auth0/Clerk), billing (Stripe), storage de arquivos (S3), engine de renderização PDF (bibliotecas prontas), colaboração em tempo real (Liveblocks/Yjs como base)",
+      "commodity": "Infraestrutura cloud, CDN, monitoramento (Datadog/Sentry), e-mail transacional (SendGrid)"
+    },
+    "core_domain": "Motor de desenho técnico com precisão geométrica e validação automática de normas de engenharia civil — é o que diferencia o produto de um editor vetorial genérico e justifica investimento sob medida contínuo",
+    "bounded_contexts": [
+      {
+        "contexto": "Desenho Técnico (Drafting)",
+        "linguagem_ubiqua": "camada, elemento geométrico, cota, escala, bloco, vetor, snap, grid, layer"
+      },
+      {
+        "contexto": "Conformidade Normativa (Compliance)",
+        "linguagem_ubiqua": "norma, código de obra, validação, não-conformidade, zoneamento, recuo, taxa de ocupação"
+      },
+      {
+        "contexto": "Gestão de Projetos",
+        "linguagem_ubiqua": "projeto, versão, revisão, aprovação, cliente, prazo, entregável"
+      },
+      {
+        "contexto": "Colaboração",
+        "linguagem_ubiqua": "sessão, comentário, anotação, bloqueio de edição, presença, permissão"
+      },
+      {
+        "contexto": "Exportação e Interoperabilidade",
+        "linguagem_ubiqua": "formato, DWG, DXF, IFC, mapeamento de camadas, compatibilidade"
+      },
+      {
+        "contexto": "Identidade e Acesso",
+        "linguagem_ubiqua": "usuário, organização, papel, licença, assento (seat)"
+      }
+    ],
+    "context_mapping": {
+      "Desenho_Tecnico_com_Conformidade_Normativa": "Parceria — evoluem juntos pois toda validação depende do modelo geométrico atualizado",
+      "Desenho_Tecnico_com_Exportacao": "Cliente-Fornecedor — Exportação consome o modelo geométrico definido por Desenho Técnico",
+      "Gestao_de_Projetos_com_Desenho_Tecnico": "Cliente-Fornecedor — Gestão de Projetos orquestra versões do que Desenho Técnico produz",
+      "Identidade_e_Acesso": "Camada anticorrupção — todos os demais contextos consomem via ACL para isolar modelo externo de auth de terceiros",
+      "Colaboracao_com_Desenho_Tecnico": "Conformista — Colaboração se adapta ao modelo de dados do motor de desenho (CRDT sobre estrutura geométrica)"
+    },
+    "team_topologies": {
+      "fluxo_desenho_tecnico": "Time de fluxo dono do core domain (motor de desenho + UX de drafting)",
+      "fluxo_conformidade": "Time de fluxo dono da validação de normas (alta complexidade regulatória, muda por região)",
+      "fluxo_colaboracao_e_projetos": "Time de fluxo dono de versionamento, gestão de projetos e colaboração em tempo real",
+      "plataforma": "Time de plataforma provendo auth, storage, billing, observabilidade, CI/CD como self-service",
+      "subsistema_complicado": "Time especializado em geometria computacional/exportação CAD (DWG/DXF/IFC) — exige expertise matemática rara",
+      "habilitacao": "Time de habilitação temporário para apoiar os times de fluxo na adoção de CRDT/colaboração em tempo real e nas normas técnicas regionais"
+    },
+    "cognitive_load": "Cada time de fluxo é dono de um bounded context único com fronteiras claras de API; o subsistema complicado (geometria/exportação) isola complexidade matemática via biblioteca interna consumida como serviço; a plataforma absorve toda carga operacional de infraestrutura para que times de fluxo foquem só em domínio; o time de habilitação reduz carga temporária em tópicos especializados (normas regionais, CRDT) sem virar dependência permanente",
+    "interaction_modes": {
+      "fluxo_desenho_tecnico_com_subsistema_complicado": "X-as-a-Service — consome motor geométrico via API interna estável",
+      "fluxo_conformidade_com_fluxo_desenho_tecnico": "Colaboração — fronteira ainda incerta entre validação e modelo geométrico, exige ajuste conjunto frequente",
+      "times_de_fluxo_com_plataforma": "X-as-a-Service — self-service de infraestrutura sem necessidade de coordenação",
+      "time_habilitacao_com_fluxos": "Facilitação — sessões temporárias de capacitação em normas regionais e CRDT, depois time de habilitação se retira"
+    },
+    "flow_optimization": "Fluxo otimizado isolando o motor de desenho (subsistema complicado) para que mudanças de UX não quebrem exportação; gargalo principal está na dependência entre Conformidade e Desenho Técnico, pois normas mudam por região e exigem sincronização frequente de modelo — mitigado com contratos de API versionados e testes de contrato; outro gargalo é a exportação DWG/DXF por exigir compatibilidade retroativa com formatos proprietários da Autodesk",
+    "independent_streams": "Fluxo de Desenho Técnico e fluxo de Gestão de Projetos/Colaboração evoluem independentemente pois se comunicam por eventos assíncronos (ex: 'ProjetoVersionado'); Conformidade roda como serviço de validação assíncrona (chamado sob demanda, não bloqueia o desenho); cada fluxo tem seu próprio pipeline de deploy e banco de dados lógico, reduzindo acoplamento de release",
+    "interfaces": [
+      "API REST/GraphQL para gestão de projetos e metadados",
+      "WebSocket/CRDT para colaboração em tempo real no canvas",
+      "API interna de geometria (motor de desenho) consumida pelo frontend e pelo exportador",
+      "API de validação de normas (recebe modelo geométrico, retorna relatório de conformidade)",
+      "Adaptador/ACL de exportação para DWG, DXF, IFC, PDF",
+      "Webhook de billing (Stripe) e auth (OIDC/SAML para organizações)"
+    ],
+    "escalabilidade": "Arquitetura horizontal com microsserviços por bounded context; motor de desenho roda client-side (WASM) reduzindo carga de servidor; colaboração em tempo real escala via sharding de salas (um processo por projeto ativo, ex: usando Durable Objects/Elixir); validação de normas e exportação são jobs assíncronos em fila (SQS/RabbitMQ) com workers autoescaláveis; storage de projetos em S3 com CDN para assets estáticos; banco de metadados em Postgres com read replicas conforme cresce a base",
+    "custo_infra_estimado": "Servidor (API + workers): $150/mês (ex: 2x instâncias EC2 t3.medium ou equivalente), Banco de dados (RDS Postgres): $60/mês, Storage (S3 para arquivos DWG/projetos): $25/mês, CDN (CloudFront): $15/mês, Fila de mensagens (SQS): $10/mês, Colaboração em tempo real (WebSocket infra): $40/mês, Observabilidade (Sentry/Datadog básico): $30/mês. Total inicial: ~$330/mês para até ~500 usuários ativos",
+    "custo_por_cliente": "Cada projeto salvo = $0.02 (storage médio 50MB em S3) + $0.01 (banda de download/sincronização) + $0.015 (processamento de validação de normas via worker) + $0.008 (compute de exportação DWG/DXF) = ~$0.053/projeto. Cliente médio com 20 projetos/mês ativos = ~$1.06/mês em custo direto de infra, mais overhead de colaboração em tempo real estimado em $0.50/usuário/mês para sessões ativas",
+    "monetizacao": "Modelo SaaS por assinatura com tiers: Free (1 projeto ativo, sem exportação DWG) para aquisição; Profissional $39/mês/usuário (projetos ilimitados, exportação DWG/DXF, validação de normas básica); Escritório $89/mês/usuário (colaboração em tempo real, validação de normas regionais avançada, IFC, suporte prioritário); Enterprise sob consulta (SSO, API dedicada, SLA). Métricas-alvo: CAC estimado em $150 (marketing + vendas para PMEs de engenharia), LTV estimado em $1.400 (ticket médio $70/mês x retenção média de 20 meses), payback de CAC em ~2-3 meses, meta de MRR crescendo via upsell do tier Free para Profissional e expansão por assento em escritórios maiores",
+    "stack_sugerida": "Frontend: React + TypeScript + Canvas/WebGL (ou biblioteca como Konva/Fabric.js) para o editor, WASM (Rust) para motor geométrico de alta performance; Backend: Node.js/TypeScript ou Elixir (para colaboração em tempo real via Phoenix Channels) + PostgreSQL + Redis para cache/sessões; Fila: SQS ou RabbitMQ para jobs de validação/exportação; Storage: S3 + CloudFront; Exportação CAD: biblioteca especializada (ex: LibreDWG ou serviço terceirizado) encapsulada via ACL; Auth: Clerk/Auth0; Billing: Stripe; Infra: AWS ou GCP com Terraform para IaC; Observabilidade: Sentry + Datadog/Grafana"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": 9,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Ferramenta de desenho técnico para engenheiros civis criarem plantas arquitetônicas detalhadas",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:30:35+00:00",
+  "resposta": {
+    "fase1_core": "Motor de desenho técnico paramétrico com engine de geometria vetorial 2D/3D que entende semântica de construção civil (paredes, vigas, pilares, cotas, normas técnicas NBR) — não é apenas um CAD genérico, é um sistema que valida regras construtivas e gera plantas conformes a normas enquanto o engenheiro desenha",
+    "fase1_mercado": "Engenheiros civis e escritórios de engenharia/arquitetura de pequeno e médio porte no Brasil que hoje usam AutoCAD/Revit (caros, pesados, exigem treinamento) ou fazem plantas manuais/terceirizadas; foco inicial em profissionais autônomos e escritórios com 1-20 pessoas",
+    "fase1_extensivel": "Sim. O core de geometria/renderização é abstraído atrás de uma interface própria (ex: GeometryEngine), permitindo trocar a biblioteca de renderização (ex: de uma lib open-source para WebGL customizado, ou integrar IA de reconhecimento de planta) sem reescrever a lógica de negócio. Formatos de entrada/saída (DWG, DXF, IFC, PDF) são plugins conversores independentes, não acoplados ao core",
+    "fase2_interfaces": [
+      "Aplicação Web (navegador, desktop/notebook) — uso em escritório",
+      "Aplicativo Desktop nativo (Windows/Mac) — performance offline para desenhos pesados",
+      "App Mobile/Tablet — vistoria em campo, anotações e ajustes rápidos na obra",
+      "API/Plugin de integração — para escritórios que já usam AutoCAD/Revit importarem/exportarem",
+      "Portal de colaboração com cliente final (visualização read-only) — construtora mostra planta ao cliente"
+    ],
+    "fase2_justificativa_mercado": "Web abre o mercado de escritórios que querem acesso sem instalação e colaboração remota; Desktop abre o mercado de engenheiros que trabalham com arquivos grandes e precisam de performance offline em obra sem internet; Mobile abre o mercado de visitas técnicas em campo (medições, fotos vinculadas à planta); API/Plugin abre o mercado de escritórios já maduros que não vão trocar de ferramenta principal mas querem interoperar; Portal cliente abre um mercado adjacente (construtoras/incorporadoras que vendem imóveis e precisam mostrar plantas ao comprador)",
+    "fase2_service_layer": "Toda regra de negócio (validação de normas NBR, cálculo de áreas, geração de memorial descritivo, versionamento de projeto, permissões) vive em uma camada de serviços (DrawingService, ComplianceService, ProjectService) exposta via API REST/GraphQL interna. Nenhuma interface acessa o banco ou o engine de geometria diretamente — todas consomem os mesmos serviços, garantindo que uma nova interface (ex: mobile) não duplique lógica",
+    "fase3_fluxo_fixo": "Criar projeto → desenhar elementos (parede, porta, janela, pilar) → validar contra normas aplicáveis → gerar cotas automáticas → exportar em formato solicitado (DWG/PDF/IFC) → versionar. Esse fluxo de transformação é idêntico para todo cliente",
+    "fase3_parametros_configuraveis": [
+      "Conjunto de normas técnicas aplicáveis (NBR 9050, código de obras municipal específico, normas de incêndio locais)",
+      "Biblioteca de blocos/símbolos padrão do escritório (logotipo, carimbo, fontes da ABNT)",
+      "Templates de layout de prancha (A1, A2, A3 com margens e selo customizados)",
+      "Unidades de medida e sistema de referência (métrico, escalas padrão)",
+      "Workflow de aprovação (quem assina, quantas revisões, papéis/permissões)",
+      "Formatos de exportação habilitados por plano (DWG só no plano Pro, IFC só no Enterprise)"
+    ],
+    "fase3_novo_cliente": "Onboarding via formulário de configuração: escritório escolhe município (carrega normas locais automaticamente), faz upload do carimbo/logo, define papéis da equipe. Tudo isso grava em um registro de configuração (JSON/tabela de settings) lido pelo fluxo fixo — nenhuma linha de código nova é escrita para atender o novo cliente",
+    "fase4_core_isolado": "O GeometryEngine e o motor de validação de normas (processamento pesado de cálculo geométrico, detecção de colisões, geração de relatórios/memoriais) rodam em workers separados (fila com Redis/SQS), desacoplados do servidor web. Requisições de desenho pesado (ex: gerar PDF de prancha A0 com centenas de elementos) são enfileiradas e processadas assincronamente, retornando notificação/webhook ao concluir",
+    "fase4_custo_infra_estimado": "Servidor de aplicação (API + Web): $40/mês (ex: instância 2vCPU/4GB); Banco de dados (Postgres gerenciado): $25/mês; Workers de processamento (fila + autoscaling): $60/mês; Armazenamento de arquivos (S3/compatível para DWG/PDF): $15/mês; CDN para assets estáticos: $10/mês; Fila/mensageria (Redis/SQS): $10/mês. Total base: ~$160/mês para suportar os primeiros ~50-100 clientes ativos",
+    "fase4_custo_por_cliente": "Por operação de geração de prancha: processamento geométrico (CPU worker) = $0.02 + armazenamento do arquivo gerado (DWG/PDF, ~5MB) = $0.001 + banda de download = $0.002 = $0.023/operação. Cliente médio (escritório pequeno) gera ~80 pranchas/mês = $1.84/mês em custo direto de processamento. Somando fatia proporcional de infra fixa ($160/mês ÷ 80 clientes = $2/cliente) o custo total por cliente fica em torno de $3.84/mês",
+    "fase4_margem_por_cliente": "Plano Pro a $49/mês - custo total por cliente (~$3.84/mês) = margem de ~$45,16/mês (92%). Mesmo no plano Starter ($19/mês) a margem é de ~$15,16/mês (80%). Modelo é sustentável mesmo em baixa escala, já que o custo marginal por operação é baixo (não depende de IA generativa cara)",
+    "fase4_continuidade": "Se o worker de geometria cair, a aplicação web/mobile continua funcional para visualização, edição de dados cadastrais e navegação em projetos já renderizados — apenas novas gerações de prancha/exportação ficam em fila aguardando o worker voltar, sem derrubar login, listagem de projetos ou colaboração",
+    "fase4_manutencao": "O GeometryEngine é acessado só via contrato de fila (mensagens padronizadas de input/output), permitindo subir uma nova versão do worker em paralelo (blue-green), redirecionar novas mensagens para a versão nova e drenar a fila da versão antiga sem downtime nem necessidade de alterar as interfaces consumidoras",
+    "monetizacao": "SaaS por assinatura com 3 tiers: Starter $19/mês (1 usuário, normas de 1 município, exportação PDF/DWG, até 50 pranchas/mês), Pro $49/mês (até 5 usuários, múltiplos municípios, exportação IFC, 200 pranchas/mês, API básica), Enterprise $149+/mês (usuários ilimitados, workflow de aprovação, portal cliente, SLA, integrações customizadas). Métricas-alvo: CAC estimado $80 (marketing + vendas) recuperado em ~2 meses no plano Pro; LTV estimado com churn mensal de 4% e ticket médio $40 = $40/0.04 = $1000; relação LTV:CAC de 12,5:1, saudável para SaaS B2B vertical",
+    "stack_sugerida": "Backend: Node.js/TypeScript ou Python (FastAPI) para API e Service Layer; Geometria/Renderização: biblioteca vetorial (ex: OpenCascade ou engine WebGL customizado) rodando em workers Python/C++; Fila: Redis + BullMQ ou AWS SQS; Banco: PostgreSQL (dados relacionais + PostGIS se precisar de geolocalização); Armazenamento: S3 ou compatível (MinIO) para arquivos DWG/PDF; Frontend Web: React + Canvas/WebGL para o editor de desenho; Mobile: React Native ou Flutter; Desktop: Electron ou Tauri reaproveitando o frontend web; Infra: containers (Docker) orquestrados em Kubernetes ou serviço gerenciado (ECS/Cloud Run) para autoscaling dos workers"
+  }
+}

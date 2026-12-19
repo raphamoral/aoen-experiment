@@ -1,0 +1,26 @@
+{
+  "id": 19,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Framework de testes automatizados para validar comportamento de interfaces gráficas desktop",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:39:58+00:00",
+  "resposta": {
+    "o_que_construir": "Um framework de testes automatizados para validar comportamento de interfaces gráficas desktop (Windows, macOS, Linux), permitindo gravar/escrever scripts de teste que simulam interações do usuário (cliques, digitação, navegação por janelas/controles), validam estados visuais e funcionais, e geram relatórios de execução.",
+    "como_comecar": "Começar definindo o escopo inicial: suporte a uma única plataforma (ex.: Windows com apps .NET/Win32) e um motor de identificação de elementos de UI (via acessibilidade ou árvore de widgets). Criar um MVP com API de automação básica (localizar elemento, clicar, digitar, assert) e um executor de testes em linha de comando, validando com um app desktop real de exemplo.",
+    "tecnologias": "Linguagem principal em C#/.NET ou Python; bibliotecas de automação de UI como UIAutomation (Windows), Accessibility API (macOS), AT-SPI (Linux); engine de execução baseado em runner tipo pytest/NUnit; captura de tela e comparação de imagens (OpenCV) para testes visuais; geração de relatórios em HTML/JSON.",
+    "banco_dados": "Armazenamento local em arquivos (SQLite) para histórico de execuções, logs e resultados de testes; artefatos como screenshots e vídeos salvos em sistema de arquivos ou storage de objetos (ex.: S3-compatible) quando usado em CI/CD.",
+    "interfaces": [
+      "CLI para execução de testes e geração de relatórios",
+      "SDK/API de automação para escrever scripts de teste",
+      "Dashboard web opcional para visualizar resultados e histórico",
+      "Plugin/extensão para IDEs (VSCode, Visual Studio) para gravação e depuração de testes"
+    ],
+    "usuarios": "Engenheiros de QA e desenvolvedores de software que precisam validar aplicações desktop legadas ou modernas, equipes de automação de testes em empresas com produtos desktop (ERP, ferramentas internas, aplicações industriais).",
+    "escalabilidade": "Sim, via execução paralela de testes em múltiplas máquinas virtuais/containers com ambientes desktop (ex.: VMs Windows com display virtual), integração com CI/CD (Jenkins, GitHub Actions) para rodar suítes grandes em farms de máquinas, e arquitetura de plugins para suportar novas plataformas/tecnologias de UI sem reescrever o core.",
+    "custos": "Custos principais: infraestrutura de VMs/containers com ambiente gráfico para execução de testes (mais caro que testes headless web), licenças de SO (Windows), armazenamento de artefatos (screenshots/vídeos), e manutenção de compatibilidade com múltiplas versões de frameworks de UI.",
+    "monetizacao": "Modelo open-core: framework base open source gratuito; versão enterprise paga com recursos avançados (dashboard colaborativo, execução distribuída em nuvem, suporte a testes visuais com IA, integração SSO); também oferta de suporte técnico e consultoria para implantação em larga escala.",
+    "stack_sugerida": "C#/.NET (core de automação Windows) + Python (scripts de teste e extensibilidade) + SQLite (histórico local) + Docker/VMs para execução isolada + GitHub Actions/Jenkins para CI + React para dashboard web de relatórios."
+  }
+}

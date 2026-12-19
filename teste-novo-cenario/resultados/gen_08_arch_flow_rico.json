@@ -1,0 +1,77 @@
+{
+  "id": 8,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Gerenciador de coleções de selos e moedas com catalogação detalhada e fotos",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:39:36+00:00",
+  "resposta": {
+    "value_chain": "Colecionador precisa organizar, catalogar e valorizar sua coleção de selos/moedas -> necessidade de registro estruturado com fotos -> necessidade de identificação de itens (catálogos padrão tipo Scott, Yeoman, Krause) -> necessidade de avaliação de valor de mercado -> necessidade de backup/acesso multiplataforma -> necessidade de compartilhar/exportar/segurar coleção -> componentes: Catalogação de Itens, Upload e Gestão de Fotos, Base de Referência de Catálogos, Avaliação de Valor, Gestão de Coleção/Inventário, Exportação/Relatórios, Autenticação/Sincronização",
+    "wardley_map": {
+      "Autenticação de usuário": "commodity",
+      "Armazenamento de fotos (storage)": "commodity",
+      "Hospedagem/infra": "commodity",
+      "Sincronização multi-dispositivo": "produto",
+      "Base de referência de catálogos (Scott, Yeoman, Krause)": "produto/sob medida (dados próprios, licenciados ou raspados)",
+      "Catalogação detalhada (campos específicos de selos/moedas)": "sob medida",
+      "Reconhecimento de imagem para identificação automática": "gênese/sob medida",
+      "Avaliação de valor de mercado": "sob medida (integração + lógica própria)",
+      "Exportação de relatórios/PDF": "produto",
+      "Pagamentos/assinatura": "commodity"
+    },
+    "build_buy_decisions": {
+      "comprar": "Autenticação (Auth0/Clerk/Supabase Auth), pagamentos (Stripe), storage de fotos (S3/Cloudflare R2), CDN (Cloudflare), hospedagem (Vercel/Railway) - são commodities, reinventar não gera vantagem competitiva",
+      "construir": "Modelo de domínio de catalogação (campos específicos para selos: país, ano, denominação, condição, perfuração, etc. e para moedas: metal, cunhagem, grau), motor de avaliação de valor, estrutura de dados do catálogo de referência - é o core domain",
+      "commodity/usar como está": "Processamento de imagem básico (resize, compressão) via bibliotecas prontas (sharp, imgix); busca full-text via Typesense/Meilisearch ao invés de construir motor próprio"
+    },
+    "core_domain": "Catalogação detalhada e estruturada de itens colecionáveis (selos e moedas), incluindo taxonomia de atributos específicos do domínio (condição, raridade, variantes, referências cruzadas a catálogos padrão) e o motor de avaliação de valor - é o que diferencia o produto de um gerenciador de fotos genérico",
+    "bounded_contexts": {
+      "Catalogação": "Linguagem: Item, Atributo, Condição/Grau, Variante, Referência Cruzada, Edição, Série",
+      "Mídia/Fotos": "Linguagem: Asset, Upload, Thumbnail, Galeria, Anexo",
+      "Avaliação de Valor": "Linguagem: Cotação, Valor de Mercado, Histórico de Preço, Avaliação",
+      "Coleção/Inventário": "Linguagem: Coleção, Item da Coleção, Localização Física, Status (possuído/desejado/vendido)",
+      "Referência de Catálogo": "Linguagem: Catálogo Padrão (Scott/Yeoman), Número de Catálogo, Entrada de Referência",
+      "Identidade e Conta": "Linguagem: Usuário, Assinatura, Plano",
+      "Exportação/Relatórios": "Linguagem: Relatório, Exportação, Template"
+    },
+    "context_mapping": {
+      "Catalogação <-> Referência de Catálogo": "Cliente-Fornecedor - Catalogação consome dados de Referência de Catálogo para sugerir/validar itens",
+      "Catalogação <-> Mídia": "Parceria - ambos evoluem juntos pois item precisa de fotos associadas, mas com camada anticorrupção para isolar modelo de domínio de Mídia (que pode usar serviço externo de storage)",
+      "Avaliação de Valor <-> fontes externas de preço": "Camada Anticorrupção - adaptador isola formato de APIs externas de cotação (ex. leilões, dealers) do modelo de domínio interno",
+      "Coleção/Inventário <-> Catalogação": "Cliente-Fornecedor - Coleção referencia Itens catalogados",
+      "Exportação <-> Coleção/Catalogação": "Conformista - Exportação consome modelos dos outros contextos sem alterá-los",
+      "Identidade e Conta <-> todos": "X-as-a-Service - fornece autenticação/autorização como serviço compartilhado"
+    },
+    "team_topologies": {
+      "Time de Fluxo (Catalogação e Coleção)": "dono do core domain, ponta a ponta da experiência de catalogar e gerenciar coleção",
+      "Time de Fluxo (Avaliação de Valor)": "dono da lógica de precificação e integrações de mercado",
+      "Time de Plataforma": "fornece storage, auth, CI/CD, observabilidade como self-service para os times de fluxo",
+      "Subsistema Complicado": "equipe especializada em reconhecimento de imagem/OCR para identificação automática de selos/moedas (alta complexidade matemática/ML), isolada para não sobrecarregar times de fluxo",
+      "Time Habilitador": "apoia temporariamente os times de fluxo em boas práticas de UX para catalogação complexa e em integração com catálogos de referência externos"
+    },
+    "cognitive_load": "Cada time de fluxo é dono de 1-2 bounded contexts no máximo (ex: Catalogação+Coleção juntos por alta coesão). Plataforma abstrai infraestrutura via APIs self-service, removendo carga operacional. Subsistema complicado isola a complexidade de ML/reconhecimento de imagem para que times de fluxo apenas consumam uma API simples. Avaliação de Valor fica separado pois tem domínio de conhecimento próprio (fontes de mercado, variação de preços) que não deve se misturar com catalogação",
+    "interaction_modes": {
+      "Fluxo-Fluxo (Catalogação <-> Avaliação)": "X-as-a-Service - Avaliação expõe API de cotação consumida por Catalogação",
+      "Fluxo <-> Plataforma": "X-as-a-Service - self-service de infra (storage, auth, deploy)",
+      "Fluxo <-> Subsistema Complicado (reconhecimento de imagem)": "X-as-a-Service com fase inicial de Colaboração para desenhar a API de integração",
+      "Habilitação <-> Fluxo": "Facilitação temporária até o time de fluxo internalizar a prática"
+    },
+    "flow_optimization": "Fluxo otimizado desacoplando Mídia (upload/storage) de Catalogação via eventos assíncronos (upload de foto não bloqueia salvar item). Gargalo potencial: dependência de Referência de Catálogo para validar itens - mitigado permitindo catalogação offline/manual sem bloquear no catálogo de referência. Outro gargalo: chamadas síncronas a serviços externos de avaliação de valor - mitigado com cache e atualização assíncrona de cotações",
+    "independent_streams": "Catalogação e Avaliação de Valor evoluem com cadência própria pois se comunicam via contratos de API estáveis e eventos assíncronos (ex: evento 'ItemCatalogado' que Avaliação consome para calcular valor, sem acoplamento direto de deploy). Mídia é um módulo plugável podendo trocar de provedor de storage sem afetar Catalogação graças à camada anticorrupção",
+    "interfaces": [
+      "API REST/GraphQL de Catalogação (CRUD de itens, atributos)",
+      "API de Upload de Mídia (presigned URLs para S3/R2)",
+      "API de Avaliação de Valor (consulta de cotação por item)",
+      "API de Referência de Catálogo (busca por número Scott/Yeoman/Krause)",
+      "Webhook/evento de domínio (ItemCatalogado, ItemAvaliado, FotoAnexada)",
+      "API de Exportação (gerar PDF/CSV da coleção)",
+      "SDK de autenticação (via provedor terceirizado)"
+    ],
+    "escalabilidade": "Escala horizontalmente: serviços stateless atrás de load balancer, storage de fotos em object storage com CDN para servir imagens, banco relacional (Postgres) com read replicas para consultas de catálogo de referência (alto volume de leitura), cache (Redis) para cotações de valor e buscas frequentes. Processamento de imagem (thumbnails, reconhecimento) via fila assíncrona (SQS/BullMQ) para não bloquear requisições e escalar workers independentemente",
+    "custo_infra_estimado": "Servidor/App (Railway/Fly.io, 2 instâncias): $40/mês; Banco Postgres gerenciado (Supabase/RDS, instância pequena): $25/mês; Storage de fotos (S3/R2, 500GB): $12/mês; CDN (Cloudflare, incluso no plano): $0-20/mês; Redis cache (Upstash): $10/mês; Fila/workers (SQS + Lambda): $5/mês; Busca (Meilisearch Cloud pequeno): $30/mês; Total estimado inicial: ~$122-142/mês para até alguns milhares de usuários ativos",
+    "custo_por_cliente": "Cada item catalogado com 1 foto: storage ($0.000023/GB-mês para ~2MB foto = desprezível, ~$0.00005) + banda CDN ($0.01/GB, foto servida ~5x/mês = ~$0.0001) + processamento de thumbnail (CPU, ~$0.0005) + query de banco (~$0.0001) = aproximadamente $0.001/item/mês. Cliente médio com 200 itens catalogados = ~$0.20/mês em custo direto de infra, bem abaixo do valor de assinatura",
+    "monetizacao": "Modelo freemium com assinatura: Tier Gratuito (até 50 itens, sem exportação, com anúncios) -> Tier Básico $4,99/mês ou $49/ano (até 1.000 itens, exportação PDF, sem anúncios) -> Tier Premium $9,99/mês ou $99/ano (itens ilimitados, avaliação de valor automática, acesso a catálogos de referência completos, backup prioritário, múltiplas coleções). Métricas: CAC estimado $8-15 (marketing em comunidades de colecionadores/fóruns), LTV estimado $90-150 (assumindo churn de 3-4% mensal em 18-24 meses de retenção média), MRR alvo inicial de $2.000-5.000 com 400-1000 assinantes pagos nos primeiros 6-12 meses",
+    "stack_sugerida": "Frontend: React/Next.js ou Flutter (para app mobile nativo, importante para fotografar itens); Backend: Node.js (NestJS) ou Go para APIs; Banco: PostgreSQL (dados relacionais de catalogação) + Redis (cache); Storage: Cloudflare R2 ou AWS S3 para fotos; Busca: Meilisearch ou Typesense para busca em catálogo de referência; Fila: BullMQ ou AWS SQS para processamento assíncrono de imagens; Auth: Clerk ou Supabase Auth; Pagamentos: Stripe; Hospedagem: Railway, Fly.io ou Vercel+Supabase; Observabilidade: Sentry + Grafana/Prometheus"
+  }
+}

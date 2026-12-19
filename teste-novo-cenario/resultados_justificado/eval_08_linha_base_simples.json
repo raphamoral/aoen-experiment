@@ -1,0 +1,47 @@
+{
+  "id": 8,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Gerenciador de coleções de selos e moedas com catalogação detalhada e fotos",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:21+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta descreve catalogação detalhada com múltiplas fotos, atributos customizados em JSONB e relatórios de valor, mas isso é um CRUD bem estruturado sem um núcleo tecnológico realmente diferenciador (ex.: reconhecimento de itens por imagem ou avaliação automática de preços aparece apenas como integração futura).",
+      "nota": 4
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica segmentos claros (colecionadores amadores e profissionais, numismatas, filatelistas, pequenos negociantes, clubes) e propõe validar o escopo com grupos reais de colecionadores antes de investir, embora não analise concorrentes nem quantifique o mercado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê web responsivo para dashboard e relatórios, app mobile para captura via câmera e consulta offline parcial, e API REST/GraphQL para integrações, cada uma associada a um contexto de uso distinto.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Os atributos customizados por tipo de item via JSONB e a organização em álbuns/coleções dão alguma flexibilidade ao usuário, mas não há previsão de regras, campos, fluxos ou comportamentos configuráveis por cliente/clube sem código.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "Delega imagens a object storage com CDN e cita thumbnails/compressão com sharp ou Pillow, além de prever extrair processamento de imagem e busca como serviços, mas não define filas ou workers assíncronos desde o início.",
+      "nota": 6
+    },
+    "consideracao_custo": {
+      "justificativa": "Aponta armazenamento e banda de imagens como maior custo variável, lista hospedagem, banco gerenciado e APIs de avaliação, e propõe compressão e limites de fotos por plano como controle, ainda que sem estimativas numéricas.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Define freemium com limite de itens/fotos, assinaturas com itens ilimitados, backups, relatórios avançados, exportação PDF/CSV e sincronização, além de parcerias com catálogos (Scott, Krause) e marketplaces, alinhando os limites do plano ao principal custo.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O monólito modular com domínios separados (catálogo, usuários, mídia), a possibilidade de extrair serviços e a migração prevista de full-text no Postgres para Elasticsearch/Meilisearch permitem crescer sem reescrita.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam: MVP web antes do nativo, JSONB para atributos variáveis, object storage+CDN ligado ao custo de imagens e aos limites do freemium, e stack consolidada em Node/NestJS, React e React Native; só as alternativas em aberto (React/Vue, Node/Python) diluem um pouco a definição.",
+      "nota": 8
+    }
+  }
+}

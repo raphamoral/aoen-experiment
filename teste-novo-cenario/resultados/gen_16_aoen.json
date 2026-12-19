@@ -1,0 +1,42 @@
+{
+  "id": 16,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Utilitário de linha de comando que compara estruturas de bancos de dados entre ambientes",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:31:26+00:00",
+  "resposta": {
+    "fase1_core": "Motor de introspecção e diff estrutural de schemas: conecta em dois (ou mais) bancos, extrai metadados (tabelas, colunas, tipos, índices, constraints, views, procedures) e calcula um diff semântico — não textual — identificando adições, remoções e alterações de estrutura, com classificação de risco (ex: breaking change vs. aditivo).",
+    "fase1_mercado": "Times de engenharia/DevOps/DBA em empresas com múltiplos ambientes (dev/staging/prod) ou múltiplos clientes com bancos replicados (SaaS multi-tenant on-premise). Foco inicial: equipes médias (10-200 devs) que sofrem com drift de schema não documentado.",
+    "fase1_extensivel": "Sim. O core depende de 'drivers de introspecção' plugáveis por SGBD (Postgres, MySQL, SQL Server, Oracle), cada um implementando uma interface comum que retorna um modelo de schema normalizado (AST de schema). Novos bancos = novo driver, sem alterar o motor de diff. Isso evita lock-in em uma única tecnologia de banco.",
+    "fase2_interfaces": [
+      "CLI (interface original, binário standalone)",
+      "CI/CD plugin (GitHub Actions, GitLab CI, Jenkins)",
+      "Dashboard Web (SaaS)",
+      "API REST/webhook para integrações",
+      "Extensão de IDE (VSCode) para diff local antes de commit"
+    ],
+    "fase2_justificativa_mercado": "CLI atende devs individuais e scripts de automação (mercado bottom-up, adoção orgânica). CI/CD plugin atende times que querem gate automático em pipelines (mercado de DevOps enterprise, recorrência). Dashboard Web atende gestores e DBAs que querem visibilidade histórica sem rodar comandos (mercado de compliance/auditoria, maior ticket). API abre mercado de integradores e ferramentas terceiras. Extensão IDE captura o dev no momento de escrita de migration, reduzindo fricção.",
+    "fase2_service_layer": "Toda lógica de comparação, parsing de schema e geração de relatório vive em uma biblioteca core (ex: lib_schema_diff) exposta como serviço interno com uma API bem definida (compare(schemaA, schemaB, options) -> DiffResult). CLI, plugin CI/CD, API REST e dashboard são apenas 'clientes' que chamam essa biblioteca ou um serviço HTTP que a encapsula — nenhuma interface contém lógica de negócio própria, só apresentação e I/O.",
+    "fase3_fluxo_fixo": "Conectar → Introspeccionar schema A → Introspeccionar schema B → Normalizar em modelo comum → Calcular diff → Classificar severidade → Gerar relatório no formato de saída solicitado.",
+    "fase3_parametros_configuraveis": [
+      "Tipo e credenciais de conexão por ambiente (dev/staging/prod)",
+      "Lista de schemas/tabelas incluídos ou ignorados (allowlist/denylist)",
+      "Regras de severidade customizadas (o que é 'breaking' para este cliente)",
+      "Formato de saída (JSON, HTML, Markdown, Slack message)",
+      "Frequência de execução agendada (cron)",
+      "Destinos de notificação (webhook, email, Slack, Teams)",
+      "Política de retenção de histórico de diffs"
+    ],
+    "fase3_novo_cliente": "Novo cliente preenche um arquivo de configuração (YAML/JSON) ou formulário no dashboard com suas credenciais de conexão e regras de severidade. O motor genérico de diff já existe; onboarding é 100% configuração, zero linha de código nova.",
+    "fase4_core_isolado": "O motor de introspecção/diff roda como um worker separado (processo Python/Go independente), consumindo jobs de uma fila (ex: Redis/BullMQ ou SQS). A API/CLI apenas enfileira o job e retorna um job_id; o worker processa de forma assíncrona e escreve o resultado em storage, notificando via webhook/polling quando pronto.",
+    "fase4_custo_infra_estimado": "Servidor API (ECS Fargate 0.5vCPU/1GB): $25/mês. Worker pool (2 instâncias t3.small): $30/mês. Banco de metadados (RDS Postgres db.t3.micro): $20/mês. Fila (SQS): $2/mês. Storage de relatórios (S3): $5/mês. CDN para dashboard estático (CloudFront): $5/mês. Total estimado: ~$87/mês de base fixa.",
+    "fase4_custo_por_cliente": "Cada diff executado = tempo de worker (~15s em t3.small, custo computacional ~$0.0008) + conexão de banco (custo desprezível, não é API paga por token) + storage do relatório (~$0.0001/MB, relatório médio 200KB = $0.00002) + banda de notificação (desprezível). Custo por operação ≈ $0.001. Cliente com 500 diffs/mês (ex: 1 por deploy em CI) = $0.50/mês de custo variável direto.",
+    "fase4_margem_por_cliente": "Plano Team ($49/mês, até 1000 diffs) - custo variável ($1/mês) - custo de infra alocado (~$87/mês ÷ ~50 clientes ativos = $1.74/cliente) = margem ≈ $46.26/cliente (~94%). Sustentável mesmo em escala inicial baixa, pois o core não depende de APIs de IA caras — apenas CPU local, o que mantém margens altas.",
+    "fase4_continuidade": "API e CLI continuam funcionando mesmo se o worker cair, pois apenas enfileiram jobs; jobs acumulam na fila até o worker voltar (com DLQ para jobs que falham repetidamente). Dashboard mostra status 'pendente' sem erro ao usuário. Health checks separados para API e worker permitem reinício independente via orquestrador (ECS/K8s).",
+    "fase4_manutencao": "Como a lógica de introspecção vive atrás da interface de 'driver por SGBD' e o worker é stateless (consome fila, processa, grava resultado), é possível fazer deploy de uma nova versão do worker com rolling update sem downtime — jobs em andamento terminam na versão antiga, novos jobs vão para a nova. Trocar a linguagem/tecnologia do motor de diff não afeta API nem CLI, pois o contrato é o schema do job na fila.",
+    "monetizacao": "Modelo SaaS por assinatura com tiers: Free (CLI local, 1 par de ambientes, sem histórico) — gateway de adoção; Team ($49/mês, até 1000 diffs/mês, 5 ambientes, integração CI/CD, retenção 30 dias); Business ($199/mês, diffs ilimitados, SSO, API, webhooks, retenção 1 ano, suporte priority); Enterprise (sob consulta, self-hosted, SLA, compliance). Métricas-alvo: CAC baixo (~$50, via CLI open-source como funil de aquisição), LTV alto (churn baixo esperado <3%/mês pois é ferramenta de infraestrutura crítica), MRR projetado com 100 clientes Team + 20 Business = $4900 + $3980 = ~$8880 MRR no primeiro ano.",
+    "stack_sugerida": "Core/worker: Go (binário único, performance e portabilidade para CLI) ou Python com SQLAlchemy/introspection libs. API: Node.js/Fastify ou Go. Fila: Redis + BullMQ (custo baixo) ou SQS (gerenciado). Banco de metadados: PostgreSQL (RDS). Dashboard: React + TypeScript, hospedado em S3+CloudFront. CLI distribuído via Homebrew/npm/binário standalone. Infra: Docker + ECS Fargate (ou Fly.io para custo ainda menor em fase inicial)."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 8,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Gerenciador de coleções de selos e moedas com catalogação detalhada e fotos",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:01+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege o Catalog Service vinculado a catálogos padronizados (Scott, Michel, Krause/Yeoman) como núcleo e explica bem por que sem ele o produto seria 'apenas um álbum de fotos genérico', mas não trata o risco de licenciamento desses catálogos proprietários, cuja ingestão prevê 'scraping/parceria com editoras'.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Define com clareza o público (colecionadores amadores e profissionais, clubes, negociantes/avaliadores), os contextos de uso (casa, feiras, seguro/herança) e a dor real de depender de 'planilhas, cadernos físicos ou apps genéricos', embora sem dimensionar o mercado nem analisar concorrentes.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê app mobile para 'uso em campo/feiras', web para 'telas maiores', API pública para clubes, painel admin de curadoria e exportação PDF/CSV para seguro ou venda, cada um ligado a um contexto de uso distinto.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "A única configurabilidade prevista é por plano, via 'feature flags e checagem de plan_tier', sem campos customizáveis, escalas de conservação ou sistemas de catálogo selecionáveis por usuário ou clube sem código.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola compressão, thumbnails, visão computacional e geração de PDFs em 'workers dedicados via fila (SQS/RabbitMQ)', desacoplados do upload, que usa 'URL pré-assinada', e com auto-scaling pelo tamanho da fila.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha o custo fixo (~$180-240/mês) e o unitário (~$0.07/usuário, mais $0.20 de avaliação) e controla gastos por quotas no BFF, mas omite Redis, workers e GPU e é incoerente com a escala: atingir 2.000 pagantes a 3-5% de conversão exige 40-67 mil usuários, não os ~5.000 orçados.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O freemium em três tiers ($0 / $4,99 / $14,99) tem diferenciais coerentes com os custos e métricas consistentes (LTV ~$150-200 contra CAC $8-15, churn de 3%), mas a premissa de churn baixo e de conversão de 3-5% num nicho não é validada.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Versionamento de API com depreciação gradual, migrações via Flyway/Prisma, deploys independentes por serviço, feature flags e a evolução prevista de 'Postgres full-text' para Elasticsearch permitem evoluir sem reescrever, embora nove serviços desde o início sejam pesados para um produto nascente.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (reference data quase estático 'cacheado agressivamente', status 'pendente de foto' alinhado ao fluxo assíncrono, quotas por plano protegendo operações caras), mas há tensões entre a malha de microsserviços e o orçamento enxuto, e entre o volume de usuários do custo e o da meta de MRR.",
+      "nota": 7
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "tipo": "jogo digital",
+  "ideia": "Jogo de plataforma cooperativo para dois jogadores que controlam sombras ligadas por luz",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:35:51+00:00",
+  "resposta": {
+    "o_que_construir": "Um jogo de plataforma cooperativo local/online para dois jogadores, onde cada um controla uma sombra conectada por um feixe de luz. A mecânica central envolve manter a conexão de luz dentro de um alcance/linha de visão para resolver puzzles ambientais, sincronizar pulos e movimentos, e atravessar fases com níveis de dificuldade crescente.",
+    "como_comecar": "Prototipagem do core gameplay: mecânica de conexão de luz entre os dois personagens (física de raycast/linha, limite de distância, obstáculos que bloqueiam luz) em uma engine de jogo, com 2-3 níveis de teste para validar a diversão da mecânica antes de investir em arte, narrativa e infraestrutura online.",
+    "tecnologias": "Engine de jogo (Unity ou Godot) para o cliente, C# ou GDScript para lógica de gameplay, Photon ou Netcode (Unity Fusion) / sistema de rollback próprio para multiplayer em tempo real, Steamworks SDK ou similar para distribuição PC, backend leve para matchmaking e perfis de jogador.",
+    "banco_dados": "Banco de dados NoSQL (ex.: MongoDB/DynamoDB) ou relacional leve (PostgreSQL) para perfis de jogador, progresso de fases, conquistas e estatísticas; armazenamento local (save files) para progresso offline; cache em memória (Redis) para sessões de matchmaking ativas.",
+    "interfaces": [
+      "Cliente de jogo (PC - Windows/Linux/Mac via Steam)",
+      "Cliente de jogo para consoles (opcional, fase posterior)",
+      "Menu de matchmaking/lobby online",
+      "Painel web administrativo (métricas, moderação, patches)",
+      "Possível versão mobile cooperativa via rede local"
+    ],
+    "usuarios": "Jogadores casuais e fãs de jogos cooperativos/puzzle-platformer, duplas (amigos, casais, famílias) buscando experiências de co-op local ou online, faixa etária geral (todas as idades), com apelo a streamers/criadores de conteúdo por sua natureza visual e cooperativa.",
+    "escalabilidade": "Sim: arquitetura cliente-servidor para matchmaking e sessões online usando servidores dedicados sob demanda (ex.: AWS GameLift) que escalam horizontalmente conforme número de partidas simultâneas; separação entre lógica de jogo (peer-to-peer ou servidor leve por partida) e serviços persistentes (perfis, progresso) que escalam independentemente via auto-scaling.",
+    "custos": "Custos principais: hospedagem de servidores de matchmaking/dedicados (variável conforme usuários simultâneos), armazenamento de dados de jogadores, CDN para distribuição de builds e patches, taxas de plataforma (Steam ~30%), licenças de engine (gratuitas até certo faturamento no Unity/Godot é livre), custos de certificação para consoles se aplicável.",
+    "monetizacao": "Modelo de compra única (preço fixo na Steam/consoles), possivelmente com DLCs de níveis extras/cosméticos para as sombras no futuro; sem microtransações agressivas para preservar a experiência cooperativa; eventual edição 'bundle' para dois jogadores com desconto, já que o jogo exige dois jogadores.",
+    "stack_sugerida": "Godot (GDScript/C#) ou Unity (C#) como engine; Netcode for GameObjects ou Godot High-Level Multiplayer API para rede; PostgreSQL + Redis para backend de perfis/sessões; AWS (GameLift, S3, CloudFront) ou servidor próprio leve para hospedagem; Steamworks SDK para distribuição e matchmaking inicial; Git/GitHub para versionamento e CI/CD para builds automatizados."
+  }
+}

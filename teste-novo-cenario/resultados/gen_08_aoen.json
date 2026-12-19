@@ -1,0 +1,42 @@
+{
+  "id": 8,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Gerenciador de coleções de selos e moedas com catalogação detalhada e fotos",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:41:48+00:00",
+  "resposta": {
+    "fase1_core": "Motor de catalogação estruturada com identificação assistida por IA: a partir de uma foto (anverso/reverso), o sistema extrai atributos visuais, faz matching contra catálogos de referência (Scott/Yvert/Michel para selos; Krause/Numista para moedas) e preenche automaticamente metadados (país, ano, série, tiragem, variante, estado de conservação estimado) + valor de mercado estimado. Sem esse motor, o produto vira apenas uma planilha com fotos — o diferencial é a inteligência de catalogação, não o armazenamento de dados.",
+    "fase1_mercado": "Colecionadores amadores (organização pessoal de acervo), colecionadores avançados/profissionais (controle de valor e proveniência), negociantes (dealers) e clubes/associações filatélicas e numismáticas que gerenciam acervos coletivos ou de exposição.",
+    "fase1_extensivel": "Sim. O motor de IA é acessado via uma interface abstrata (adapter) que não depende de um único provedor: hoje pode usar Google Vision/AWS Rekognition para extração visual bruta + um serviço próprio de matching contra bases de catálogo; amanhã pode trocar para um modelo custom treinado (PyTorch) sem alterar o restante do sistema. As fontes de catálogo de referência também são plugáveis (múltiplos adapters: Scott, Krause, Numista, Yamaa), evitando lock-in em um único fornecedor de dados ou de IA.",
+    "fase2_interfaces": [
+      "App mobile (captura rápida de fotos em feiras/exposições/casa)",
+      "Web app (catalogação detalhada, relatórios, exportação, seguro de coleção)",
+      "API pública / integração com marketplaces (eBay, HipStamp, Delcampe) para dealers",
+      "Portal white-label para clubes e associações (gestão de acervo coletivo e exposições)"
+    ],
+    "fase2_justificativa_mercado": "Mobile abre o mercado de colecionadores casuais que catalogam em movimento (feiras, bolsas de trocas) — sem essa porta, perde-se o momento de captura. Web abre o mercado de colecionadores avançados que precisam de telas densas de dados, relatórios e exportação para seguro. API/marketplace abre o mercado de dealers que já vendem em outras plataformas e precisam de inventário sincronizado, monetizável via plano B2B. Portal para clubes abre um mercado institucional (associações, museus de exposição filatélica) que paga por gestão coletiva, não individual.",
+    "fase2_service_layer": "Toda a lógica de negócio (catalogação, chamadas de IA, matching com catálogos, cálculo de valor, regras de coleção) vive em uma API REST/GraphQL central (o Service Layer). As interfaces — mobile, web, portal white-label, integrações de marketplace — são clientes finos que apenas renderizam e coletam input; nenhuma regra de negócio é duplicada em cliente. Isso permite adicionar uma 5ª interface (ex: assistente de voz, extensão de navegador) sem tocar na lógica central.",
+    "fase3_fluxo_fixo": "Captura/upload de foto → extração de atributos via IA de visão → matching contra catálogo de referência configurado → preenchimento de metadados estruturados → cálculo de valor estimado → persistência no acervo do usuário → exibição/relatório/exportação. Esse pipeline é idêntico para todo cliente; o que muda é configuração.",
+    "fase3_parametros_configuraveis": [
+      "Tipo de coleção (selos, moedas, cédulas, outros colecionáveis) — define o template de campos",
+      "Fonte de catálogo de referência (Scott, Yvert&Tellier, Michel, Krause, Numista)",
+      "Moeda de avaliação (USD, BRL, EUR, etc.)",
+      "Idioma da interface e dos relatórios",
+      "Escala de grade/condição utilizada (ex: Sheldon para moedas, escala filatélica própria)",
+      "Campos customizados por tipo de item (ex: variante de impressão, erro de cunhagem)",
+      "Branding/white-label (logo, cores) para clubes e dealers",
+      "Regras de privacidade e compartilhamento público/coletivo da coleção"
+    ],
+    "fase3_novo_cliente": "Onboarding de um novo cliente (pessoa física, dealer ou clube) é apenas preencher um formulário de configuração: tipo de coleção, catálogo de referência, moeda, idioma e, se aplicável, branding. Nenhuma linha de código nova é escrita — tudo vira registros de template e parâmetros lidos em runtime pelo fluxo fixo da Fase 3.",
+    "fase4_core_isolado": "O processamento de IA (extração visual + matching com catálogo) roda em workers assíncronos separados do backend principal, orquestrados por uma fila (ex: SQS/RabbitMQ). O upload de foto apenas enfileira um job; o worker processa de forma independente e escalável (containers com autoscaling, com burst para GPU quando necessário) e grava o resultado, notificando o cliente via webhook/polling. O CRUD de coleção (ver, editar, listar itens) nunca depende do worker estar disponível.",
+    "fase4_custo_infra_estimado": "Servidor API (ECS Fargate/EC2, 2 instâncias t3.medium): $60/mês; Banco de dados (RDS PostgreSQL db.t3.small): $40/mês; Storage de fotos (S3, ~500GB): $12/mês; CDN (CloudFront): $15/mês; Fila (SQS): $5/mês; Workers de IA (Fargate com burst, uso sob demanda): $80/mês; Banda/transferência: $20/mês. Total infra base: ~$232/mês (não inclui custo variável de API de IA externa, tratado por operação abaixo).",
+    "fase4_custo_por_cliente": "Custo por foto processada = IA/matching ($0.03) + storage ($0.001/mês) + CDN/entrega ($0.002) = ~$0.033/foto. Cliente Hobbyist (50 fotos/mês): 50 x $0.033 = $1.65/mês + infra rateada (~$0.50) = ~$2.15/mês de custo total. Cliente Pro (uso alto, ~300 fotos/mês): 300 x $0.033 = $9.90/mês + infra rateada (~$0.80) = ~$10.70/mês. Cliente Dealer via API (~1000 fotos/mês): 1000 x $0.033 = $33/mês + infra rateada (~$2) = ~$35/mês.",
+    "fase4_margem_por_cliente": "Hobbyist: receita $4.99 - custo $2.15 = margem ~$2.84/mês (~57%) — saudável. Pro: receita $12.99 - custo $10.70 = margem ~$2.29/mês (~18%) — apertado, indicando que 'uso ilimitado' precisa de fair-use cap ou cobrança por excedente. Dealer: receita $39.99 - custo $35 = margem ~$4.99/mês (~12,5%) — exige revisão de pricing ou cobrança adicional por volume de fotos/API calls acima de um limite incluído no plano.",
+    "fase4_continuidade": "Se o worker de IA cair ou a fila travar, o usuário continua acessando, editando e visualizando sua coleção normalmente (CRUD não depende do worker). Jobs de reconhecimento ficam retidos na fila e são reprocessados automaticamente quando o worker volta, sem perda de dados nem indisponibilidade da aplicação principal.",
+    "fase4_manutencao": "O provedor de IA e as fontes de catálogo são acessados via adapters abstratos (interface comum de 'reconhecimento visual' e 'fonte de catálogo'). Trocar de Google Vision para um modelo custom, ou adicionar uma nova fonte de catálogo, é feito implementando um novo adapter e trocando a configuração — sem downtime e sem alterar o pipeline fixo ou as interfaces de cliente.",
+    "monetizacao": "Modelo freemium com 4 tiers: Free (até 50 itens, sem IA automática, uso limitado de fotos) — funciona como funil de aquisição; Hobbyist $4.99/mês (até 1.000 itens, IA limitada a 50 fotos/mês, catálogo completo); Collector Pro $12.99/mês (itens ilimitados, IA com fair-use cap de ~300 fotos/mês, relatórios e exportação para seguro); Dealer/Business $39.99/mês (API, multi-usuário, integração com marketplaces, white-label para clubes, cota maior de fotos com cobrança por excedente). Estimativas: CAC ~$15 (nicho, aquisição via comunidades e anúncios segmentados), churn mensal ~4% (lifetime médio ~25 meses), LTV líquido Hobbyist ~$70, LTV líquido Pro ~$57 (menor que Hobbyist por causa da margem apertada — reforça a necessidade dos caps de uso), relação LTV:CAC saudável (>3:1) mesmo nos planos mais baratos.",
+    "stack_sugerida": "Mobile: React Native. Web: Next.js/React. Backend/Service Layer: Node.js (NestJS) ou Python (FastAPI). IA: Google Cloud Vision API para extração visual inicial, evoluindo para modelo custom (PyTorch/fine-tuning) para matching com catálogos. Banco: PostgreSQL (dados estruturados) + S3 (fotos). Fila/workers: SQS ou Redis+BullMQ, workers em containers com autoscaling (ECS Fargate). CDN: CloudFront. Cache: Redis."
+  }
+}

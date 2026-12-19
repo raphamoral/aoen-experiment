@@ -1,0 +1,47 @@
+{
+  "id": 19,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Framework de testes automatizados para validar comportamento de interfaces gráficas desktop",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:22+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o 'Motor de Inspeção e Interação de UI' sobre UIAutomation, AXUI e AT-SPI como núcleo, e justifica isso pela resiliência a seletores e pela abstração entre SOs; porém essa ponte de acessibilidade já é comum em ferramentas existentes, e o diferencial real (resiliência) é afirmado sem mecanismo concreto além da hierarquia de seletores.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica um público específico (times de QA de ERPs, softwares industriais, bancários, CAD e saúde com aplicações legadas sem APIs de automação) e a dor da fragilidade e do custo manual, mas não analisa concorrência nem explica por que esse público migraria de soluções já estabelecidas.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê CLI para CI/CD, SDK em Python/C#/Java, dashboard web, API REST/gRPC para Jenkins/GitHub Actions/Azure DevOps, gravador desktop e SDK de plugins, cobrindo bem autoria, execução, integração e análise.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Cita 'perfis de configuração por cliente armazenados como templates reutilizáveis', um gravador de ações e uma estratégia de seletores híbrida, mas a autoria continua majoritariamente em código/DSL e não detalha o que os perfis configuram nem como um cliente os ajusta sem programar.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa a execução em workers isolados (VMs descartáveis ou containers com Xvfb) atrás de filas RabbitMQ/SQS, e trata em background o diff visual, a transcodificação de vídeo e a indexação, o que desacopla bem o trabalho pesado do plano de controle; não aborda, porém, a restrição de hardware Apple para macOS.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha o custo base (~$205/mês) e o custo unitário (~$0.0065/execução), mas o valor de $0.10/h para VM Windows ignora o licenciamento, os workers macOS (que exigem hardware Apple dedicado, com cobrança mínima de 24h na AWS) ficam fora da conta, e não há mecanismos de controle como limites de retenção por custo ou desligamento automático de VMs ociosas.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Os tiers Free/Pro/Team/Enterprise têm limites coerentes de execuções, paralelismo e retenção, mas as métricas são inconsistentes: um LTV de $1.800 com 18 meses no plano Team de $199 contradiz os ~$3.582 implícitos, e cobrar o Pro 'por usuário' com cota de execuções mistura duas unidades de cobrança.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A interface comum IUIDriver, o SPI de plugins para toolkits (Electron, Qt, Swing), o contrato TestCase em JSON Schema, o versionamento semântico dos drivers e o CI que valida novas versões de SO permitem evoluir cada parte sem reescrever o core.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "O fluxo Runner→UI Driver→Asserção→Evidências→Relatório se alinha às camadas, às entidades de dados e à stack, e as estratégias de falha reforçam o modelo de workers independentes; os pontos fracos são a sobreposição de Redis, RabbitMQ/SQS e Elasticsearch sem papel claramente distinto e a desconexão entre os custos de macOS e o modelo de preços.",
+      "nota": 8
+    }
+  }
+}

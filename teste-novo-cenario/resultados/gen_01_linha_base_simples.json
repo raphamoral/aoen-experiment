@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "tipo": "jogo digital",
+  "ideia": "Simulador de fazenda medieval onde o jogador gerencia colheitas, clima e comércio local",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:41:09+00:00",
+  "resposta": {
+    "o_que_construir": "Um jogo simulador de fazenda medieval (single-player, com modo opcional online) onde o jogador planta e colhe culturas, gerencia recursos, lida com eventos climáticos dinâmicos que afetam produtividade, e negocia preços de produtos em um mercado local simulado com oferta/demanda e NPCs comerciantes.",
+    "como_comecar": "Prototipar o core loop (plantar -> esperar -> colher -> vender) em um motor de jogo com uma grade de terreno simples, sem arte final, para validar a diversão da mecânica antes de investir em clima, economia e progressão.",
+    "tecnologias": "Motor de jogo (Unity com C# ou Godot com GDScript/C#) para cliente desktop/mobile; backend leve (Node.js/TypeScript ou Go) apenas se houver sincronização de nuvem ou multiplayer assíncrono; sistema de regras de clima e economia implementado como módulos de simulação determinísticos no próprio cliente.",
+    "banco_dados": "Save local em arquivo (JSON ou SQLite) para progresso do jogador; se houver conta na nuvem, usar banco gerenciado (PostgreSQL) para perfis, saves sincronizados e leaderboard/eventos de mercado compartilhados.",
+    "interfaces": [
+      "Cliente de jogo (PC via Steam)",
+      "Cliente mobile (iOS/Android)",
+      "Painel web administrativo (eventos sazonais, balanceamento de economia)",
+      "API backend (sync de save, mercado compartilhado, se aplicável)"
+    ],
+    "usuarios": "Jogadores casuais e fãs de simuladores de fazenda (estilo Stardew Valley/Harvest Moon), interessados em ambientação medieval, gestão de recursos e economia.",
+    "escalabilidade": "Para jogo single-player, escala é majoritariamente local (performance do motor, não infraestrutura). Se houver mercado compartilhado/multiplayer, usar backend stateless atrás de load balancer, cache (Redis) para preços de mercado em tempo real, e filas para eventos climáticos globais sincronizados entre jogadores.",
+    "custos": "Custos principais: licenças de engine (gratuitas até certo faturamento), taxas de publicação nas lojas (Steam, App Store, Google Play), hospedagem de backend/banco se houver online (baixo custo inicial com serviços gerenciados), armazenamento de assets e CDN para updates, e marketing/aquisição de usuários.",
+    "monetizacao": "Compra única (premium) do jogo base; DLCs temáticos (novas estações, regiões, culturas); cosméticos opcionais (skins de fazenda/personagem) sem afetar gameplay (evitar pay-to-win); possível versão mobile free-to-play com anúncios opcionais e compras cosméticas.",
+    "stack_sugerida": "Godot (GDScript/C#) ou Unity (C#) para o cliente; SQLite para save local; Node.js/TypeScript + PostgreSQL + Redis para backend opcional de sincronização/mercado compartilhado; CI/CD via GitHub Actions para build multiplataforma."
+  }
+}

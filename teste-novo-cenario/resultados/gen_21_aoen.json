@@ -1,0 +1,42 @@
+{
+  "id": 21,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema embarcado de semáforo urbano que ajusta tempos conforme fluxo de veículos",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:29:32+00:00",
+  "resposta": {
+    "fase1_core": "Motor de otimização de tempo de semáforo em tempo real: algoritmo que recebe dados de fluxo veicular (sensores, câmeras, loops indutivos) e calcula dinamicamente os tempos de abertura/fechamento de cada fase do cruzamento para minimizar espera e congestionamento. O core é o algoritmo de decisão + a camada de ingestão/normalização de dados de sensoriamento, não o hardware físico do semáforo.",
+    "fase1_mercado": "Prefeituras e órgãos de mobilidade urbana (DOT/CET), concessionárias de infraestrutura viária e integradoras de 'smart city'. Mercado-alvo inicial: municípios de médio porte com cruzamentos críticos (alto volume, sem verba para retrofit completo), expandindo para grandes capitais e rodovias concedidas.",
+    "fase1_extensivel": "Sim. O core é desenhado como um serviço de decisão que consome uma interface abstrata de 'sinal de fluxo' (veículos/minuto por via, padronizado), independente do fornecedor de sensor (câmera de terceiros, loop indutivo, radar, LIDAR). Um adaptador de sensor traduz o dado bruto do fabricante para esse contrato. Isso permite trocar fornecedor de hardware de sensoriamento sem alterar o algoritmo de decisão nem o controlador do semáforo.",
+    "fase2_interfaces": [
+      "Controlador embarcado no semáforo (dispositivo de borda, conectividade intermitente)",
+      "Dashboard web para operadores de trânsito municipal (monitoramento e override manual)",
+      "App mobile para técnicos de manutenção em campo",
+      "API/integração com sistemas de gestão de tráfego já existentes (ex: SCOOT, SCATS, plataformas de smart city)",
+      "Painel público/VMS (placas de mensagem variável) para informar motoristas"
+    ],
+    "fase2_justificativa_mercado": "O controlador embarcado é a porta de venda do hardware/firmware (receita de instalação). O dashboard abre o mercado de contratos de monitoramento recorrente com prefeituras (receita SaaS B2G). O app de campo abre o mercado de serviços de manutenção terceirizada. A API abre o mercado de integração com players maiores de smart city (parcerias/licenciamento). O painel público agrega valor percebido para licitações públicas, facilitando vendas governamentais.",
+    "fase2_service_layer": "Toda interface consome um Service Layer único (ex: TrafficOptimizationService) exposto via API interna (gRPC/REST), que encapsula regras de negócio: cálculo de tempo de fase, histórico de fluxo, alertas de anomalia. O controlador embarcado chama esse serviço localmente via cache/edge; dashboard, app e API pública chamam a mesma camada remotamente. Nenhuma interface implementa lógica de decisão própria — apenas renderização e captura de input.",
+    "fase3_fluxo_fixo": "Fluxo fixo: ingestão de dados de sensor → normalização → cálculo de densidade por via → aplicação do algoritmo de otimização (respeitando mínimos/máximos de segurança) → emissão de comando de tempo de fase → log/auditoria → feedback loop de ajuste.",
+    "fase3_parametros_configuraveis": [
+      "Tempo mínimo e máximo de verde/amarelo/vermelho por via (regra de segurança local)",
+      "Número de fases do cruzamento (3, 4, com conversão à esquerda, etc.)",
+      "Prioridades especiais (ônibus/BRT, pedestres, ambulâncias, escolas)",
+      "Horários de pico configuráveis por região/cidade",
+      "Tipo e endpoint do sensor (câmera X, loop indutivo Y, radar Z)",
+      "Limite de latência tolerável antes de cair em modo fixo (fallback)",
+      "Regras locais de legislação de trânsito (ex: tempo mínimo legal de pedestre)"
+    ],
+    "fase3_novo_cliente": "Onboarding de novo cruzamento/cidade = cadastro de um arquivo de configuração (JSON/YAML) com os parâmetros acima + registro do adaptador de sensor já existente na plataforma. Nenhuma lógica nova é escrita; o motor genérico absorve o novo contexto. Apenas se o cliente usar um sensor de fabricante não suportado é necessário desenvolver um novo adaptador (isolado, não altera o core).",
+    "fase4_core_isolado": "O algoritmo de otimização roda como worker assíncrono separado do controlador embarcado (que só executa comandos e tem lógica de fallback local). Comunicação via fila de mensagens (ex: MQTT para edge devices com conectividade instável, ou Kafka/SQS no backend central) entre sensores → fila de ingestão → worker de otimização → fila de comandos → controlador. Isso garante que o controlador físico continue operando em modo seguro (timing fixo pré-configurado) mesmo se o worker de otimização cair.",
+    "fase4_custo_infra_estimado": "Servidor de processamento (workers de otimização, auto-scaling): $120/mês. Banco de dados (histórico de fluxo, configs) RDS/Postgres: $60/mês. Message broker (MQTT/Kafka gerenciado): $80/mês. Armazenamento de logs/telemetria (S3): $25/mês. CDN para dashboard/assets: $10/mês. Monitoramento/observabilidade: $20/mês. Total estimado: ~$315/mês para uma base inicial de até ~50 cruzamentos.",
+    "fase4_custo_por_cliente": "Por cruzamento/mês: processamento do worker de otimização (~1 ciclo a cada 5s, 24/7) = $0.08 (CPU/GPU compartilhado) + armazenamento de telemetria (~2GB/mês) = $0.05 + banda de comunicação com broker = $0.02 + custo proporcional de banco (consultas de histórico) = $0.03. Total ≈ $0.18/cruzamento/dia → ~$5.40/cruzamento/mês em infraestrutura pura (sem contar hardware físico do semáforo, que é CAPEX do cliente).",
+    "fase4_margem_por_cliente": "Receita estimada por cruzamento (plano municipal): $80/mês (licença de software + monitoramento). Custo de infra por cruzamento: ~$5.40/mês. Margem bruta: ~$74.60/mês por cruzamento (93%). Sustentável mesmo em escala baixa, pois o core é genérico e o custo marginal por cruzamento adicional é baixo — a margem cresce com volume por diluição dos custos fixos de plataforma.",
+    "fase4_continuidade": "O controlador embarcado opera com um ciclo de timing fixo pré-configurado (modo seguro) sempre que perde conexão com o worker central ou não recebe resposta dentro do timeout definido. A falha do core de otimização degrada a experiência (volta ao timing padrão), mas nunca interrompe o funcionamento do semáforo — segurança viária nunca depende da disponibilidade do algoritmo adaptativo.",
+    "fase4_manutencao": "Como o worker de otimização é um serviço isolado atrás da fila de mensagens, é possível fazer deploy de nova versão do algoritmo (ex: trocar heurística por modelo de ML) com rolling update, sem tocar no firmware do controlador embarcado nem interromper o fluxo de semáforos — o contrato de mensagens (fila de comandos) permanece estável.",
+    "monetizacao": "Modelo SaaS B2G por cruzamento monitorado, com tiers: (1) Básico — $40/cruzamento/mês: otimização padrão + dashboard; (2) Avançado — $80/cruzamento/mês: prioridade para transporte público/emergência + relatórios analíticos; (3) Enterprise — $150/cruzamento/mês: SLA dedicado, integração com sistemas legados (SCOOT/SCATS) e suporte 24/7. CAC estimado alto (ciclo de venda governamental longo, ~6-12 meses, CAC ~$3.000-5.000 por contrato municipal), mas LTV alto devido à baixa rotatividade de contratos públicos (contratos plurianuais, LTV estimado em $15.000-50.000 por município dependendo do número de cruzamentos). MRR cresce por expansão dentro do mesmo cliente (mais cruzamentos no mesmo município) mais do que por aquisição de novos clientes.",
+    "stack_sugerida": "Edge/controlador: firmware em C/C++ ou Rust rodando em microcontrolador (ex: ARM Cortex) com fallback local; comunicação via MQTT. Backend de otimização: Python (serviço de decisão, possivelmente com modelos de otimização/ML) ou Go para workers de alta concorrência, orquestrados em Kubernetes com auto-scaling. Fila de mensagens: MQTT broker (ex: EMQX) para edge + Kafka/SQS para pipeline central. Banco: PostgreSQL (configs/histórico) + TimescaleDB (série temporal de fluxo). Dashboard: React/Next.js. API pública: REST/GraphQL com gRPC interno entre serviços. Observabilidade: Prometheus/Grafana."
+  }
+}

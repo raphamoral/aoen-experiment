@@ -1,0 +1,47 @@
+{
+  "id": 7,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Software de modelagem 3D para marceneiros projetarem móveis sob medida com cortes precisos",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:11+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o 'motor de modelagem paramétrica + otimizador de corte (nesting engine)', que transforma o 3D em peças reais com aproveitamento de chapa. É um diferenciador claro e ligado ao valor econômico, mas não explica o que o torna superior a soluções já existentes no mercado de marcenaria.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define bem o público ('marceneiros autônomos e pequenas marcenarias... com conexão intermitente') e a dor ('erros de medida/corte, desperdício de material e tempo gasto em cálculos manuais'). Faltam análise de concorrência e tamanho de mercado.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Lista UI desktop, API REST/GraphQL, painel admin, exportações PDF/DXF/G-code e uma 'possível API pública para ERPs'. Porém não prevê visualização web ou mobile para o cliente final aprovar o projeto, nem interface para o chão de fábrica.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê 'tabelas de configuração por tenant (multi-tenant com overrides)', catálogo 'atualizável via painel admin sem deploy' e templates customizáveis por marcenaria. Por outro lado, os 'plugins de exportação específicos por máquina' ainda exigem código, e as regras de marcenaria (folgas, ferragens) não são explicitamente configuráveis pelo cliente.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa o editor interativo ('resposta <100ms') do nesting pesado, que roda 'de forma assíncrona em workers de backend (fila de jobs)' com timeout e fallback. Isso, porém, conflita com o uso offline-first, já que sem conexão o marceneiro não consegue otimizar o corte.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura (~$227/mês para ~500 usuários) e o custo unitário (≈$0.004/projeto), com autoscaling por tamanho de fila e cache de catálogo. Faltam mecanismos explícitos de controle, como limites de jobs no plano Free, quotas de storage ou custos de suporte e desenvolvimento.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Propõe planos Free/Pro ($39)/Studio ($89) com diferenciação clara por exportação CNC e multiusuário, mas a métrica 'LTV/CAC ~17x' parece otimista: usa receita bruta, assume 18 meses sem justificar churn e supõe um CAC de ~$40 sem embasamento.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Prevê 'exportadores CNC como plugins isolados', 'motor de nesting versionado e testado com casos de regressão', testes de snapshot de geometria e catálogo como dados. Esses pontos favorecem evoluir a arquitetura sem reescrevê-la.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões em geral se reforçam (núcleo → workers isolados → baixo custo unitário → SaaS), mas há tensões. O item 13 diz que o processamento pesado é 'majoritariamente local', enquanto o nesting roda no backend, o que contradiz o 'local-first' para usuários com internet intermitente. Além disso, a escolha entre Electron e C++/Qt fica em aberto.",
+      "nota": 6
+    }
+  }
+}

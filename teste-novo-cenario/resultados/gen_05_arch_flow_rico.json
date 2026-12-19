@@ -1,0 +1,89 @@
+{
+  "id": 5,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Editor de partituras musicais para compositores transcreverem e imprimirem peças orquestrais completas",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:41:13+00:00",
+  "resposta": {
+    "value_chain": "Compositor/arranjador precisa transcrever peça orquestral → necessita de notação musical precisa (pautas, claves, compassos, articulações) → precisa organizar múltiplos instrumentos em partitura completa (score) → precisa gerar partes individuais por instrumento (parts extraction) → precisa reproduzir áudio para validar (playback/MIDI) → precisa diagramar e imprimir em formato profissional (engraving/layout) → precisa compartilhar/exportar (PDF, MusicXML, MIDI) → precisa colaborar com outros músicos/editoras.",
+    "wardley_map": {
+      "genese": [
+        "Reconhecimento de notação manuscrita via IA/ML",
+        "Assistente de orquestração/arranjo com IA generativa"
+      ],
+      "sob_medida": [
+        "Motor de engraving (regras de gravura musical: espaçamento, colisões, beaming)",
+        "Motor de layout de partitura completa vs. partes extraídas",
+        "Editor de notação em tempo real (canvas/vetorial)"
+      ],
+      "produto": [
+        "Playback/síntese de áudio orquestral (sample libraries)",
+        "Exportação MusicXML/MIDI",
+        "Geração de PDF para impressão",
+        "Colaboração em tempo real"
+      ],
+      "commodity": [
+        "Autenticação de usuários",
+        "Armazenamento de arquivos (object storage)",
+        "Billing/pagamentos",
+        "CDN/hospedagem",
+        "Banco de dados relacional"
+      ]
+    },
+    "build_buy_decisions": {
+      "construir": "Motor de engraving e editor de notação — é o diferencial competitivo e exige regras musicais complexas (ex: regras de Gould) não disponíveis prontas no mercado com qualidade profissional.",
+      "comprar": "Biblioteca de samples de áudio orquestral (ex: licenciamento de sample packs) e engine de síntese MIDI (ex: integração com soundfonts comerciais), pois desenvolver qualidade de áudio orquestral do zero é caro e não é diferencial central.",
+      "commodity": "Auth (Auth0/Clerk), storage (S3/R2), pagamentos (Stripe), hospedagem/CDN (Cloudflare) — infraestrutura padrão sem valor competitivo em construir."
+    },
+    "core_domain": "Motor de Engraving e Transcrição Musical — a precisão da notação, o layout automático seguindo convenções de gravura musical (espaçamento de compassos, resolução de colisões entre vozes, geração automática de partes a partir da partitura completa) é o que diferencia o produto de editores genéricos e justifica investimento próprio e contínuo.",
+    "bounded_contexts": {
+      "Notacao_Musical": "Linguagem: nota, pauta, clave, compasso, articulação, armadura de clave, ligadura, voz. Responsável pelo modelo de dados musical e regras de notação.",
+      "Engraving_Layout": "Linguagem: página, sistema, espaçamento, colisão, quebra de página, justificação. Responsável por transformar o modelo musical em layout visual/impressão.",
+      "Extracao_de_Partes": "Linguagem: parte instrumental, transposição, cue notes, divisi. Responsável por derivar partes individuais a partir da partitura completa.",
+      "Playback_Audio": "Linguagem: sample, instrumento virtual, dinâmica, tempo, expressão MIDI. Responsável pela reprodução sonora.",
+      "Colaboracao": "Linguagem: sessão, versão, comentário, permissão de edição. Responsável por edição simultânea e versionamento.",
+      "Biblioteca_Projetos": "Linguagem: obra, movimento, metadado, catálogo. Responsável por organização e gestão de partituras do usuário.",
+      "Identidade_e_Cobranca": "Linguagem: conta, assinatura, plano, licença. Contexto de suporte (genérico/commodity)."
+    },
+    "context_mapping": {
+      "Notacao_Musical_para_Engraving_Layout": "Cliente-Fornecedor — Engraving consome o modelo de Notação Musical como fonte da verdade; mudanças no modelo impactam diretamente o layout.",
+      "Notacao_Musical_para_Extracao_de_Partes": "Cliente-Fornecedor — Extração de Partes depende do modelo de Notação Musical para derivar partes, com camada anticorrupção para tradução (ex: transposição automática).",
+      "Engraving_Layout_e_Playback_Audio": "Parceria — evoluem em paralelo pois ambos interpretam a mesma representação musical para propósitos diferentes (visual vs. sonoro), exigindo sincronização de modelo.",
+      "Colaboracao_com_Notacao_Musical": "Camada Anticorrupção — Colaboração opera sobre eventos de edição (CRDT/OT) sem acoplar seu modelo interno à estrutura musical completa.",
+      "Identidade_e_Cobranca": "Cliente-Fornecedor Conformista — demais contextos consomem identidade/billing como serviço externo padronizado, sem negociação de modelo."
+    },
+    "team_topologies": {
+      "fluxo_Notacao_e_Engraving": "Time de fluxo dono do domínio central (notação + engraving), entrega incremental de recursos de edição e impressão.",
+      "fluxo_Colaboracao": "Time de fluxo dedicado a edição colaborativa e versionamento, stream de valor independente.",
+      "subsistema_complicado_Audio": "Time de subsistema complicado para o motor de playback/síntese (expertise especializada em áudio/DSP e integração de sample libraries).",
+      "plataforma": "Time de plataforma provendo storage, auth, billing, observabilidade e pipelines de deploy como self-service para os times de fluxo.",
+      "habilitacao": "Time de habilitação (enabling) para acelerar adoção de boas práticas em renderização gráfica/canvas performático e acessibilidade, apoiando temporariamente os times de fluxo."
+    },
+    "cognitive_load": "Cada bounded context mapeia para no máximo um time de fluxo, evitando que um mesmo time precise entender simultaneamente regras de gravura musical E síntese de áudio. O domínio de áudio é isolado como subsistema complicado justamente para blindar os times de fluxo da complexidade de DSP/sample libraries. A plataforma absorve preocupações transversais (auth, storage, billing) via APIs self-service, removendo essa carga dos times de domínio.",
+    "interaction_modes": {
+      "Notacao_Engraving_com_Plataforma": "X-as-a-Service — consumo de storage, auth e billing como serviços prontos via API/SDK.",
+      "Notacao_Engraving_com_Audio": "Colaboração — nas fases de definição do modelo de dados musical compartilhado, exigindo sincronização pontual entre times.",
+      "Habilitacao_com_times_de_fluxo": "Facilitação — time de habilitação trabalha temporariamente lado a lado para transferir conhecimento de renderização gráfica de alta performance, depois se retira."
+    },
+    "flow_optimization": "O fluxo é otimizado isolando o motor de engraving (complexo e de evolução lenta) do restante, permitindo que times de fluxo entreguem recursos de UI/edição sem esperar mudanças no core. O principal gargalo está na dependência Cliente-Fornecedor entre Notação Musical e Engraving: qualquer mudança no modelo de dados musical exige coordenação e pode travar entregas de ambos os times; mitigado com contratos de API versionados e testes de contrato.",
+    "independent_streams": "Colaboração e Playback de Áudio são desacoplados do core via eventos assíncronos e camadas anticorrupção, permitindo que evoluam e façam deploy independentemente. A Biblioteca de Projetos e Identidade/Cobrança são contextos de suporte consumidos como serviços, sem bloquear releases do domínio central.",
+    "interfaces": [
+      "API de Modelo Musical (CRUD de partitura em formato interno)",
+      "Exportação MusicXML",
+      "Exportação/Importação MIDI",
+      "Geração de PDF para impressão",
+      "WebSocket/CRDT para edição colaborativa em tempo real",
+      "API de Extração de Partes (score → parts)",
+      "SDK de Playback (áudio/soundfont)",
+      "API de Autenticação (OAuth/SSO)",
+      "API de Billing (Stripe webhooks)"
+    ],
+    "escalabilidade": "Arquitetura modular por bounded context permite escalar horizontalmente serviços de alta demanda (ex: renderização de PDF e playback de áudio) independentemente da edição em tempo real. Edição colaborativa usa CRDT com sharding por documento/sessão. Armazenamento de partituras em object storage com cache CDN para PDFs gerados. Renderização de engraving pode ser offloaded para workers assíncronos/serverless sob picos de impressão em lote.",
+    "custo_infra_estimado": "Servidor de aplicação (containers/K8s ou serverless): $150-400/mês conforme tráfego; Banco de dados (Postgres gerenciado, ex: RDS/Supabase): $50-150/mês; Object Storage (S3/R2 para partituras e PDFs): $20-60/mês; CDN (Cloudflare): $0-20/mês (plano básico); Workers de renderização (engraving/PDF) serverless: $30-100/mês; Licenciamento de sample library de áudio: $200-1000/mês (custo fixo, não por uso). Total estimado inicial: ~$450-1700/mês.",
+    "custo_por_cliente": "Renderização de PDF/engraving: ~$0.002 (CPU serverless) por exportação; Storage de uma partitura média (MusicXML + PDFs): ~$0.001/mês (poucos KB-MB); Playback de áudio (streaming de samples): ~$0.01 por sessão de reprodução (CPU + bandwidth); Colaboração em tempo real: ~$0.005/hora de sessão ativa (WebSocket + CRDT sync). Cliente médio com 10 exportações e 20 reproduções/mês: 10×$0.002 + 20×$0.01 = $0.22/mês em custo variável direto.",
+    "monetizacao": "Modelo freemium SaaS: Plano Free (até 2 partituras, exportação com marca d'água, sem extração de partes) — $0; Plano Composer ($15/mês ou $150/ano) — partituras ilimitadas, extração de partes, exportação sem marca d'água; Plano Studio ($35/mês) — colaboração em tempo real, biblioteca de samples premium, suporte a orquestras grandes (>20 instrumentos); Plano Educacional/Institucional — licenciamento por assento ($8/aluno/ano) para conservatórios. Métricas-alvo: CAC estimado $40-60 (marketing de nicho via comunidades musicais), LTV médio $300-500 (retenção alta, produto profissional de uso contínuo), MRR projetado crescendo com conversão free-to-paid de 3-5%.",
+    "stack_sugerida": "Frontend: TypeScript + React/Canvas (ou WebGL via Pixi.js) para renderização de notação de alta performance, com biblioteca própria de engraving (inspirada em VexFlow/Verovio como ponto de partida, evoluída internamente); Backend: Node.js/TypeScript ou Go para APIs de domínio, com serviços separados por bounded context; Colaboração: CRDT (Yjs ou Automerge) sobre WebSocket; Banco de dados: PostgreSQL para metadados/projetos, armazenamento de documentos musicais em formato MusicXML/JSON versionado; Object Storage: S3 ou Cloudflare R2 para PDFs e arquivos exportados; Áudio: Web Audio API no cliente + soundfonts licenciados; Infraestrutura: Docker/Kubernetes ou plataforma serverless (Fly.io/Render) com CDN Cloudflare; Autenticação e Billing: Clerk/Auth0 + Stripe."
+  }
+}

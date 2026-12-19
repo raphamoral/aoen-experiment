@@ -1,0 +1,75 @@
+{
+  "id": 11,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Guia de primeiros socorros ilustrado para uso em trilhas e áreas sem sinal",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:31:18+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do usuário (pessoa ferida ou em risco em trilha/área remota sem sinal de celular) -> precisa de orientação de primeiros socorros confiável offline -> app mobile com conteúdo ilustrado pré-carregado -> motor de busca/navegação por sintoma -> conteúdo médico validado -> atualização de conteúdo quando há conexão -> feedback de uso para melhoria do conteúdo",
+    "wardley_map": {
+      "necessidade_usuario": "commodity (necessidade básica e bem entendida de segurança em trilha)",
+      "conteudo_medico_ilustrado": "sob medida (core, precisa ser criado e validado especificamente)",
+      "motor_busca_offline": "produto (bibliotecas de busca local existem, mas integração é sob medida)",
+      "armazenamento_offline_sync": "produto (SQLite, IndexedDB, Realm são maduros)",
+      "app_shell_mobile": "produto (frameworks como React Native/Flutter são maduros)",
+      "validacao_medica_curadoria": "sob medida (gênese-para-produto, exige parceria com especialistas)",
+      "ilustracoes_graficas": "sob medida (ativo diferenciador, não pode ser commodity)",
+      "cdn_distribuicao_app": "commodity (app stores, CDNs padrão)",
+      "analytics_telemetria": "commodity (ferramentas prontas)",
+      "autenticacao_usuario": "commodity (se houver, usar provedores prontos)",
+      "geolocalizacao_offline": "produto (mapas offline como Mapbox/OSM já maduros)"
+    },
+    "build_buy_decisions": {
+      "construir": "Conteúdo médico ilustrado e curadoria (core domain), motor de busca por sintoma/triagem offline adaptado ao caso de uso, estrutura de atualização incremental de conteúdo",
+      "comprar": "Framework mobile (Flutter/React Native), banco local embarcado (SQLite/Realm), serviço de CDN e distribuição (App Store/Play Store), ferramenta de analytics (Firebase/Amplitude)",
+      "commodity": "Autenticação (se necessária), push notifications, crash reporting, mapas offline base (OSM/Mapbox), infraestrutura de hosting do backend de atualização de conteúdo",
+      "razao": "Investir sob medida apenas onde está o diferencial de valor (conteúdo médico confiável e ilustrado, UX offline-first); tudo que é problema resolvido genericamente no mercado deve ser comprado/usado como commodity para acelerar entrega"
+    },
+    "core_domain": "Curadoria, estruturação e apresentação de conteúdo de primeiros socorros validado medicamente e ilustrado para consumo rápido sob estresse e sem conectividade — é o que justifica a existência do produto e exige investimento contínuo sob medida",
+    "bounded_contexts": {
+      "conteudo_medico": "Linguagem ubíqua: protocolo, sintoma, procedimento, contraindicação, nível de gravidade, passo-a-passo, revisão clínica",
+      "experiencia_offline": "Linguagem ubíqua: pacote de conteúdo, versão offline, sincronização, cache, download incremental, integridade de dados",
+      "busca_e_triagem": "Linguagem ubíqua: sintoma, categoria de emergência, árvore de decisão, resultado de busca, sugestão de procedimento",
+      "distribuicao_e_atualizacao": "Linguagem ubíqua: release, changelog de conteúdo, versão mínima compatível, rollout",
+      "feedback_e_qualidade": "Linguagem ubíqua: avaliação de utilidade, relato de erro de conteúdo, métrica de uso em campo"
+    },
+    "context_mapping": {
+      "conteudo_medico_para_busca_triagem": "Cliente-fornecedor: busca/triagem consome o modelo de dados do conteúdo médico, mas não pode alterá-lo",
+      "conteudo_medico_para_experiencia_offline": "Parceria: ambos evoluem juntos para garantir que o formato do conteúdo seja empacotável offline",
+      "validacao_clinica_externa_para_conteudo_medico": "Camada anticorrupção: especialistas médicos parceiros fornecem revisão em formato próprio, traduzido para o modelo interno do domínio",
+      "distribuicao_atualizacao_para_experiencia_offline": "Cliente-fornecedor: distribuição fornece pacotes versionados que a experiência offline consome",
+      "feedback_qualidade_para_conteudo_medico": "Parceria: feedback de campo influencia diretamente revisões de conteúdo"
+    },
+    "team_topologies": {
+      "time_de_fluxo_conteudo": "Dono do domínio core: curadoria médica, ilustrações, estrutura de protocolos",
+      "time_de_fluxo_app_experiencia": "Dono da experiência offline-first, busca/triagem e UX em campo",
+      "time_de_plataforma": "Fornece infraestrutura de empacotamento/sync offline, pipeline de build mobile, CDN de distribuição como self-service",
+      "time_subsistema_complicado": "Validação clínica e compliance regulatório (ex.: certificação médica, revisão legal de conteúdo de saúde)",
+      "time_de_habilitacao": "Apoia os times de fluxo com práticas de offline-first, acessibilidade e design de ilustração médica, atuando temporariamente"
+    },
+    "cognitive_load": "Cada time de fluxo foca em um único bounded context (conteúdo ou experiência/app), delegando complexidade de sync offline e distribuição ao time de plataforma via self-service, e complexidade clínica/regulatória ao subsistema complicado, evitando que times de produto precisem dominar medicina legal ou infraestrutura de sincronização",
+    "interaction_modes": {
+      "fluxo_conteudo_com_subsistema_complicado": "X-as-a-Service: subsistema complicado oferece validação clínica como serviço consultivo sob demanda",
+      "fluxo_app_com_plataforma": "X-as-a-Service: plataforma oferece APIs de empacotamento offline e sync prontas para consumo",
+      "fluxo_conteudo_com_fluxo_app": "Colaboração: alinhamento constante sobre formato de dados e UX durante releases",
+      "habilitacao_com_times_de_fluxo": "Facilitação: time de habilitação ensina práticas e sai após times internalizarem"
+    },
+    "flow_optimization": "O fluxo de valor é otimizado isolando a curadoria de conteúdo médico do ciclo de release do app, permitindo publicar atualizações de conteúdo sem depender de deploy de app store; o gargalo principal está na validação clínica (subsistema complicado), que é mitigado com SLAs de revisão e um pipeline assíncrono de aprovação de conteúdo",
+    "independent_streams": "O fluxo de conteúdo médico publica pacotes versionados independentemente do ciclo de desenvolvimento do app; o fluxo de experiência/app consome esses pacotes via contrato de versão estável, permitindo que cada stream evolua e entregue valor sem bloquear o outro",
+    "interfaces": [
+      "API de distribuição de pacotes de conteúdo versionados (para sync offline)",
+      "API de busca/triagem por sintoma (consumida pela camada de UI)",
+      "Formato de dados estruturado de protocolo médico (schema de conteúdo)",
+      "Pipeline de submissão e aprovação de revisão clínica",
+      "API de telemetria/feedback de uso em campo",
+      "Mecanismo de atualização incremental de pacotes offline (delta updates)"
+    ],
+    "escalabilidade": "Como o app é offline-first, o crescimento de usuários impacta principalmente o backend de distribuição de conteúdo e analytics, não o uso em campo; escalar significa servir mais downloads/atualizações via CDN (que escala horizontalmente por natureza) e aumentar capacidade do pipeline de curadoria clínica, não da infraestrutura de runtime do app",
+    "custo_infra_estimado": "Backend de conteúdo (API + banco gerenciado): $40/mês; CDN para distribuição de pacotes de conteúdo e assets ilustrados: $25/mês; Storage de ilustrações e pacotes versionados (S3 ou equivalente): $15/mês; Analytics/crash reporting (Firebase free tier ou pago): $20/mês; Hosting de pipeline de aprovação de conteúdo (CMS headless): $25/mês; Total estimado: ~$125/mês para até dezenas de milhares de usuários ativos, pois a maior parte do uso é offline no dispositivo",
+    "custo_por_cliente": "Download inicial do pacote de conteúdo (~50MB) = $0.004 (CDN, $0.08/GB) + atualizações incrementais mensais (~5MB) = $0.0004 + chamadas de analytics/telemetria (desprezível, batched) = $0.0005; custo total por cliente ativo = aproximadamente $0.005/mês, já que a maior parte da operação (busca, exibição de conteúdo) ocorre localmente no dispositivo sem custo de servidor",
+    "monetizacao": "Modelo freemium: tier gratuito com conteúdo básico de primeiros socorros offline; tier premium ($2,99 pagamento único ou $0,99/mês) com conteúdo expandido (trilhas específicas, picadas de animais regionais, protocolos avançados), atualizações prioritárias e modo família (múltiplos perfis); parcerias B2B com ONGs de trilha, guias e empresas de turismo de aventura (licenciamento em lote, ex.: $500/ano para 100 licenças); estimativa de CAC baixo via distribuição orgânica em comunidades de trilha e SEO de app store; LTV estimado em $3-5 considerando pagamento único predominante com baixa recorrência, compensado por volume e baixo custo operacional",
+    "stack_sugerida": "Mobile: Flutter (cross-platform, bom suporte offline-first e performance de UI ilustrada) com SQLite/Drift para armazenamento local; Backend de conteúdo: Node.js ou Go com PostgreSQL para versionamento de pacotes; CMS headless (Strapi ou Sanity) para curadoria e aprovação de conteúdo médico; CDN: Cloudflare ou AWS CloudFront para distribuição de pacotes e assets; Storage: S3 ou equivalente para ilustrações e pacotes versionados; Analytics: Firebase Analytics + Crashlytics; Mapas offline (se incluído): Mapbox SDK com cache offline"
+  }
+}

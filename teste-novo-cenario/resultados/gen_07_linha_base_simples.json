@@ -1,0 +1,26 @@
+{
+  "id": 7,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Software de modelagem 3D para marceneiros projetarem móveis sob medida com cortes precisos",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:39:15+00:00",
+  "resposta": {
+    "o_que_construir": "Um software de modelagem 3D paramétrica voltado para marceneiros, permitindo projetar móveis sob medida com peças, encaixes e cortes precisos, gerar listas de corte (otimização de chapas), visualizar em 3D/realidade aumentada e exportar plantas técnicas e arquivos para CNC (CNC/CAM).",
+    "como_comecar": "Começar com um MVP focado em um fluxo único: biblioteca de materiais/chapas padrão, criação de módulos básicos (armários, gavetas, prateleiras) via formas paramétricas, cálculo automático de lista de corte otimizada e exportação em PDF/DXF. Validar com marceneiros reais antes de expandir para render 3D avançado, AR e integração com máquinas CNC.",
+    "tecnologias": "Motor 3D (Three.js/WebGL ou Unity para desktop), geometria paramétrica (bibliotecas CAD como OpenCascade ou CGAL), algoritmos de otimização de corte (bin packing/nesting), backend em Node.js ou Python (FastAPI), autenticação e sync em nuvem.",
+    "banco_dados": "PostgreSQL para dados estruturados (projetos, usuários, materiais, orçamentos) com extensão JSONB para armazenar metadados paramétricos das peças; armazenamento de arquivos binários (modelos 3D, DXF, PDF) em object storage (S3 ou equivalente); cache com Redis para sessões e cálculos de otimização.",
+    "interfaces": [
+      "Aplicativo desktop (Windows/Mac) para modelagem 3D completa",
+      "Aplicativo web para visualização, orçamentos e catálogo de projetos",
+      "App mobile para visualização em AR no ambiente do cliente e medições em campo",
+      "Painel de administração/exportação para integração com máquinas CNC e fornecedores de chapas"
+    ],
+    "usuarios": "Marceneiros autônomos e pequenas marcenarias, fabricantes de móveis planejados, arquitetos/designers de interiores que especificam móveis sob medida, e lojas de materiais que oferecem orçamento integrado.",
+    "escalabilidade": "Separar processamento pesado (renderização 3D e otimização de corte) em workers assíncronos escaláveis horizontalmente; usar CDN para assets 3D; particionar dados por tenant (multi-tenancy) para marcenarias maiores; cache agressivo de bibliotecas de materiais compartilhadas entre usuários.",
+    "custos": "Armazenamento de modelos 3D e arquivos técnicos (object storage), processamento de renderização/otimização (CPU/GPU sob demanda), licenciamento de bibliotecas CAD (se proprietárias), banda para sincronização de projetos grandes, suporte a exportação multi-formato (DXF, G-code).",
+    "monetizacao": "Modelo de assinatura SaaS em camadas (freemium com limite de projetos, plano profissional com exportação CNC e otimização avançada, plano empresarial com múltiplos usuários), além de marketplace de materiais/ferragens com comissão e parcerias com fabricantes de chapas e fornecedores de hardware.",
+    "stack_sugerida": "Frontend web: React + Three.js/React Three Fiber; Desktop: Electron ou aplicação nativa com motor CAD embutido; Backend: Node.js/FastAPI + PostgreSQL + Redis; Armazenamento: S3-compatível; Infraestrutura: containers em Kubernetes ou serviço gerenciado, filas (RabbitMQ/SQS) para processamento assíncrono de otimização de corte e renderização."
+  }
+}

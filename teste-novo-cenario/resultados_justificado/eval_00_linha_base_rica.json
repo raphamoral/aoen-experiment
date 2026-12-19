@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "tipo": "jogo digital",
+  "ideia": "Quebra-cabeça de lógica espacial onde o jogador dobra estruturas 3D para resolver níveis",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:08:26+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta coloca o 'Fold Engine' (rotação em eixos de dobradiça, detecção de interpenetração e verificação de estado-alvo) como núcleo puro e determinístico reutilizado em jogo, editor e solver, mas não especifica a abordagem geométrica (ex.: espessura de painéis, tolerância numérica, determinismo de ponto flutuante entre plataformas), que é onde estaria o diferencial real.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define público casual/hardcore 10+, mobile e PC/console, sessões curtas e longas, e um nicho educacional em planificação de sólidos, porém não cita concorrentes nem explica por que o jogador escolheria este produto em vez de outros puzzles espaciais.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Lista oito interfaces (UI de jogo com toque/mouse/gamepad, API REST/gRPC, API do Fold Engine, Level Editor, autenticação, SDKs de IAP/Ads, painel de live-ops e Remote Config) com um platform adapter no Client Shell, mas não detalha uma interface voltada ao uso educacional (ex.: modo professor/turma) que o próprio item_02 promete.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê remote config e feature flags para dificuldade, eventos, preços e A/B testing, além de i18n, pricing regional e níveis em JSON versionado criados no editor sem código, embora não haja configuração por instituição/cliente (ex.: escolas) além da segmentação de jogadores.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Move a validação de solvabilidade (busca potencialmente exponencial) e a geração procedural para workers batch server-side com fila (SQS/Cloud Tasks) usando o mesmo Fold Engine, e mantém no cliente apenas a renderização sensível a latência com LOD e culling.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha um custo fixo de ~$140-160/mês por componente e um custo variável de ~$0.0015/MAU (cerca de $75 para 50k MAU), coerente com a arquitetura client-heavy e com a CDN, mas não inclui o custo de compute do solver batch, a variação de custo de egress nem mecanismos explícitos de limite/alerta de gastos.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Combina premium unlock, ads recompensados, IAP e passe de temporada com métricas-alvo, mas as contas não fecham: um LTV de $1.80-3.00 'por usuário pagante' com conversão de 3-5% resulta em ~$0.09-0.15 por install, contra um CAC de $0.50-1.20 por install, o que inviabiliza o payback de 3 meses; além disso, o LTV citado coincide com ARPU × 12, o que sugere uma confusão entre ARPU e ARPPU.",
+      "nota": 5
+    },
+    "evolucao": {
+      "justificativa": "O Fold Engine é versionado semanticamente, tem testes extensos e passa por regressão automatizada contra todos os níveis publicados; o schema é versionado e compartilhado, o CI roda o solver e a arquitetura modular/ECS permite adicionar novos tipos de dobradiça sem reescrever o núcleo.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam bem (engine determinístico → reuso no editor, no solver e no CI → níveis sempre resolvíveis; client-heavy → custo baixo e offline-first), mas há atritos: a ambiguidade entre implementar o engine em C# ou em C++ nativo e mencionar ECS/DOTS para um núcleo que deveria ser independente da UI, o determinismo entre plataformas não tratado e a inconsistência entre o modelo de monetização e o CAC.",
+      "nota": 7
+    }
+  }
+}

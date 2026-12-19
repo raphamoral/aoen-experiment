@@ -1,0 +1,153 @@
+{
+  "n": 30,
+  "medias": {
+    "aoen": [
+      7.733333333333333,
+      0.34599207377166025
+    ],
+    "arch_flow_rico": [
+      6.962962962962963,
+      0.4301665733512094
+    ],
+    "linha_base_rica": [
+      7.7,
+      0.3861700249990255
+    ],
+    "linha_base_simples": [
+      6.559259259259259,
+      0.5478261799924963
+    ]
+  },
+  "comparacoes": {
+    "arch_flow_rico": {
+      "dif": 0.7703703703703704,
+      "ic": [
+        0.5916924193630635,
+        0.9490483213776773
+      ],
+      "vit_emp_der": [
+        27,
+        2,
+        1
+      ]
+    },
+    "linha_base_rica": {
+      "dif": 0.03333333333333333,
+      "ic": [
+        -0.12869543025440602,
+        0.19536209692107268
+      ],
+      "vit_emp_der": [
+        16,
+        2,
+        12
+      ]
+    },
+    "linha_base_simples": {
+      "dif": 1.174074074074074,
+      "ic": [
+        0.9915345310891289,
+        1.3566136170590193
+      ],
+      "vit_emp_der": [
+        30,
+        0,
+        0
+      ]
+    }
+  },
+  "criterios": {
+    "core_diferenciador": {
+      "aoen": 8.2,
+      "arch_flow_rico": 8.533333333333333,
+      "linha_base_rica": 7.633333333333334,
+      "linha_base_simples": 6.1
+    },
+    "visao_mercado": {
+      "aoen": 7.766666666666667,
+      "arch_flow_rico": 6.5,
+      "linha_base_rica": 7.866666666666666,
+      "linha_base_simples": 6.733333333333333
+    },
+    "multi_interface": {
+      "aoen": 8.733333333333333,
+      "arch_flow_rico": 6.433333333333334,
+      "linha_base_rica": 8,
+      "linha_base_simples": 7.933333333333334
+    },
+    "configurabilidade": {
+      "aoen": 7.966666666666667,
+      "arch_flow_rico": 4.233333333333333,
+      "linha_base_rica": 7,
+      "linha_base_simples": 4.066666666666666
+    },
+    "isolamento_processamento": {
+      "aoen": 8.266666666666667,
+      "arch_flow_rico": 7.366666666666666,
+      "linha_base_rica": 8.4,
+      "linha_base_simples": 6.366666666666666
+    },
+    "consideracao_custo": {
+      "aoen": 6.666666666666667,
+      "arch_flow_rico": 7.5,
+      "linha_base_rica": 7.433333333333334,
+      "linha_base_simples": 6.3
+    },
+    "monetizacao": {
+      "aoen": 6.766666666666667,
+      "arch_flow_rico": 6.933333333333334,
+      "linha_base_rica": 6.966666666666667,
+      "linha_base_simples": 6.933333333333334
+    },
+    "evolucao": {
+      "aoen": 8.166666666666666,
+      "arch_flow_rico": 7.933333333333334,
+      "linha_base_rica": 8.233333333333333,
+      "linha_base_simples": 7.166666666666667
+    },
+    "coerencia": {
+      "aoen": 7.066666666666666,
+      "arch_flow_rico": 7.233333333333333,
+      "linha_base_rica": 7.766666666666667,
+      "linha_base_simples": 7.433333333333334
+    }
+  },
+  "tipos": {
+    "jogo digital": {
+      "aoen": 7.533333333333333,
+      "arch_flow_rico": 6.866666666666666,
+      "linha_base_rica": 7.533333333333333,
+      "linha_base_simples": 6.044444444444444
+    },
+    "programa de computador instalado, vendido por licença única": {
+      "aoen": 7.666666666666666,
+      "arch_flow_rico": 7.111111111111111,
+      "linha_base_rica": 7.533333333333333,
+      "linha_base_simples": 6.7555555555555555
+    },
+    "aplicativo de celular que funciona sem internet": {
+      "aoen": 7.711111111111111,
+      "arch_flow_rico": 6.844444444444444,
+      "linha_base_rica": 7.488888888888889,
+      "linha_base_simples": 6.555555555555555
+    },
+    "ferramenta ou biblioteca para desenvolvedores": {
+      "aoen": 7.777777777777778,
+      "arch_flow_rico": 7.066666666666666,
+      "linha_base_rica": 7.711111111111111,
+      "linha_base_simples": 6.688888888888889
+    },
+    "software embarcado em equipamento físico": {
+      "aoen": 7.977777777777778,
+      "arch_flow_rico": 7.133333333333334,
+      "linha_base_rica": 8.177777777777777,
+      "linha_base_simples": 7.222222222222222
+    },
+    "sistema interno de uso exclusivo de uma organização": {
+      "aoen": 7.733333333333333,
+      "arch_flow_rico": 6.7555555555555555,
+      "linha_base_rica": 7.7555555555555555,
+      "linha_base_simples": 6.088888888888889
+    }
+  }
+}

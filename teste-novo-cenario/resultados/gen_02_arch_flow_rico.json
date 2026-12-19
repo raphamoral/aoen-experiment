@@ -1,0 +1,85 @@
+{
+  "id": 2,
+  "tipo": "jogo digital",
+  "ideia": "Jogo de plataforma cooperativo para dois jogadores que controlam sombras ligadas por luz",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:36:38+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do jogador (diversão cooperativa local/online) -> Experiência de jogo (mecânica de sombras ligadas por luz) -> Motor de jogo e física -> Renderização e assets 2D/3D -> Rede/sincronização multiplayer -> Progressão e níveis -> Distribuição em lojas -> Telemetria e suporte pós-lançamento",
+    "wardley_map": {
+      "mecanica_de_sombras_e_luz": "sob medida (gênese/sob medida) - núcleo criativo e diferencial do jogo, ainda evoluindo via prototipagem",
+      "level_design_e_puzzles": "sob medida - conteúdo autoral específico do produto",
+      "motor_de_jogo_fisica_e_rendering": "produto - usar engine consolidada (Unity/Godot/Unreal) em vez de construir do zero",
+      "networking_multiplayer_sync": "produto - usar SDKs de netcode (Photon, Steam Networking, Mirror) já maduros",
+      "autenticacao_e_contas": "commodity - delegar a provedores (Steam, PlayStation Network, Google Play Games)",
+      "distribuicao_e_pagamentos": "commodity - lojas (Steam, Epic, consoles, app stores)",
+      "infra_de_build_ci_cd": "commodity - GitHub Actions, Unity Cloud Build",
+      "telemetria_e_analytics": "produto - ferramentas de mercado (PlayFab, GameAnalytics)",
+      "cloud_save_e_matchmaking": "produto - serviços gerenciados (PlayFab, Steamworks, Nakama gerenciado)"
+    },
+    "build_buy_decisions": {
+      "construir": "Mecânica de sombra/luz, level design, puzzles cooperativos, arte e narrativa - é o diferencial competitivo e não existe no mercado pronto",
+      "comprar": "Motor de jogo (Unity/Godot), SDK de networking (Photon/Mirror), analytics (GameAnalytics), cloud save/matchmaking (PlayFab) - commoditizados e caros de reconstruir",
+      "usar_como_commodity": "Autenticação via plataformas de loja, processamento de pagamento das lojas, CDN de distribuição de build (Steam CDN), CI/CD padrão"
+    },
+    "core_domain": "Simulação da mecânica cooperativa de sombras ligadas por luz (física de luz/sombra, sincronização de movimento dependente entre os dois jogadores, regras de puzzle) - é o que justifica investimento sob medida porque é a proposta de valor única do jogo",
+    "bounded_contexts": [
+      {
+        "contexto": "Gameplay Core (Shadow-Light Mechanics)",
+        "linguagem_ubiqua": "sombra, feixe de luz, vínculo, distância de conexão, zona de escuridão, ruptura de vínculo"
+      },
+      {
+        "contexto": "Level Design & Puzzle",
+        "linguagem_ubiqua": "checkpoint, obstáculo, gatilho de luz, plataforma móvel, sequência de ativação"
+      },
+      {
+        "contexto": "Multiplayer Session & Sync",
+        "linguagem_ubiqua": "sessão, host, peer, latência, tick de sincronização, reconexão"
+      },
+      {
+        "contexto": "Progressão & Perfil",
+        "linguagem_ubiqua": "nível desbloqueado, conquista, save slot, estatística de jogador"
+      },
+      {
+        "contexto": "Plataforma de Distribuição",
+        "linguagem_ubiqua": "build, versão, DLC, loja, licença"
+      }
+    ],
+    "context_mapping": {
+      "gameplay_core_com_level_design": "parceria - evoluem juntos pois novas mecânicas de sombra exigem novos designs de nível",
+      "gameplay_core_com_multiplayer_sync": "cliente-fornecedor - sync depende dos eventos de gameplay para replicar estado",
+      "progressao_com_plataforma_distribuicao": "camada anticorrupção - tradução entre modelo interno de progresso e APIs externas (Steamworks, PlayFab)",
+      "multiplayer_sync_com_sdks_externos": "camada anticorrupção - isola o domínio de rede das particularidades do SDK comprado (Photon/Mirror)"
+    },
+    "team_topologies": {
+      "time_de_fluxo": "Gameplay & Level Design Team - dono do core domain, entrega mecânica e conteúdo jogável de ponta a ponta",
+      "time_de_plataforma": "Platform Team - mantém pipeline de build, CI/CD, integração com lojas e serviços de backend (PlayFab/Steamworks)",
+      "subsistema_complicado": "Networking/Netcode Team - expertise especializada em sincronização de física determinística e resolução de lag entre os dois jogadores",
+      "time_de_habilitacao": "UX/Game Feel Enabling Team - apoia temporariamente o time de fluxo com expertise de acessibilidade, feedback tátil/visual de luz e sombra"
+    },
+    "cognitive_load": "Gameplay team foca só em regras de sombra/luz e puzzles, sem lidar com detalhes de rede (isso vai para o time de subsistema complicado via interface clara). Platform team abstrai infraestrutura via APIs internas self-service, reduzindo a carga do time de fluxo. Netcode team isolado porque sincronização determinística é complexa o suficiente para exigir foco exclusivo",
+    "interaction_modes": {
+      "gameplay_com_netcode": "X-as-a-Service - netcode expõe API de sincronização de estado que gameplay consome sem entender a implementação",
+      "gameplay_com_platform_team": "X-as-a-Service - platform oferece pipeline de build e serviços de save/auth como serviço",
+      "enabling_team_com_gameplay": "facilitação - sessões temporárias de consultoria em acessibilidade e game feel até o time de fluxo internalizar",
+      "platform_com_netcode": "colaboração - durante integração inicial de infraestrutura de rede com pipeline de deploy"
+    },
+    "flow_optimization": "O fluxo de valor é otimizado isolando o core domain (mecânica sombra/luz) de preocupações de infraestrutura e rede via interfaces estáveis. Gargalo principal esperado: dependência do time de gameplay no time de netcode para testar cooperação em tempo real, mitigado com mocks/simuladores de rede local para desenvolvimento offline. Outro gargalo: iteração de level design bloqueada por builds lentas, mitigado com hot-reload no editor da engine",
+    "independent_streams": "O fluxo de gameplay/level design evolui de forma independente da infraestrutura de distribuição e rede porque consome essas camadas via contratos de API estáveis (interfaces anticorrupção), permitindo iterar puzzles e mecânicas sem esperar por mudanças de backend ou SDKs de terceiros",
+    "interfaces": [
+      "API de Estado de Jogo (posição, vínculo de sombra, eventos de luz)",
+      "API de Sincronização Multiplayer (tick, input replication)",
+      "API de Progressão/Save (PlayFab Cloud Save)",
+      "API de Autenticação (Steamworks/PSN/Google Play Games)",
+      "API de Analytics/Telemetria (GameAnalytics SDK)",
+      "API de Build/Deploy (CI/CD para lojas)"
+    ],
+    "escalabilidade": "Como é um jogo majoritariamente peer-to-peer ou com servidores relay leves (não é jogo MMO persistente), a escala principal é em matchmaking e cloud save. Usar serviços gerenciados (PlayFab/Photon) que escalam horizontalmente por região automaticamente. Servidores dedicados só seriam necessários se adicionar modo online com host autoritativo, escalando via containers sob demanda (ex: Agones/Kubernetes) conforme picos de sessões simultâneas",
+    "custo_infra_estimado": "Servidor relay/matchmaking (Photon Cloud ou similar): $0 até 20 CCU, depois ~$95/mês para tier de 500 CCU; Cloud Save/Backend (PlayFab): $0 até 100k eventos/mês, depois ~$0.0001/evento; CDN de build/patches (Steam CDN): gratuito via Steamworks; Analytics (GameAnalytics): gratuito no tier básico; Armazenamento de assets em build pipeline (S3 ou similar): ~$5-15/mês para builds e versionamento",
+    "custo_por_cliente": "Por jogador ativo/mês: Cloud save (PlayFab) ~$0.001/jogador (poucos KB de save) + Matchmaking/relay de sessão cooperativa ~$0.02/jogador (baseado em ~2h de sessão P2P por mês) + Analytics ~$0.0005/jogador = aproximadamente $0.0215/jogador/mês em infraestrutura ativa, custo muito baixo pois o jogo é majoritariamente P2P e offline",
+    "monetizacao": "Modelo de compra única (premium) no estilo indie co-op: preço base $14,99-$19,99 por cópia (cada jogador precisa da própria cópia ou usa Remote Play Together/modo split-screen local). DLC de níveis extras a $4,99. Sem assinatura recorrente dado o perfil de jogo single-purchase. Métricas: CAC estimado via marketing em redes sociais/influenciadores co-op ~$3-5 por instalação paga; LTV = preço de compra + ~30% de attach rate de DLC = ~$19,99 + $1,50 = ~$21,49 por jogador; margem líquida após taxa de loja (30%) = ~$15/jogador",
+    "stack_sugerida": "Engine: Unity (C#) ou Godot (GDScript/C#) para 2D com física de luz customizada; Networking: Mirror ou Photon Fusion para sincronização P2P/host; Backend de serviços: PlayFab (save, leaderboards, analytics) ou Steamworks SDK para distribuição Steam; CI/CD: GitHub Actions + Unity Cloud Build; Versionamento de assets: Git LFS ou Perforce; Analytics: GameAnalytics; Distribuição: Steam, Epic Games Store, consoles (opcional via porting houses)"
+  }
+}

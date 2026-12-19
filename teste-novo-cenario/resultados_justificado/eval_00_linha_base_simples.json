@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "tipo": "jogo digital",
+  "ideia": "Quebra-cabeça de lógica espacial onde o jogador dobra estruturas 3D para resolver níveis",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:08:19+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta identifica como núcleo o 'mecanismo central de dobra' (net 2D que se dobra em 3D com dobradiças) com validação de encaixe via geometria computacional, o que é claro e diferenciador, embora a biblioteca seja citada apenas como 'possivelmente'.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define 'jogadores casuais e fãs de puzzle games (estilo Monument Valley, The Witness)' e o nicho de 'educadores de geometria espacial', mas a proposta de valor frente a esses concorrentes e a faixa etária 'ampla' ficam pouco aprofundadas.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê app mobile, cliente desktop (Steam/itch.io), editor de níveis in-game e painel web de moderação de UGC, cobrindo contextos distintos de jogador, criador e moderador.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "O 'editor de níveis in-game' e os níveis UGC distribuídos por CDN permitem criar conteúdo sem código, mas não há menção a parâmetros de dificuldade, regras ou feature flags configuráveis remotamente.",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "A física de dobras roda no cliente 'offline-first' e o backend é 'serverless (Cloud Functions + Postgres gerenciado)' com CDN para níveis, o que separa implicitamente as cargas, mas não há isolamento explícito de tarefas caras como validação de solubilidade de níveis UGC.",
+      "nota": 5
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista custos 'baixos no início' com serverless pay-per-use, armazenamento UGC, taxas de loja e licenças de engine, porém não propõe mecanismos de controle (cotas, limites de UGC, alertas) e contém a afirmação confusa de que Unity/Godot é free até certo faturamento.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe 'compra única (premium) ou freemium com pacotes de níveis via IAP', 'sem anúncios intrusivos' e DLC de temas, opções viáveis e coerentes com o gênero, mas sem decisão entre os modelos nem monetização do nicho educacional.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A estratégia de 'validar a diversão com 5-10 níveis manuais antes de construir ferramentas de autoria ou backend' e o save local JSON/SQLite com backend adicionado depois permitem crescer incrementalmente, embora o formato de nível e sua versionagem não sejam definidos.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "Offline-first, serverless e CDN para UGC se reforçam mutuamente, mas a indecisão persistente entre Unity/Godot e Firebase/Supabase (este último incompatível com 'Cloud Functions + Postgres' do Firebase) e a duplicidade JSON/SQLite enfraquecem a coesão.",
+      "nota": 6
+    }
+  }
+}

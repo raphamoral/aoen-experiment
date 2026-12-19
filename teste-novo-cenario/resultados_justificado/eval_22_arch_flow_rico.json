@@ -1,0 +1,47 @@
+{
+  "id": 22,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de máquina de café que controla moagem, temperatura e tempo de extração",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:39+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza o 'Motor de Controle de Extração (receita adaptativa de moagem, temperatura e tempo)' como core domain a construir, com compensação por altitude, dureza da água e tipo de grão, e classifica RTOS, conectividade e criptografia como commodity.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A cadeia de valor parte do 'usuário final que quer uma xícara consistente' e do 'fabricante que quer diferenciação por qualidade de extração' e define um modelo B2B2C, mas não dimensiona o mercado, não analisa concorrentes e não segmenta entre máquinas domésticas e profissionais.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Lista HAL, API de receita, protocolo OTA, barramento MQTT/CoAP, pareamento BLE/Wi-Fi com app Flutter/React Native e API de diagnóstico, mas omite a interface física da máquina (painel e botões) e um portal para o fabricante ou para assistência técnica.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "Receitas entregues via OTA, 'perfis de extração premium' vendidos como add-on e uma 'máquina de estados de receita' indicam comportamento orientado a dados, mas não há mecanismo explícito para o fabricante (cliente B2B) configurar perfis, marca ou limites sem código, como DSL de receitas ou console de configuração.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "A malha de controle em tempo real roda autônoma no MCU e a telemetria e o analytics ficam na cloud, ligados por filas MQTT e Lambda; porém não diz onde roda o 'ML adaptativo por grão/água' nem como ele é isolado do loop de controle com restrições de recursos no dispositivo.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos mensais (~$205 para 10k máquinas) e custos unitários por evento, mas a conta tem erros: 30 eventos × $0,00015 = $0,0045/dia (não $0,0002), cerca de $0,135/mês por máquina e cerca de $1.350/mês para a frota, o que contradiz o total de $205; também não propõe controles como batching ou amostragem.",
+      "nota": 5
+    },
+    "monetizacao": {
+      "justificativa": "O modelo de licença por unidade, taxa anual de $2 e receitas premium de $4,99 é plausível para o segmento, mas o LTV usa $5 quando a faixa de licença é $5-15, ignora a receita dos add-ons e a venda de 'dados agregados para torrefadoras' não trata LGPD/GDPR nem consentimento.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Camadas anticorrupção entre revisões de placa, contratos estáveis (HAL, pacote OTA assinado, schema de eventos), MCUboot com rollback e digital twin no pipeline permitem evoluir algoritmos e hardware de forma independente sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "Core domain, bounded contexts, topologia de times (fluxo, plataforma, subsistema complicado de OTA, habilitação sensorial) e interações se reforçam bem, mas a relação Analytics→Receita rotulada como 'Conformista/camada anticorrupção' é contraditória e os números de custo não fecham entre item_14 e item_15.",
+      "nota": 8
+    }
+  }
+}

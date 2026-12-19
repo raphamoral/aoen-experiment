@@ -1,0 +1,28 @@
+{
+  "id": 23,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Software de bomba de infusão hospitalar que regula dosagem de medicamentos intravenosos",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:30:08+00:00",
+  "resposta": {
+    "o_que_construir": "Sistema de software embarcado para bomba de infusão hospitalar, classificado como software de dispositivo médico (Classe C/alto risco conforme IEC 62304), responsável por calcular, regular e monitorar a vazão de medicamentos intravenosos, com camadas redundantes de segurança (fail-safe), alarmes clínicos, registro de auditoria e interface de prescrição integrada a sistemas hospitalares (EHR/EMR).",
+    "como_comecar": "Começar pela especificação de requisitos de segurança e risco (ISO 14971, IEC 62304, IEC 60601-2-24), definindo o modelo de uso clínico junto a enfermeiros/farmacêuticos, e pela arquitetura de hardware em tempo real (RTOS) separando o núcleo de controle de dosagem (crítico, certificável) da camada de interface/conectividade (não crítica), antes de qualquer linha de código de produto.",
+    "tecnologias": "RTOS certificável (ex: VxWorks, QNX, ou Zephyr com perfil de segurança) para o núcleo de controle; C/C++ (MISRA-C) para firmware crítico de controle de motor/sensor; linguagem com maior nível de abstração (ex: Rust ou C++ com sanitização) para módulos de interface; protocolos industriais/hospitalares (HL7 FHIR, IEEE 11073 PHD/IHE PCD-01) para integração com EHR; criptografia embarcada para atualização segura de firmware (secure boot, assinatura digital).",
+    "banco_dados": "Armazenamento local embarcado (flash segura, redundante) para logs de infusão, alarmes e biblioteca de drogas (Drug Error Reduction System - DERS), com estrutura append-only e checksum para auditoria; sincronização periódica com banco central hospitalar (ex: PostgreSQL ou banco clínico certificado) via gateway seguro, sem dependência de rede para operação crítica (fail-operational offline).",
+    "interfaces": [
+      "Tela touchscreen no equipamento (interação enfermagem, com confirmação dupla para dosagens críticas)",
+      "Interface de biblioteca de medicamentos (farmácia clínica) para atualização de limites de dose",
+      "Interface de integração HL7/FHIR com prontuário eletrônico (EHR) e sistema de prescrição (CPOE)",
+      "Painel de monitoramento central (estação de enfermagem) para múltiplas bombas",
+      "Interface de manutenção/calibração para engenharia clínica",
+      "Porta de atualização de firmware segura (offline ou via rede hospitalar isolada)"
+    ],
+    "usuarios": "Enfermeiros e técnicos de enfermagem (operação direta à beira do leito), farmacêuticos clínicos (configuração de biblioteca de drogas e limites de segurança), engenharia clínica/biomédica (manutenção, calibração, firmware), médicos (prescrição integrada via EHR), e equipe de qualidade/regulatório (auditoria de logs e eventos adversos).",
+    "escalabilidade": "Escala é por volume de dispositivos e integração hospitalar, não por tráfego: arquitetura de gateway central agrega dados de centenas de bombas por hospital, com sincronização assíncrona e tolerante a falhas de rede; atualizações de biblioteca de drogas distribuídas via gerenciamento centralizado de frota (fleet management) com controle de versão e rollback seguro.",
+    "custos": "Custos dominados por certificação regulatória (FDA 510(k)/De Novo, ANVISA, CE-MDR), testes de validação clínica e V&V de software, manutenção de conformidade contínua (pós-mercado, vigilância de eventos adversos), ciclo de vida de hardware (sensores, baterias, motores) e suporte técnico 24/7; custos operacionais de nuvem são secundários, já que o núcleo opera offline por segurança.",
+    "monetizacao": "Venda ou leasing do equipamento físico com software embarcado; contratos de manutenção e suporte técnico (SLA hospitalar); licenciamento de atualizações da biblioteca de drogas e módulos de integração EHR; serviços de analytics/gestão de frota de equipamentos para hospitais (dashboard de utilização, manutenção preditiva) como receita recorrente adicional.",
+    "stack_sugerida": "Núcleo crítico: RTOS (QNX/VxWorks) + C/C++ MISRA-C, com watchdog hardware e redundância de sensores de vazão/pressão. Camada de interface: framework de UI embarcada (Qt for MCU ou similar certificável) rodando isolada do núcleo via particionamento de memória (MMU/hypervisor tipo 1, ex: seL4). Conectividade: HL7 FHIR/IEEE 11073 sobre rede hospitalar segmentada (VLAN clínica), com TLS mútuo. Backend hospitalar: PostgreSQL + serviço de integração em Java/.NET para EHR. Gestão de frota: aplicação web (React + API em Node/Java) hospedada em datacenter hospitalar ou nuvem privada com conformidade HIPAA/LGPD."
+  }
+}

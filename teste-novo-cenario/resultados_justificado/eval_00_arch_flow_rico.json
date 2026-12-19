@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "tipo": "jogo digital",
+  "ideia": "Quebra-cabeça de lógica espacial onde o jogador dobra estruturas 3D para resolver níveis",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:08:35+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza o 'motor de dobradura espacial 3D' como core domain (transformar planificações em formas 3D, validar soluções, gerar níveis com solução única e não-trivial). Também o trata de forma consistente como algo a construir, com um time de subsistema complicado e estrutura half-edge/winged-edge.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A jornada do item_01 e o modelo freemium com ASO e UA por criativos de gameplay mostram consciência de mercado. Porém faltam segmentação de público, análise de concorrentes do nicho de puzzles espaciais e uma proposta de valor explícita além de 'desafio cognitivo'.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "A proposta cita Unity 'multiplataforma mobile e desktop', um editor de níveis e UGC. Não detalha, porém, interfaces distintas por contexto, como web para compartilhamento, editor desktop separado do cliente mobile, controles ou acessibilidade.",
+      "nota": 5
+    },
+    "configurabilidade": {
+      "justificativa": "Há 'feature flags e remote config para desacoplar deploy de lançamento de conteúdo' e níveis em formato serializado orientado a dados. Mesmo assim, a configurabilidade se limita a conteúdo e lançamento, sem parametrização de regras de jogo, economia ou dificuldade de forma explícita.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "A geração procedural com garantia de solução única é apontada como gargalo e isolada em 'workers assíncronos escaláveis sob demanda (serverless/queue-based)' com cache de níveis validados. Além disso, o gameplay roda offline-first no cliente, separando bem a carga pesada do runtime.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Os itens 14 e 15 detalham custos por componente (~$150-330/mês para 50 mil MAU) e por usuário (~$0.005/mês), com cache e free tiers como controles. Há, porém, a tensão de propor 'banco particionado por região' sobre um 'RDS Postgres pequeno' de $40-60/mês.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "O modelo combina anúncios rewarded/intersticiais, premium $4.99 ou $1.99/mês, DLC de packs e créditos de dica para criadores, o que é adequado ao gênero. Mas os números são incoerentes: ads gerando '$0.50-1.50/usuário' contra 'ARPU $0.15-0.40', e retenção média de '12-18 meses' é irrealista para puzzle mobile, o que infla o LTV de $2-5.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Bounded contexts bem delimitados, ACLs na frente de Firebase/PlayFab e provedores de pagamento, APIs versionadas e um 'schema de nível serializado' como contrato estável permitem evoluir o motor e os novos tipos de nível sem reescrever Monetização ou Social.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Há bom alinhamento entre domínios (item_05), times Team Topologies (item_07), interações (item_09) e stack (item_17). Algumas inconsistências pesam: GameSparks, que foi descontinuado, entre as opções; Progressão 'conformista' com analytics enquanto a plataforma deveria absorver essas integrações; e as métricas financeiras contraditórias.",
+      "nota": 7
+    }
+  }
+}

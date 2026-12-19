@@ -1,0 +1,47 @@
+{
+  "id": 2,
+  "tipo": "jogo digital",
+  "ideia": "Jogo de plataforma cooperativo para dois jogadores que controlam sombras ligadas por luz",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:46+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o 'Light-Link Engine' como núcleo: raycasting do feixe, oclusão e efeitos de gameplay como elasticidade, revelação de plataformas e habilidades combinadas, isolado como módulo proprietário e com eventos próprios ('beam_occluded', 'beam_strain', 'beam_broken'); é um diferenciador claro e bem justificado.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Cita público de 10-35 anos em duplas (amigos, casais, pais/filhos) e streamers, e uma proposta de valor de 'dependência mecânica genuína', mas o recorte é amplo demais (casual e hardcore), não há análise de concorrentes do nicho co-op e não trata a barreira de exigir duas cópias, por exemplo com um passe para o amigo.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Lista cliente PC/console, API de contas, protocolo de netcode, editor de níveis, loja, painel de analytics e matchmaking, além dos modos local e online; porém mistura protocolos internos com interfaces de uso e deixa o mobile apenas como 'possivelmente', sem adaptação concreta.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê níveis em dados desacoplados (JSON/binário via CDN), feature flags para eventos e matchmaking, perfis gráficos, localização dinâmica, acessibilidade persistida no perfil e o modo online/local por flag, o que cobre bem a variação sem código para o contexto de um jogo.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa raycasting com BVH/octree e luz volumétrica no cliente, matchmaking em filas assíncronas e telemetria/replays em batch ou streaming fora do caminho crítico, mas calcular a oclusão localmente em cada cliente sem definir autoridade cria risco de divergência de estado no online.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha cerca de $350/mês e cerca de $0.035 por jogador ativo, porém omite componentes que a própria stack inclui (cluster Kubernetes, Kafka/Kinesis, BigQuery/Redshift, preço por CCU do Photon), subestima a banda (500MB a cerca de $0.01) e ignora custos de certificação em console.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Modelo premium de $14,99–19,99 com DLCs e cosméticos é viável para o gênero, mas o LTV de $18-25 ignora a comissão de cerca de 30% das lojas, o CAC de $3-5 e os $0.50/mês em cosméticos num jogo premium são otimistas, e não considera a monetização do segundo jogador.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A separação em Light-Link Module, Level System orientado a dados, Netcode Layer trocável entre P2P e dedicado sem reescrever o gameplay, CI com regressão de níveis, contratos versionados (protobuf/JSON Schema) e patches de conteúdo sem recompilar permite evoluir sem reescrita.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "O núcleo Light-Link se conecta bem ao level design, aos eventos e ao netcode, mas há inconsistências: SaveState em NoSQL sem NoSQL na stack, lockstep vs client-server indefinido, raycast client-side vs estado em Redis no servidor, e Kubernetes/Kafka/BigQuery desproporcionais a um orçamento de $350/mês.",
+      "nota": 6
+    }
+  }
+}

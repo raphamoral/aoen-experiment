@@ -1,0 +1,42 @@
+{
+  "id": 19,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Framework de testes automatizados para validar comportamento de interfaces gráficas desktop",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:31:59+00:00",
+  "resposta": {
+    "fase1_core": "Motor de automação de GUI desktop baseado em reconhecimento de elementos visuais e de acessibilidade (não só coordenadas de pixel), capaz de gravar, reproduzir e validar interações (cliques, inputs, assertions de estado visual/textual) em aplicações desktop nativas, de forma resiliente a mudanças de layout.",
+    "fase1_mercado": "Times de QA/QE de empresas que mantêm software desktop legado ou crítico (ERPs, sistemas bancários internos, aplicações industriais, POS, healthtech desktop) onde testes manuais ainda dominam por falta de ferramentas confiáveis para GUI nativa (Win32, WPF, Qt, Electron, Java Swing).",
+    "fase1_extensivel": "Sim. O core define uma interface abstrata de 'Driver de Automação' (ElementLocator + ActionExecutor + AssertionEngine) com adaptadores plugáveis por tecnologia de UI (Win32 UIAutomation, WPF, Java Access Bridge, Electron/Chromium DevTools, Qt Accessibility). Trocar ou adicionar um motor de reconhecimento (ex: visão computacional via OpenCV/modelo de ML) não quebra o fluxo de orquestração.",
+    "fase2_interfaces": [
+      "CLI para execução em pipelines de CI/CD",
+      "IDE Plugin/Extensão (VSCode, Visual Studio) para desenvolvedores escreverem e depurarem testes",
+      "Interface web de gravação e dashboard de resultados (no-code/low-code) para QAs não-técnicos",
+      "API REST/SDK para integração com orquestradores externos (Jenkins, Azure DevOps, TestRail)"
+    ],
+    "fase2_justificativa_mercado": "CLI abre o mercado de engenharia/DevOps que já tem pipelines maduros e precisa só integrar. O plugin de IDE abre o mercado de desenvolvedores que querem testes como código versionado. A interface web no-code abre o mercado de QAs/analistas sem background técnico, maior em volume mas sensível a usabilidade. A API/SDK abre o mercado de integradores e empresas com stacks de teste já estabelecidas que querem plugar o motor sem trocar ferramentas.",
+    "fase2_service_layer": "Toda lógica de negócio (parsing de scripts de teste, execução de ações, validação de asserts, geração de relatórios) vive em um serviço central (Test Execution Service) exposto via API interna gRPC/REST. CLI, plugin de IDE, web e SDK são clientes finos que apenas traduzem input do usuário em chamadas a esse serviço e renderizam a resposta — nenhuma regra de negócio duplicada nas camadas de interface.",
+    "fase3_fluxo_fixo": "O pipeline de execução é fixo: (1) carregar definição do teste, (2) inicializar driver de automação para a tecnologia alvo, (3) executar sequência de ações, (4) capturar estado da UI após cada ação, (5) comparar contra asserts esperados, (6) gerar relatório estruturado e evidências (screenshots/logs).",
+    "fase3_parametros_configuraveis": [
+      "Tecnologia de UI alvo (Win32, WPF, Qt, Electron, Java)",
+      "Ambiente de execução (máquina local, VM remota, farm de dispositivos)",
+      "Timeouts e políticas de retry por elemento",
+      "Nível de tolerância visual em assertions (pixel-perfect vs. estrutural)",
+      "Formato e destino do relatório (JSON, HTML, integração com Jira/TestRail)",
+      "Credenciais e variáveis de ambiente por suite de teste",
+      "Paralelismo máximo de execução por cliente",
+      "Webhooks/notificações de falha"
+    ],
+    "fase3_novo_cliente": "Onboarding via arquivo de configuração (YAML/JSON) que define ambiente, tecnologia alvo, credenciais e integrações — sem alterar código do motor. Um wizard na interface web gera essa configuração automaticamente a partir de perguntas guiadas.",
+    "fase4_core_isolado": "O motor de execução de testes (que controla a aplicação desktop alvo) roda em um worker isolado por job, dentro de um container/VM efêmero (ou subprocess sandboxed), consumindo uma fila de jobs (ex: RabbitMQ/SQS). Isso isola falhas de travamento de UI, vazamento de memória de drivers nativos, e permite escalar workers horizontalmente por demanda, independente da API principal.",
+    "fase4_custo_infra_estimado": "Servidor API principal (orquestração): $40/mês (ex: instância pequena em DigitalOcean/AWS). Banco de dados (PostgreSQL gerenciado): $25/mês. Fila de mensagens (SQS/RabbitMQ gerenciado): $15/mês. Workers de execução (VMs com GUI/RDP, escaláveis sob demanda, tipo Windows Server em EC2/Azure): $0.10-0.20/hora por worker, estimando $150/mês para capacidade base de 2-3 workers always-on. Armazenamento de evidências (S3 para screenshots/vídeos/logs): $20/mês. CDN para dashboard web: $10/mês. Total estimado base: ~$260/mês para suportar carga inicial.",
+    "fase4_custo_por_cliente": "Cada execução de teste = custo de worker (tempo de VM) + storage de evidências. Exemplo: worker Windows a $0.15/hora, teste médio dura 3 minutos = $0.0075/execução. Storage de evidências (screenshots + logs, ~5MB) = $0.0002/execução. Overhead de fila/orquestração ≈ $0.0003/execução. Total ≈ $0.008/execução. Cliente rodando 500 execuções/mês (ex: 1 suite de 50 testes x 10 builds/dia úteis) = ~$4/mês de custo direto.",
+    "fase4_margem_por_cliente": "Plano Pro cobrado a $99/mês com até 2.000 execuções/mês. Custo direto estimado para 2.000 execuções ≈ $16/mês + rateio de infra fixa (~$260/mês dividido entre, digamos, 50 clientes ativos = $5.20/cliente). Custo total por cliente ≈ $21.20/mês. Margem bruta ≈ $77.80/mês (78%). Sustentável mesmo em escala inicial baixa, desde que a base de clientes cubra o custo fixo mínimo (~3 clientes no plano Pro já cobrem a infra fixa).",
+    "fase4_continuidade": "A API de orquestração e o dashboard continuam respondendo mesmo se um worker trava ou a aplicação desktop alvo crasha — o worker falho é descartado e substituído, o job é marcado como falho/retry, sem derrubar a fila nem os outros jobs em execução. Health checks e timeouts agressivos nos workers evitam que um teste travado consuma recursos indefinidamente.",
+    "fase4_manutencao": "Como o motor de execução é um worker desacoplado consumindo de fila, pode-se fazer rolling deployment: novos workers com versão atualizada do driver de automação sobem, workers antigos terminam os jobs em andamento e são desligados (drain), sem downtime da API nem perda de jobs em fila.",
+    "monetizacao": "Modelo SaaS por assinatura com tiers baseados em volume de execuções e paralelismo: (1) Starter $29/mês — 300 execuções/mês, 1 worker paralelo, suporte community; (2) Pro $99/mês — 2.000 execuções/mês, 3 workers paralelos, integrações CI/CD, suporte prioritário; (3) Enterprise $499+/mês — execuções ilimitadas (com fair-use), workers dedicados, SSO, SLA, on-premise opcional. Métricas-alvo: CAC estimado $150-300 via inbound/content marketing técnico (dev tools); LTV alvo de 24+ meses de retenção = $2.376 (Pro) a $12.000+ (Enterprise); MRR meta de $10k nos primeiros 6 meses (≈ 50-80 clientes Pro equivalentes); churn-alvo abaixo de 5%/mês dado lock-in por suites de teste já escritas na plataforma.",
+    "stack_sugerida": "Backend/orquestração: Python (FastAPI) ou Node.js (NestJS) para a API e Service Layer. Fila: RabbitMQ ou AWS SQS. Workers de execução: .NET/C# com UIAutomation para Windows, complementado por bibliotecas de acessibilidade específicas (Java Access Bridge, Qt Accessibility) e fallback de visão computacional com OpenCV/modelo leve de detecção de UI. Banco de dados: PostgreSQL. Armazenamento de evidências: S3 (ou compatível MinIO). Frontend web: React/TypeScript. CLI: Python/Node empacotado como binário standalone. Infra: Docker para API/fila, VMs Windows gerenciadas (AWS EC2/Azure) para workers desktop."
+  }
+}

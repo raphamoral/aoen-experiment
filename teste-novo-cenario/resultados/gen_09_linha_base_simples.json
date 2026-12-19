@@ -1,0 +1,27 @@
+{
+  "id": 9,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Ferramenta de desenho técnico para engenheiros civis criarem plantas arquitetônicas detalhadas",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:41:07+00:00",
+  "resposta": {
+    "o_que_construir": "Uma ferramenta CAD web/desktop especializada para engenheiros civis criarem, editarem e revisarem plantas arquitetônicas detalhadas, com suporte a camadas (paredes, elétrica, hidráulica, estrutural), cotas automáticas, bibliotecas de blocos (portas, janelas, mobiliário), normas técnicas (ABNT), exportação para DWG/DXF/PDF e colaboração em tempo real.",
+    "como_comecar": "Começar com um MVP focado no núcleo de desenho vetorial 2D: canvas com ferramentas básicas (linha, parede, cota, texto), sistema de camadas e exportação para PDF/DXF. Validar com um grupo pequeno de engenheiros civis antes de adicionar recursos avançados como colaboração em tempo real e bibliotecas paramétricas.",
+    "tecnologias": "Frontend: React/TypeScript com renderização em Canvas/WebGL (ex: Konva.js, Fabric.js ou motor próprio) para o editor 2D; backend em Node.js ou Go para APIs e processamento de arquivos; biblioteca especializada (ex: libdxfrw ou ODA SDK) para compatibilidade DWG/DXF; WebSockets para colaboração em tempo real.",
+    "banco_dados": "PostgreSQL para dados relacionais (usuários, projetos, permissões, histórico de versões) e armazenamento de objetos (S3 ou equivalente) para arquivos de desenho (DWG/DXF/SVG) e assets binários; Redis para cache de sessões e sincronização em tempo real.",
+    "interfaces": [
+      "Aplicação web responsiva (editor principal)",
+      "Aplicativo desktop (Electron) para uso offline",
+      "API REST/GraphQL para integrações externas",
+      "Painel administrativo para gestão de contas e projetos",
+      "Visualizador mobile somente leitura para consulta em campo"
+    ],
+    "usuarios": "Engenheiros civis, arquitetos, projetistas, escritórios de engenharia e construtoras que precisam criar e revisar plantas técnicas em conformidade com normas.",
+    "escalabilidade": "Sim: arquitetura em microsserviços para desacoplar renderização, exportação de arquivos e colaboração; processamento pesado (conversão DWG, renderização de grandes projetos) em filas assíncronas (ex: RabbitMQ/SQS) com workers escaláveis horizontalmente; CDN para assets estáticos e cache de desenhos renderizados.",
+    "custos": "Sim: custos de armazenamento em nuvem (arquivos grandes de CAD), processamento de conversão de formatos (CPU intensivo), licenciamento de SDKs proprietários (ex: ODA para DWG) e infraestrutura de colaboração em tempo real (WebSockets, servidores sempre ativos).",
+    "monetizacao": "Modelo SaaS por assinatura (planos mensais/anuais por usuário ou equipe), com níveis diferenciados por número de projetos, armazenamento e recursos avançados (colaboração, exportação DWG, bibliotecas premium de blocos); possibilidade de plano enterprise com suporte dedicado e integração via API.",
+    "stack_sugerida": "React + TypeScript + Canvas/WebGL (frontend), Node.js/Go (backend), PostgreSQL + Redis + S3 (dados/armazenamento), WebSockets para colaboração, Docker/Kubernetes para orquestração, e SDK CAD (ODA ou similar) para compatibilidade com formatos DWG/DXF."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": 4,
+  "tipo": "jogo digital",
+  "ideia": "Jogo narrativo de investigação onde o jogador interroga suspeitos em uma cidade noir",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:28:51+00:00",
+  "resposta": {
+    "o_que_construir": "Jogo narrativo de investigação em cidade noir, onde o jogador conduz interrogatórios a suspeitos através de diálogos ramificados, coleta pistas e evidências, e monta uma teoria do caso que determina o desfecho da história.",
+    "como_comecar": "Começar pelo protótipo do núcleo de diálogo (dialogue engine) e um único caso de teste jogável de ponta a ponta, antes de produzir conteúdo adicional: definir o formato de dados dos diálogos/pistas, implementar a árvore de interrogatório, o sistema de evidências e um loop de gameplay vertical (um caso completo).",
+    "tecnologias": "Motor de jogo (Unity com C#, ou Godot com GDScript/C#) para a experiência single-player; ferramentas de autoria narrativa (Ink, Yarn Spinner ou Twine) para escrever e ramificar os diálogos; backend leve opcional (Node.js/TypeScript) apenas se houver recursos online (cloud save, analytics, DLC).",
+    "banco_dados": "Dados de jogo (diálogos, pistas, casos) em arquivos estruturados (JSON/SQLite local) empacotados no build, já que é majoritariamente single-player offline; se houver save em nuvem ou analytics, usar banco gerenciado na nuvem (PostgreSQL ou Firestore) para perfis de jogador e progresso.",
+    "interfaces": [
+      "Cliente de jogo desktop (Windows/macOS/Linux via Steam)",
+      "Cliente de jogo para consoles (opcional, pós-lançamento)",
+      "Versão mobile (iOS/Android) como possível port futuro",
+      "Painel interno de autoria de narrativa para escritores/designers"
+    ],
+    "usuarios": "Jogadores de jogos narrativos e de investigação/mistério (fãs de point-and-click, visual novels e detetive noir), tipicamente adultos e adultos jovens interessados em história e escolhas narrativas.",
+    "escalabilidade": "Escala é majoritariamente de conteúdo (mais casos, DLCs) e não de infraestrutura, já que o jogo roda localmente; se houver componente online (cloud save, leaderboard), usar serviços gerenciados serverless (Firebase/Supabase) que escalam automaticamente com baixo volume de usuários simultâneos.",
+    "custos": "Custos concentrados em desenvolvimento (equipe, arte, dublagem, licenças de engine) e distribuição (taxas de plataformas como Steam/App Store); custos operacionais recorrentes são baixos, limitados a hospedagem de backend opcional e CDN para atualizações/DLC.",
+    "monetizacao": "Venda única (premium) do jogo base, com possível expansão via DLCs pagos contendo novos casos/cidades; alternativamente, modelo freemium com primeiro caso gratuito e capítulos adicionais via compra.",
+    "stack_sugerida": "Godot (C#) ou Unity (C#) como engine; Ink ou Yarn Spinner para scripts de diálogo; JSON/SQLite para dados locais de casos; Git/Git LFS para versionamento de assets; Steamworks SDK para distribuição PC; Supabase/Firebase apenas se cloud save for necessário."
+  }
+}

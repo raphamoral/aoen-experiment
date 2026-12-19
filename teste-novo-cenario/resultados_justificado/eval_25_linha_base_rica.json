@@ -1,0 +1,47 @@
+{
+  "id": 25,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de controle de estoque hospitalar para rastrear medicamentos e materiais cirúrgicos",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:34+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o Inventory Engine (saldo em tempo real por item/lote/localização, baixa automática e consistência transacional) como núcleo crítico e justifica isso pelo risco ao paciente, mas é capacidade comum em ERPs hospitalares e não traz um elemento técnico que a diferencie de concorrentes.",
+      "nota": 6
+    },
+    "visao_mercado": {
+      "justificativa": "Mapeia bem os problemas (ruptura, vencimento, desvio de controlados, rastreabilidade ANVISA) e os perfis atendidos, de farmacêuticos a compliance e TI, mas não analisa concorrentes, tamanho de mercado nem por que um hospital trocaria seu ERP atual.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê sete interfaces ligadas a contextos reais de uso: web para farmácia, mobile/tablet com código de barras/RFID para enfermagem e centro cirúrgico, dashboard de BI, APIs FHIR/ERP, portal de fornecedores e interface regulatória.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Trata as variações entre hospitais (setores, regras de controlados, dupla assinatura, níveis mínimos, RFID vs código de barras) com tabela de configuração por tenant_id, feature flags e adapters plugáveis, e declara que regras regulatórias são configuração e não código, embora sem detalhar o modelo de regras.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Relatórios ANVISA, previsão de consumo e reconciliação rodam em jobs assíncronos via fila (Celery/BullMQ) fora do horário de pico, o serviço de BI é separado e os eventos assíncronos não bloqueiam a dispensação, o que isola o fluxo clínico.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura (~$715/mês) e o custo variável (~$175/hospital), mas as contas não fecham entre si, as 5.000 movimentações/mês são irrealmente baixas para um hospital médio e faltam mecanismos concretos de controle de custo.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O SaaS em tiers por leitos ($800/$2.200/$5.000+) com CAC e ciclo de venda estimados é viável, mas o LTV/CAC de ~20x ignora a margem bruta e o custo de implantação, e o Plano Básico exclui a integração EHR da qual depende o vínculo de consumo a paciente/procedimento.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Microsserviços por domínio, APIs versionadas com no mínimo 2 versões coexistentes, migrations reversíveis, CI/CD com testes, feature flags por hospital e observabilidade permitem evoluir sem reescrever, com algum risco de excesso de complexidade inicial.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Em geral as decisões se reforçam (PostgreSQL ACID para saldo, fila para downstream, multi-tenant ligado ao pricing), mas há tensões: o modo degradado com cache Redis e fila pendente contradiz a confirmação síncrona de saldo exigida no contrato entre serviços, há três linguagens de backend e os números de custo são inconsistentes.",
+      "nota": 7
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 12,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Calculadora de trilhas que registra rotas por GPS e mostra altimetria do percurso",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:33+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege explicitamente o módulo de captura e processamento de GPS/altimetria no dispositivo como núcleo crítico, justificando que erros de ruído e saltos de altitude não podem ser corrigidos depois e detalhando filtragem Kalman, fusão barômetro+GPS e persistência local resiliente, embora essas técnicas sejam conhecidas no mercado e não necessariamente exclusivas.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define o público (trekking, trail running, ciclismo e montanhismo, de iniciantes a avançados) e a dor de entender o esforço real da rota mesmo offline, mas não analisa concorrentes já estabelecidos nem explica por que o usuário trocaria de app.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Lista app mobile, web app, API REST pública, backoffice de moderação, exportação GPX/KML via webhook e painel de observabilidade, cobrindo os contextos de uso em campo, de análise em casa e de operação interna.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê variações por plano, unidade de medida no perfil, taxa de amostragem GPS, provedor de mapa por região, fallback de fonte de elevação e feature flags para algoritmos, mas são preferências de usuário e configurações operacionais, sem um mecanismo mais amplo de regras configuráveis por cliente.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa o serviço de processamento CPU-bound (Douglas-Peucker, perfil de altimetria, thumbnails) em workers assíncronos consumindo fila, nunca síncrono na requisição, com escala pela profundidade da fila e resultados cacheados em CDN e Redis.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custo mensal por componente ($135-305) e custo unitário (~$0,0016 por trilha, ~$0,05-0,10 por usuário ativo), e controla custos com CDN, adapter de provedores e storage em objeto, porém não prevê limites ou quotas para chamadas a APIs externas nem cenários de crescimento.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Define um freemium com três planos (Free, Pro a $4,99 e Expedição a $9,99) e métricas de CAC, LTV e conversão de 3-5%, mas a retenção média de 18 meses é otimista para apps de consumo e o valor do plano Expedição é pouco diferenciado.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Prevê múltiplas versões simultâneas da API para apps já instalados, migrações com rollback testado, feature flags para algoritmos, adapter para trocar provedores e serviços separados por domínio, o que permite evoluir sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "Offline-first, idempotência via client_id+checksum, fila assíncrona, storage em objeto e o custo por trilha se reforçam mutuamente, com pequenas ambiguidades como a filtragem Kalman aparecer tanto no edge quanto nos workers e os pontos GPS ficarem em object storage ou em PostGIS sem decisão final.",
+      "nota": 8
+    }
+  }
+}

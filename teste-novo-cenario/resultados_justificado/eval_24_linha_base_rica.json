@@ -1,0 +1,47 @@
+{
+  "id": 24,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema de controle embarcado em colheitadeira agrícola que otimiza velocidade de corte",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:16+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo a ECU de otimização em malha fechada (sensor fusion + modelo preditivo, latência <50ms, safety-critical) e justifica bem por que é central, embora o diferencial competitivo frente a sistemas de automação já oferecidos por OEMs não seja explicitado.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica produtores médios/grandes, operadores, OEMs/revendas e gestores de frota, e ancora o valor em perdas de grão, combustível e desgaste, mas não quantifica o ganho para o cliente (ex.: % de redução de perdas versus preço da assinatura).",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê HMI touch na cabine, dashboard web, app mobile React Native, API REST/GraphQL, interface OTA/diagnóstico e exportação ISOBUS/ADAPT para terceiros, cobrindo bem os contextos de operador, gestor, OEM e integradores.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê perfis de cultura carregáveis por configuração sem recompilar firmware, HAL por modelo de máquina, níveis de automação contratáveis e modelos ONNX trocáveis, embora a fronteira entre o que é configurável e o que exige re-homologação de segurança não seja detalhada.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o treinamento em batch na nuvem com GPU sob demanda, a visão computacional em NPU separada do loop de controle e os relatórios em jobs noturnos, preservando o determinismo do RTOS.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos por componente e por máquina, mas os números são inconsistentes: $0,40/máquina/mês contra $750–1.590/mês para 500 máquinas, que equivale a $1,50–3,18/máquina, e $0,15 para ~1,5GB/mês de dados celular/satélite é irrealista; além disso, faltam mecanismos explícitos de controle de custo além da retenção hot/cold.",
+      "nota": 5
+    },
+    "monetizacao": {
+      "justificativa": "O modelo híbrido de kit de hardware com margem de 30–40%, OEM e SaaS em três tiers ($49/$129/$249) é coerente, mas a própria proposta admite LTV/CAC de ~1,5–2x, abaixo do patamar saudável, e não incorpora a margem de hardware no LTV.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A separação entre núcleo certificado e otimização evolutiva, o contrato ONNX desacoplado, o OTA com partição A/B e rollback, as APIs versionadas e o monitoramento de drift permitem evoluir sem reescrever, embora trocar modelos que influenciam o controle possa exigir revalidação do safety case.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As camadas, os modos de falha (watchdog de hardware, store-and-forward, operação offline) e o fluxo edge/nuvem se reforçam bem, mas há tensões: Jetson e FreeRTOS não são naturalmente adequados a safety-critical, a inferência de ML no loop conflita com 'não recertificar o núcleo', e os números de custo e LTV não fecham.",
+      "nota": 7
+    }
+  }
+}

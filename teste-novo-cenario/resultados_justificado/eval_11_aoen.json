@@ -1,0 +1,47 @@
+{
+  "id": 11,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Guia de primeiros socorros ilustrado para uso em trilhas e áreas sem sinal",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:13+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um motor de árvore de decisão 100% offline (sintoma → passos ilustrados → ação) com conteúdo validado por profissionais, o que é claro e adequado ao contexto sem sinal; o diferencial depende mais da curadoria e validação do conteúdo do que de tecnologia difícil de replicar.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Segmenta trilheiros, guias/operadores de turismo e bombeiros/defesa civil/ONGs e liga cada canal a um segmento (B2C volume, B2B ticket maior, impresso para quem desconfia de bateria), mas não dimensiona mercado nem analisa concorrentes já existentes em apps de primeiros socorros.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê app mobile, PWA, material impresso com QR codes, wearables e painel web B2B, cada um justificado por contexto de uso, embora a viabilidade de exibir passos ilustrados em relógios e a menção a 'voz' no item_06 sem interface correspondente fiquem pouco detalhadas.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Lista parâmetros concretos (idioma, pacotes regionais de protocolos, nível técnico, branding white-label, contatos de emergência, módulos extras) configurados via formulário que gera um bundle consumido pelo mesmo app sem nova build.",
+      "nota": 9
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o CMS e a geração de bundles versionados em worker assíncrono distribuído via CDN, separado do app cliente, o que é correto, embora o produto quase não tenha processamento pesado ou caro em tempo de uso para isolar.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha infra (~$65/mês) e custo marginal por download e por cliente B2B, mas omite os custos mais relevantes: produção e validação médica contínua do conteúdo e das ilustrações, seguro de responsabilidade civil, taxa de 15-30% das lojas de apps e um suporte B2B de $0,50/mês claramente subestimado.",
+      "nota": 5
+    },
+    "monetizacao": {
+      "justificativa": "Combina freemium B2C, white-label B2B ($49-199/mês) e contratos B2G com LTV/CAC estimados, mas é inconsistente no preço premium ($2,99/mês no item_13 vs. $2,99 único ou $19,99/ano no item_16) e restringir protocolos ou exibir anúncios em um app de emergência gera risco ético e reputacional.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A separação entre conteúdo em schema JSON/YAML versionado e motor de navegação, o core compartilhado com adaptadores finos e o rollout/rollback de bundles via CDN permitem trocar a fonte médica e adicionar interfaces sem reescrever, apesar de a stack ainda estar indefinida (KMP vs. TypeScript, React Native vs. Flutter).",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A premissa offline-first se propaga de forma consistente para o isolamento do CMS, a resiliência a falhas, o custo marginal baixo e a margem alta, mas há incoerências nos preços, no posicionamento de wearables como 'premium' em um produto de segurança crítica e no fluxo fixo do item_07, que não prevê como o 'nível técnico' configurável altera a navegação.",
+      "nota": 7
+    }
+  }
+}

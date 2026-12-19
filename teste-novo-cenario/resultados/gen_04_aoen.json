@@ -1,0 +1,43 @@
+{
+  "id": 4,
+  "tipo": "jogo digital",
+  "ideia": "Jogo narrativo de investigação onde o jogador interroga suspeitos em uma cidade noir",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:37:04+00:00",
+  "resposta": {
+    "fase1_core": "Motor de diálogo investigativo com IA generativa que simula suspeitos com personalidades, álibis e segredos consistentes, capazes de mentir, se contradizer sob pressão e reagir a evidências apresentadas pelo jogador — a experiência de 'interrogatório vivo' é o coração do produto, não a ambientação noir em si",
+    "fase1_mercado": "Jogadores de jogos narrativos/investigação (fãs de Disco Elysium, Her Story, L.A. Noire) e, secundariamente, estúdios indie/educacionais que queiram licenciar o motor para criar seus próprios casos — mercado primário: consumidores de narrative games em PC/mobile; mercado secundário B2B: criadores de conteúdo interativo",
+    "fase1_extensivel": "Sim. O core é uma camada de abstração sobre 'provedor de geração de diálogo + raciocínio de consistência', não acoplado a um único LLM. Define-se uma interface genérica (ex: IDialogueEngine) com adaptadores para diferentes provedores (Claude, GPT, modelo local fine-tuned), permitindo troca de fornecedor sem reescrever a lógica de caso/suspeito",
+    "fase2_interfaces": [
+      "App mobile (iOS/Android) - sessões curtas, touch-first",
+      "Cliente desktop/Steam (PC/Mac) - sessões longas, mouse+teclado, gráficos mais ricos",
+      "Web browser (jogo casual, sem instalação)",
+      "Console (futuro, se validação de mercado justificar)",
+      "SDK/API para parceiros (licenciamento B2B de casos customizados)"
+    ],
+    "fase2_justificativa_mercado": "Mobile abre o mercado casual/mass-market com monetização via microtransações e alto volume; Desktop/Steam abre o mercado de jogadores hardcore dispostos a pagar preço cheio por experiência premium com maior valor por usuário; Web reduz fricção de aquisição (sem download) para testes virais e demos; SDK/API abre receita B2B recorrente (licenciamento) sem custo de aquisição de usuário final",
+    "fase2_service_layer": "Toda lógica de negócio (estado do caso, memória do suspeito, avaliação de evidências, progresso do jogador, regras de vitória/derrota) vive em uma camada de serviços (API REST/GraphQL) independente de UI. Mobile, desktop e web consomem a mesma API; cada cliente é apenas uma camada de apresentação (renderização, input, UX) que chama os mesmos endpoints de 'iniciar caso', 'enviar pergunta', 'apresentar evidência', 'fechar caso'",
+    "fase3_fluxo_fixo": "Fluxo fixo: carregar_caso → inicializar_suspeitos_com_perfil → loop(jogador_pergunta → engine_gera_resposta_consistente_com_perfil → avaliar_pressao/contradição → atualizar_estado_investigação) → jogador_apresenta_veredito → avaliar_resultado_contra_solução_do_caso",
+    "fase3_parametros_configuraveis": [
+      "Definição do caso (crime, vítima, local, linha do tempo)",
+      "Perfis de suspeitos (personalidade, motivação, álibi, segredos, nível de resistência à pressão)",
+      "Lista de evidências e seus efeitos sobre cada suspeito",
+      "Condições de solução/vitória do caso",
+      "Tema visual/narrativo (noir clássico, cyberpunk, histórico, etc.)",
+      "Idioma e localização de diálogos",
+      "Dificuldade (quantidade de pistas, tolerância a erro)",
+      "Branding white-label para clientes B2B"
+    ],
+    "fase3_novo_cliente": "Novo caso (DLC) ou novo cliente B2B (estúdio parceiro) é adicionado via arquivo de configuração/JSON descrevendo caso, suspeitos e evidências, carregado pelo mesmo motor — sem alterar código. Um editor de casos (ferramenta interna) permite que designers de narrativa criem novos conteúdos sem engenheiros",
+    "fase4_core_isolado": "O motor de geração de diálogo (chamadas ao LLM) roda como worker assíncrono separado, consumindo de uma fila (ex: SQS/Redis Queue). O cliente envia pergunta → API enfileira job → worker processa chamada à IA → resultado publicado via WebSocket/polling para o cliente. Isso isola latência e falhas de IA do restante da aplicação (progresso de jogo, autenticação, loja)",
+    "fase4_custo_infra_estimado": "Servidor API (ECS/Fargate ou VPS): $40/mês; Banco de dados (Postgres gerenciado, ex RDS t3.micro): $25/mês; Fila (SQS ou Redis gerenciado): $10/mês; CDN (CloudFront para assets estáticos): $15/mês; Armazenamento (S3 para assets de jogo e logs): $10/mês; Banda (saída de dados): $15/mês. Total infra fixa inicial: ~$115/mês",
+    "fase4_custo_por_cliente": "Cada interrogatório (turno de diálogo) = 1 chamada LLM ≈ $0.015 (tokens de entrada+saída em modelo tipo Sonnet) + $0.001 (storage de log de conversa) + $0.001 (processamento/fila) = ~$0.017/turno. Um caso médio tem ~40 turnos de diálogo = $0.68/caso jogado. Jogador ativo que completa 5 casos/mês = $3.40/mês em custo de IA+infra variável",
+    "fase4_margem_por_cliente": "Plano mobile free-to-play: receita média $2/usuário/mês (ads+IAP) vs custo $1-2/usuário (uso moderado) = margem apertada, sustentável só em alto volume. Plano premium desktop ($15 preço único, ~3h de jogo = 1-2 casos): custo ~$1.36, margem ~$13.64/venda = sustentável. Plano B2B licenciamento ($500-2000/mês por cliente): custo de infra dedicado ~$50-100/mês = margem alta (70-90%). Negócio é sustentável priorizando premium desktop e B2B sobre free mobile puro",
+    "fase4_continuidade": "Se o worker de IA falhar ou a fila travar, o jogador recebe fallback de UI ('suspeito pensando...' com retry automático) sem derrubar login, progresso salvo, loja ou outros casos já carregados — pois esses dados vivem em serviços separados (auth, save-game, store) que não dependem do worker de diálogo",
+    "fase4_manutencao": "Como o motor de IA é acessado via interface abstrata (IDialogueEngine) e roda em worker isolado, trocar de provedor (ex: migrar de Claude para modelo local) exige apenas implementar novo adaptador e fazer deploy rolling do worker, sem downtime da API principal nem do restante do jogo",
+    "monetizacao": "Modelo híbrido: (1) Mobile F2P - grátis com 1 caso, $2.99-4.99 por caso adicional ou $9.99/mês assinatura 'casos ilimitados'; (2) Desktop/Steam Premium - $14.99-19.99 preço único com pacote de 5-8 casos, DLCs de novos casos a $4.99; (3) B2B SaaS/licenciamento - $500-2000/mês por estúdio parceiro usando o motor white-label. Métricas-alvo: CAC mobile ~$1.50/usuário via ads, LTV mobile ~$6-8 (assinatura 3 meses médio), MRR meta inicial $5-10k combinando assinaturas + B2B, margem bruta alvo >60% após ano 1 de otimização de custo de IA",
+    "stack_sugerida": "Backend: Node.js/TypeScript ou Python (FastAPI) para API de serviços; Fila: Redis/BullMQ ou AWS SQS; Worker de IA: processo separado em Python consumindo fila, com adaptadores para Claude API/OpenAI; Banco: PostgreSQL (estado de jogo, progresso) + Redis (cache de sessão); Frontend mobile: Flutter ou React Native; Frontend desktop: Unity ou Godot (para experiência narrativa rica); Frontend web: React; Infra: AWS (Fargate, RDS, S3, CloudFront) ou equivalente DigitalOcean para custo menor em fase inicial"
+  }
+}

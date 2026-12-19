@@ -1,0 +1,20 @@
+{
+  "gerador": "claude-sonnet-5",
+  "avaliador": "claude-opus-5-5",
+  "cli": "2.1.332 (Claude Code)",
+  "opcoes": [
+    "--safe-mode",
+    "--tools",
+    "",
+    "--no-session-persistence"
+  ],
+  "prompts_sha": {
+    "aoen": "f7786543cbed",
+    "arch_flow_rico": "7e97ff47f2b9",
+    "linha_base_rica": "37c984f5f80b",
+    "linha_base_simples": "f1a492f6fea1"
+  },
+  "avaliador_sha": "161c346c8dd0",
+  "com_justificativa": true,
+  "data": "2026-12-19T15:08:45+00:00"
+}

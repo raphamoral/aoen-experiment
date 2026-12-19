@@ -1,0 +1,47 @@
+{
+  "id": 5,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Editor de partituras musicais para compositores transcreverem e imprimirem peças orquestrais completas",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:02+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com precisão o núcleo como o 'layout engine capaz de resolver partituras orquestrais complexas (40+ instrumentos, partes separadas, cues, transposições)', separando-o explicitamente de 'desenhar notas na tela'. Porém sugere no item_17 adaptar Verovio/LilyPond, o que dilui o diferencial proprietário e traz risco de licença GPL no caso do LilyPond.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Delimita bem o público como 'compositores profissionais e estudantes avançados' e 'nicho profissional, disposto a pagar por precisão, não hobbistas casuais'. Não analisa concorrentes consolidados (Sibelius, Finale/Dorico, MuseScore gratuito), o que é crítico para validar a disposição a pagar.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê Desktop, Web, Mobile, plugin para DAWs e portal B2B, cada um justificado por um mercado distinto no item_05. O escopo é ambicioso para um início com cerca de 500 usuários, e a hipótese de que músicos de orquestra 'pagam por acesso/licença' no mobile não é sustentada.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Lista parâmetros concretos (instrumentação, template de página, regras por estilo, idioma, branding, limites e formatos por plano) e afirma que o onboarding exige 'nenhuma linha de código nova'. Tratar 'regras de notação por estilo (clássico, jazz, banda marcial)' como mera configuração é otimista.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola layout, PDF e áudio em 'workers assíncronos separados... orquestrados por fila' com entrega via websocket, e garante no item_14 que a edição continua se o worker cair. Fica sem resposta como a 'edição interativa leve' exibe a partitura em tempo real se o layout engine roda apenas em workers assíncronos.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infra fixa (~$310/mês) e o custo marginal por exportação (~$0.018), chegando a ~$1/cliente/mês. Omite taxas de pagamento, suporte, licenciamento de sample libraries de alta qualidade, custo do tier free e equipe de desenvolvimento, e não descreve mecanismos ativos de controle além dos limites por plano.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Define tiers coerentes (Free com marca d'água, Pro a $15, Studio a $45, Enterprise a partir de $500) com metas de CAC, LTV e conversão. A conta de LTV é inconsistente: $15/mês com churn anual de 25% resulta em cerca de $720, não '$300-400'. A margem de '93%' também ignora custos relevantes.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A IR musical desacoplada dos motores de renderização e áudio, o MusicXML para evitar lock-in e o engine versionado em container com deploy 'blue-green/canary' permitem trocar componentes sem reescrever o core.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "Pipeline fixo, IR, service layer único, workers isolados, configuração por plano e monetização se reforçam mutuamente. Há tensões não resolvidas: o desktop focado em 'impressão profissional' dependeria de API remota (REST/gRPC), o que impede uso offline, e a edição interativa não se concilia com um layout engine assíncrono.",
+      "nota": 7
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": 22,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de máquina de café que controla moagem, temperatura e tempo de extração",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:41:57+00:00",
+  "resposta": {
+    "value_chain": "Usuário final quer uma xícara de café consistente e de qualidade sem intervenção manual → fabricante da máquina quer diferenciação por qualidade de extração e confiabilidade → firmware de controle (moagem, temperatura, tempo de extração) → sensores e atuadores físicos (moedor, resistência, bomba/válvula) → malha de controle em tempo real → opcionalmente telemetria/cloud para diagnóstico remoto e atualização de receitas → dados de uso que retroalimentam ajuste de receitas e manutenção preditiva.",
+    "wardley_map": {
+      "necessidade_do_usuario_cafe_consistente": "produto",
+      "algoritmo_de_controle_de_extracao_ajuste_fino": "sob medida (gênese se usar ML adaptativo por grão/água)",
+      "controle_PID_temperatura": "produto (técnica madura, mas parametrização é sob medida)",
+      "controle_de_moagem_granulometria": "sob medida",
+      "RTOS_kernel": "commodity (FreeRTOS, Zephyr)",
+      "drivers_sensores_temperatura_pressao": "commodity/produto (bibliotecas de fabricantes de chip)",
+      "stack_de_conectividade_wifi_ble": "commodity",
+      "bootloader_OTA": "produto (soluções prontas) tendendo a commodity",
+      "camada_de_seguranca_criptografia": "commodity (TLS, secure boot de fornecedores de silício)",
+      "telemetria_cloud_analytics": "produto",
+      "recomendacao_de_receita_por_ML": "gênese"
+    },
+    "build_buy_decisions": {
+      "construir": "Algoritmo de controle de extração (moagem+temperatura+tempo), máquina de estados de receita e lógica de calibração — é o diferencial competitivo e não existe pronto no mercado com o perfil exato da marca.",
+      "comprar": "RTOS (FreeRTOS/Zephyr), stack Bluetooth/Wi-Fi, bibliotecas de drivers do fabricante do microcontrolador, biblioteca de criptografia/secure boot do SoC.",
+      "commodity": "Protocolos de conectividade (BLE/Wi-Fi), sistema de arquivos flash, mecanismo genérico de OTA (ex.: MCUboot) — reinventar aqui não gera vantagem competitiva e aumenta risco de bugs de segurança."
+    },
+    "core_domain": "Motor de Controle de Extração (receita adaptativa de moagem, temperatura e tempo): é o domínio que determina a qualidade sensorial do café e a diferenciação de marca, justificando investimento sob medida e PhD-level tuning (ex.: compensação por altitude, dureza da água, tipo de grão).",
+    "bounded_contexts": {
+      "Receita_e_Extracao": "Linguagem ubíqua: receita, perfil de extração, curva de temperatura, pressão, TDS (total dissolved solids), ratio água/café.",
+      "Controle_de_Hardware": "Linguagem ubíqua: atuador, PWM, setpoint, PID, sensor, calibração, duty cycle.",
+      "Manutencao_e_Diagnostico": "Linguagem ubíqua: ciclo de vida do componente, desgaste, descalcificação, código de erro, autodiagnóstico.",
+      "Conectividade_e_OTA": "Linguagem ubíqua: pacote de firmware, versão, assinatura, rollback, dispositivo pareado.",
+      "Telemetria_e_Analytics": "Linguagem ubíqua: evento de uso, lote de café, satisfação implícita, métrica de qualidade de xícara."
+    },
+    "context_mapping": {
+      "Receita_e_Extracao -> Controle_de_Hardware": "Cliente-Fornecedor: Receita define setpoints, Hardware executa; Hardware expõe camada anticorrupção para abstrair diferenças entre revisões de placa.",
+      "Controle_de_Hardware -> Manutencao_e_Diagnostico": "Parceria: compartilham modelo de sensores e eventos de falha em tempo real.",
+      "Conectividade_e_OTA -> Receita_e_Extracao": "Cliente-Fornecedor: OTA entrega novas versões de receita; Receita não conhece detalhes de transporte/assinatura.",
+      "Telemetria_e_Analytics -> Receita_e_Extracao": "Conformista/camada anticorrupção: Analytics consome eventos sem poder alterar o domínio de controle, protegendo o core domain de acoplamento externo."
+    },
+    "team_topologies": {
+      "time_de_fluxo_receita_extracao": "Dono do core domain (algoritmo de extração), ciclo de vida completo do firmware de receita.",
+      "time_de_plataforma_firmware_base": "Fornece RTOS configurado, HAL, pipeline de build/flash, framework de testes em bancada e simuladores, como self-service para os times de fluxo.",
+      "time_subsistema_complicado_seguranca_OTA": "Especialistas em secure boot, assinatura criptográfica e protocolo de atualização remota — complexidade isolada por exigir expertise rara.",
+      "time_de_habilitacao_qualidade_sensorial": "Baristas/cientistas de alimentos e engenheiros de controle que ajudam o time de fluxo a calibrar receitas, sem assumir ownership operacional."
+    },
+    "cognitive_load": "Cada time de fluxo foca em um bounded context único (ex.: só receita e extração), delegando RTOS, drivers e OTA ao time de plataforma via APIs e SDKs bem documentados, reduzindo a necessidade de conhecimento profundo de hardware de baixo nível ou criptografia.",
+    "interaction_modes": {
+      "Receita_Extracao_com_Plataforma": "X-as-a-Service: plataforma oferece HAL e toolchain prontos para uso.",
+      "Receita_Extracao_com_Habilitacao_Qualidade": "Facilitação: sessões periódicas de calibração sensorial, sem dependência contínua.",
+      "Seguranca_OTA_com_demais_times": "X-as-a-Service: expõe mecanismo de assinatura/publish de firmware como serviço interno padronizado."
+    },
+    "flow_optimization": "O fluxo é otimizado isolando o core domain (receita/extração) de mudanças em hardware e conectividade via camadas anticorrupção; o principal gargalo histórico é o ciclo de teste em bancada física para validar novas receitas, mitigado com simuladores de hardware (digital twin) no pipeline do time de plataforma para acelerar o feedback antes de testes físicos.",
+    "independent_streams": "Cada bounded context publica contratos estáveis (HAL para hardware, protocolo de pacote assinado para OTA, schema de eventos para telemetria), permitindo que o time de Receita_e_Extracao evolua algoritmos sem esperar releases de Conectividade_e_OTA ou Telemetria_e_Analytics, e vice-versa.",
+    "interfaces": [
+      "HAL (Hardware Abstraction Layer) para sensores de temperatura/pressão e atuadores de moagem/bomba",
+      "API de receita (setpoints de moagem, temperatura, tempo)",
+      "Protocolo de pacote OTA assinado",
+      "Barramento de eventos de telemetria (MQTT/CoAP)",
+      "Interface BLE/Wi-Fi de pareamento com app do usuário",
+      "API de diagnóstico e códigos de erro"
+    ],
+    "escalabilidade": "Escala principalmente pela base instalada de dispositivos (frota), não por tráfego de usuários: o backend de telemetria/OTA escala horizontalmente via filas (MQTT broker) e armazenamento de séries temporais particionado por device_id; o firmware em si escala 'de graça' pois cada máquina é autônoma e só se comunica esporadicamente com a cloud.",
+    "custo_infra_estimado": "Broker MQTT gerenciado (ex. AWS IoT Core): $80/mês para ~10k dispositivos; Banco de telemetria (TimescaleDB/RDS): $60/mês; S3 para pacotes de firmware/OTA: $15/mês; CDN para distribuição de OTA: $20/mês; Observabilidade (logs/alertas): $30/mês. Total estimado: ~$205/mês para frota inicial de até 10 mil máquinas.",
+    "custo_por_cliente": "Cada máquina envia ~30 eventos de telemetria/dia: ingestão MQTT ($0.0001/evento) + storage time-series ($0.00005/evento) = $0.0002/dia ≈ $0.006/mês por dispositivo. OTA trimestral: download de pacote de 2MB via CDN ≈ $0.0002/máquina/trimestre. Custo total de infraestrutura por máquina ≈ $0.007/mês, desprezível frente ao custo de hardware/BOM do dispositivo físico.",
+    "monetizacao": "Modelo B2B2C de licenciamento embarcado: fabricante da máquina paga licença one-time por unidade de firmware (ex.: $5-15/unidade, incluída no BOM) + taxa de suporte/atualização anual opcional de $2/dispositivo/ano para OTA e novas receitas premium (ex.: perfis de extração para grãos especiais vendidos como add-on de $4,99 cada). Monetização secundária via dados agregados e anônimos de qualidade de extração vendidos como insight para torrefadoras parceiras. Métricas: LTV por máquina ≈ licença inicial + (anos de vida útil × taxa anual) ≈ $5 + (8 anos × $2) = $21; CAC é absorvido pelo fabricante do hardware, não pelo usuário final.",
+    "stack_sugerida": "MCU com RTOS (FreeRTOS ou Zephyr) em C/C++, HAL vendor-specific (ex. STM32 HAL), MCUboot para secure OTA, mbedTLS/wolfSSL para criptografia, BLE/Wi-Fi via stack do SoC (ex. ESP-IDF se usar ESP32); backend cloud em AWS IoT Core + Timestream/TimescaleDB + Lambda para processamento de eventos + S3/CloudFront para distribuição de firmware; app mobile em Flutter ou React Native para pareamento e seleção de receitas."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 2,
+  "tipo": "jogo digital",
+  "ideia": "Jogo de plataforma cooperativo para dois jogadores que controlam sombras ligadas por luz",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:39+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define claramente a mecânica de sombras ligadas por luz (física de luz/sombra, sincronização de movimento dependente e regras de puzzle) como core domain sob medida, e delega engine, netcode, autenticação e distribuição a produtos e commodities de mercado.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta posiciona o jogo como indie co-op premium e estima CAC via influenciadores e preço, mas não analisa concorrentes do gênero, tamanho do público nem o que diferencia o jogo comercialmente além da mecânica.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "A proposta prevê co-op local/split-screen, online P2P, Remote Play Together e várias lojas e consoles, mas não detalha adaptações de input/UI por plataforma; as seis APIs listadas são internas, não interfaces de uso.",
+      "nota": 6
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta não prevê comportamento configurável sem código, como níveis ou puzzles data-driven, ferramentas de autoria, parâmetros de dificuldade ou acessibilidade ajustáveis; cita apenas o hot-reload do editor como ganho de iteração.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta isola a sincronização de rede em um subsistema complicado atrás de uma camada anticorrupção e prevê servidores dedicados sob demanda via Agones/Kubernetes, mas não trata o custo de processamento da simulação de luz/sombra no cliente.",
+      "nota": 6
+    },
+    "consideracao_custo": {
+      "justificativa": "A proposta detalha custos por serviço (Photon por CCU, PlayFab por evento, Steam CDN gratuito, S3 ~$5-15) e por jogador ativo (~$0,0215/mês), usando a arquitetura P2P/relay como alavanca de controle, embora as premissas de uso sejam pouco fundamentadas.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "A proposta adota compra única de $14,99-$19,99 com DLC a $4,99 e calcula LTV (~$21,49), margem após a taxa de loja (~$15) e CAC ($3-5), um modelo viável para o gênero, mas sem conversão de instalação em venda nem impacto do co-op exigir uma ou duas cópias.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A proposta usa camadas anticorrupção sobre SDKs e lojas, contratos estáveis entre gameplay e netcode e trata a escalada para host autoritativo como opcional, mas deixa a escolha de engine em aberto (Unity ou Godot), o que acopla fortemente o core e dificulta trocar depois.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "A proposta alinha contextos delimitados, topologia de times, interações e APIs de forma consistente, com pequenas tensões entre 'física determinística' e o netcode host/P2P via Mirror/Photon, e entre 'majoritariamente offline' e os custos de relay.",
+      "nota": 8
+    }
+  }
+}

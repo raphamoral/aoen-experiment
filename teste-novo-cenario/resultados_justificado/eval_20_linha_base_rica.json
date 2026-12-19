@@ -1,0 +1,47 @@
+{
+  "id": 20,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de geladeira industrial que controla temperatura e alerta falhas de refrigeração",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:08:25+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege o loop de controle em tempo real (PID/histerese) como núcleo por ser crítico à segurança, mas isso é requisito básico de qualquer controladora; os elementos que de fato diferenciariam (previsão de falha de compressor por tendência de corrente, relatórios HACCP/ANVISA) aparecem só como processamento de suporte no item_09.",
+      "nota": 6
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica segmentos concretos (cozinhas industriais, supermercados, frigoríficos, farmacêuticas, distribuidoras), três perfis de usuário (operador, manutenção, gestor multiunidade) e uma dor clara (perda de perecíveis e risco sanitário/financeiro), embora não dimensione o mercado nem cite concorrentes.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Lista display local, dashboard web, app mobile, API REST/GraphQL, Modbus/RS-485/CAN para BMS legados, webhooks para sistemas de manutenção e canais SMS/e-mail/push, cobrindo operador no local, gestor remoto e integração máquina-a-máquina.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "O ConfigProfile versionado por device/site, aplicado em tempo de execução sem recompilar (faixas por tipo de produto, histerese, degelo), mais feature flags por contrato no backend, cobre bem a variação por cliente, faltando detalhar a validação e a segurança dos limites configuráveis.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa explicitamente o caminho crítico simples e determinístico no MCU das análises estatísticas, detecção de anomalias e relatórios de conformidade, que rodam em batch assíncrono na nuvem com workers e fila.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura central (~$235/mês até ~200 devices) e o custo unitário (~$0.12 por device em Wi-Fi vs ~$3.12 com SIM), com contas consistentes e destaque para a conectividade celular como principal driver, mas não propõe alavancas de controle (agregação/compressão de mensagens, envio por delta, retenção em camadas).",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Combina hardware ($150-400) com SaaS em tiers por device ($9/$19/$35) coerentes com as funcionalidades, mas o LTV de $34.200 ignora churn e margem bruta, o payback desconsidera o subsídio do hardware, e o tier Básico ($9) fica apertado se o device usar SIM ($3).",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Prevê OTA assinado com rollback automático, versionamento semântico de firmware e schemas, HIL, rollout canary, migrações versionadas e API retrocompatível com firmware antigo em campo, o que permite evoluir sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (offline-first, autonomia do device e escala horizontal estão alinhados), mas há tensões: o modo seguro de 'desligar compressor' em falha de sensor tende a aquecer a câmara e contradiz a proteção do produto (um ciclo de compressor temporizado seria mais seguro), e o fallback de SMS via modem pressupõe hardware celular em todos os devices, inclusive no cenário Wi-Fi que foi precificado sem SIM.",
+      "nota": 7
+    }
+  }
+}

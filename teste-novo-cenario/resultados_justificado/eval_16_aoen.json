@@ -1,0 +1,47 @@
+{
+  "id": 16,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Utilitário de linha de comando que compara estruturas de bancos de dados entre ambientes",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:50+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza o núcleo como um 'motor de introspecção e diff estrutural' que calcula um 'diff semântico — não textual' com 'classificação de risco (breaking change vs. aditivo)', o que é um diferencial concreto frente a comparações textuais, embora não explique como a semântica de procedures/views será tratada além de metadados.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica um público específico ('equipes médias (10-200 devs) que sofrem com drift de schema não documentado', incluindo 'SaaS multi-tenant on-premise') e mapeia proposta de valor por segmento no item_05, mas não analisa concorrentes estabelecidos nem diferenciação competitiva explícita.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê cinco interfaces (CLI, plugin CI/CD, Dashboard Web, API REST/webhook, extensão VSCode) e justifica cada uma por contexto de uso, como 'CI/CD plugin atende times que querem gate automático em pipelines', todas como 'clientes' sem lógica de negócio própria.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista sete dimensões configuráveis, incluindo 'regras de severidade customizadas', e afirma que o 'onboarding é 100% configuração, zero linha de código nova' via YAML/JSON ou dashboard, porém ignora como as credenciais de produção serão armazenadas e protegidas nesses arquivos e no SaaS.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o motor em 'um worker separado' que consome 'jobs de uma fila (Redis/BullMQ ou SQS)' com job_id e DLQ, mas não trata como workers na nuvem alcançarão bancos em redes privadas dos clientes (falta agente/runner local) nem conflito com a CLI 'standalone'.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha base fixa de '~$87/mês' por componente e custo por operação de '≈ $0.001', o que é coerente com processamento só de CPU, mas a margem de '~94%' omite custos de suporte, desenvolvimento, segurança e vendas, e não prevê limites/controle para diffs de schemas muito grandes.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Propõe tiers Free/Team ($49)/Business ($199)/Enterprise com funil via 'CLI open-source', o que é viável, porém as métricas 'CAC ~$50' e 'churn <3%/mês' são otimistas e não fundamentadas, e o MRR de ~$8880 no primeiro ano é modesto para sustentar o time.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A interface de 'drivers de introspecção plugáveis' com 'AST de schema' normalizada e o contrato 'schema do job na fila' permitem adicionar SGBDs e trocar a tecnologia do motor 'sem alterar o motor de diff' nem API/CLI, além de 'rolling update sem downtime' do worker stateless.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (core sem IA sustenta margens, driver plugável sustenta onboarding por configuração), mas há tensões: a CLI é 'binário standalone' e ao mesmo tempo 'apenas enfileira o job', o worker em 'Python/Go' é pareado com 'BullMQ' (específico de Node), e a stack permanece indefinida ('Go ou Python').",
+      "nota": 7
+    }
+  }
+}

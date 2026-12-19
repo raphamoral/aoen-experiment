@@ -1,0 +1,47 @@
+{
+  "id": 15,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca de validação de formulários reutilizável para aplicações web em diferentes frameworks",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:36+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o 'Validation Engine' como motor declarativo 100% desacoplado de UI, com adapters como camadas finas, o que é um núcleo claro, mas pouco diferenciado frente a soluções agnósticas já consolidadas (Zod, Yup, Vest), que não são citadas nem contrastadas.",
+      "nota": 6
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica como público times com múltiplos frameworks que precisam de regras consistentes (fintechs com CPF/CNPJ, e-commerces) e a dor da duplicação divergente, mas não analisa concorrentes nem justifica por que esses times pagariam em vez de usar alternativas gratuitas.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Lista API programática do core, hooks/composables/directives por framework (React, Vue, Angular, Svelte, vanilla), DSL de schema, interface de plugins, i18n, CLI de geração a partir de TypeScript/OpenAPI e dashboard web, cobrindo bem contextos distintos de uso.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê schemas declarativos em JSON, dicionários de i18n externos e adapters sem estilo imposto, mas regras novas dependem de 'validadores customizados' registrados via código, então a configuração por cliente sem código é apenas parcial.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola as validações assíncronas de rede com debounce de 300-500ms, cancelamento via AbortController e cache em memória por sessão, além de processar telemetria em batch noturno, o que é adequado ao perfil client-side da biblioteca.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos por componente (docs em Vercel $0-20, backend em Fly.io $10-25, Postgres $15, Sentry $0-26, total ~$25-86/mês) e custo marginal de ~$0,07/cliente agregando eventos por sessão, demonstrando controle explícito de custos.",
+      "nota": 9
+    },
+    "monetizacao": {
+      "justificativa": "Define open-core MIT com Pro a $29/mês e Enterprise a $299-999/mês e metas de LTV/CAC, mas cobrar por validadores como CPF/CNPJ (amplamente disponíveis grátis) é uma proposta frágil e converter 300-500 clientes pagantes de ~20k downloads/mês é otimista.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Monorepo com pacotes versionados independentemente via semver e Changesets, testes de contrato entre adapters, matriz de CI por versões de framework e ciclo de deprecação (aviso em minor, remoção em major) permitem evoluir sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "O engine desacoplado sustenta os adapters finos, os contratos (Validator, Adapter, Error) sustentam testes de contrato e o modelo client-side justifica custo marginal quase nulo, com decisões bem encadeadas, apenas com a monetização destoando do valor técnico entregue.",
+      "nota": 8
+    }
+  }
+}

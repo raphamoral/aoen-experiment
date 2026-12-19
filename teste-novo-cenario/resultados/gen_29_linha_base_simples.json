@@ -1,0 +1,27 @@
+{
+  "id": 29,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema interno de folha de pagamento customizado para cálculo de salários e benefícios",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:33:59+00:00",
+  "resposta": {
+    "o_que_construir": "Sistema interno de folha de pagamento para cálculo automatizado de salários, descontos, impostos, benefícios (VR/VA, plano de saúde, etc.) e geração de holerites, com controle de funcionários, cargos, departamentos e regras trabalhistas/fiscais.",
+    "como_comecar": "Levantamento de requisitos legais e trabalhistas (CLT, INSS, IRRF, FGTS, convenções coletivas) junto a RH/jurídico, modelagem do domínio (funcionário, cargo, verba, benefício, competência), definição das regras de cálculo e protótipo do motor de folha com um conjunto pequeno de funcionários para validação antes de integrar com sistemas de ponto e RH existentes.",
+    "tecnologias": "Backend em linguagem com tipagem forte (Java/Kotlin ou .NET/C#) para regras de negócio críticas, API REST/GraphQL, mensageria (Kafka/RabbitMQ) para processamento assíncrono em lote, motor de regras (Drools ou regras versionadas em código) para legislação variável, autenticação corporativa (SSO/LDAP/AD).",
+    "banco_dados": "Banco relacional (PostgreSQL ou SQL Server) para dados transacionais e consistência forte, com histórico versionado de verbas/benefícios por competência; armazenamento de holerites/documentos em storage de arquivos (ex.: bucket privado) com log de auditoria imutável para rastreabilidade fiscal.",
+    "interfaces": [
+      "Painel administrativo web para RH (cadastro de funcionários, cargos, benefícios, execução da folha)",
+      "Portal do colaborador (consulta de holerite, informe de rendimentos, benefícios)",
+      "API de integração com sistemas de ponto, ERP e contabilidade",
+      "Painel de auditoria e relatórios gerenciais/contábeis",
+      "Exportação para órgãos governamentais (eSocial, DARF, etc.)"
+    ],
+    "usuarios": "Equipe de RH e departamento pessoal, gestores (aprovação de verbas/variáveis), colaboradores (consulta de holerite e benefícios), contabilidade/fiscal e auditoria interna/externa.",
+    "escalabilidade": "Sistema interno com carga previsível (processamento em lote mensal/quinzenal concentrado em poucos dias), então escalabilidade é mais sobre throughput em janelas de fechamento: processamento em lote paralelizado por departamento/filial, filas assíncronas para cálculo em massa, separação entre carga transacional (consultas diárias) e carga de cálculo pesado (fechamento de folha).",
+    "custos": "Custos concentrados em infraestrutura on-premise ou cloud privada (por exigências de compliance e dados sensíveis de RH), licenciamento de motor de regras se comercial, manutenção contínua por mudanças na legislação trabalhista/tributária, e custo de integração com sistemas legados de ponto/ERP.",
+    "monetizacao": "Sistema interno (uso corporativo próprio), sem monetização direta — valor vem da redução de custo operacional, conformidade legal e eliminação de erros/multas trabalhistas; não é produto comercial a terceiros.",
+    "stack_sugerida": "Backend: Java/Spring Boot ou .NET/C# | Banco: PostgreSQL ou SQL Server | Fila: RabbitMQ ou Kafka | Motor de regras: Drools ou regras versionadas custom | Frontend: React/Angular (padrão corporativo) | Auth: SSO/LDAP/Active Directory | Infra: Kubernetes em cloud privada ou on-premise, com backups e trilha de auditoria obrigatórios"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": 10,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Dicionário de línguas indígenas brasileiras com pronúncia em áudio e tradução offline",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:32:53+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do usuário (falante, aprendiz, pesquisador ou comunidade indígena que quer consultar, aprender ou preservar uma língua) → Busca de termo/expressão → Exibição de tradução e contexto cultural → Reprodução de áudio de pronúncia nativa → Uso offline em região sem conectividade → Contribuição/validação de novos termos por falantes nativos e linguistas → Curadoria e revisão comunitária → Atualização e sincronização do pacote de dados no dispositivo",
+    "wardley_map": {
+      "necessidade_do_usuario": "comoditizado (visível, mas não construído por nós)",
+      "catalogo_lexico_multilingue": "sob medida (core, não existe pronto para línguas indígenas brasileiras)",
+      "gravacao_e_curadoria_de_audio_nativo": "gênese/sob medida (dados raros, dependem de parceria com comunidades e linguistas)",
+      "motor_de_busca_e_fuzzy_matching_offline": "produto (bibliotecas existentes adaptáveis)",
+      "sincronizacao_e_armazenamento_offline_mobile": "produto (SQLite, soluções de sync já maduras)",
+      "reproducao_de_audio": "commodity (players nativos de SO)",
+      "autenticacao_e_contas": "commodity (Auth0/Firebase Auth)",
+      "hospedagem_cdn_storage": "commodity (cloud providers)",
+      "app_shell_ui": "produto (frameworks mobile maduros)",
+      "transcricao_fonetica_IPA": "sob medida (adaptação linguística específica)",
+      "ferramenta_de_contribuicao_colaborativa": "sob medida/produto (fluxo de validação específico do domínio)"
+    },
+    "build_buy_decisions": {
+      "construir": [
+        "Catálogo léxico multilíngue estruturado por língua indígena, com metadados linguísticos (core domain)",
+        "Pipeline de curadoria e validação de áudio/tradução por especialistas e comunidades",
+        "Motor de transcrição fonética (IPA) adaptado às línguas indígenas",
+        "Ferramenta de contribuição comunitária com fluxo de revisão"
+      ],
+      "comprar_ou_usar_pronto": [
+        "Autenticação (Firebase Auth/Auth0) - não é diferencial competitivo",
+        "Armazenamento de áudio e sincronização (S3 + CDN) - commodity madura",
+        "Banco de dados local offline (SQLite/Realm) - solução de prateleira",
+        "Framework mobile (React Native/Flutter) - acelera entrega sem perder qualidade",
+        "Serviço de analytics (PostHog/Mixpanel) - não é core"
+      ],
+      "razao": "O diferencial do produto está no corpus linguístico curado e validado culturalmente, não na infraestrutura técnica genérica. Investir engenharia onde não há solução de mercado (dados de línguas indígenas) e comprar tudo que já é commodity (storage, auth, sync)."
+    },
+    "core_domain": "Curadoria e Validação Linguística — o corpus lexical-fonético-cultural de línguas indígenas brasileiras, sua estrutura de dados e o processo de validação por falantes nativos/linguistas é o que gera vantagem competitiva e valor de preservação cultural; nenhum concorrente genérico possui esse dado.",
+    "bounded_contexts": [
+      {
+        "contexto": "Catálogo Linguístico",
+        "linguagem_ubiqua": "língua, verbete, variante dialetal, classe gramatical, campo semântico, etimologia"
+      },
+      {
+        "contexto": "Curadoria e Validação",
+        "linguagem_ubiqua": "contribuição, revisor, falante nativo, status de aprovação, conflito de variante, consenso comunitário"
+      },
+      {
+        "contexto": "Áudio e Pronúncia",
+        "linguagem_ubiqua": "gravação, locutor, transcrição fonética (IPA), qualidade de áudio, sotaque regional"
+      },
+      {
+        "contexto": "Experiência Offline",
+        "linguagem_ubiqua": "pacote de idioma, versão de sincronização, download, cache local, conflito de merge"
+      },
+      {
+        "contexto": "Conta e Comunidade",
+        "linguagem_ubiqua": "usuário, perfil de contribuidor, reputação, comunidade indígena vinculada, permissão"
+      }
+    ],
+    "context_mapping": [
+      "Catálogo Linguístico (fornecedor) ↔ Curadoria e Validação (cliente): relação cliente-fornecedor, pois a Curadoria consome e propõe alterações ao catálogo publicado",
+      "Curadoria e Validação ↔ Áudio e Pronúncia: parceria, já que validação de texto e validação de áudio avançam juntas no mesmo fluxo de revisão",
+      "Catálogo Linguístico → Experiência Offline: camada anticorrupção, traduzindo o modelo rico de dados linguísticos em pacotes compactos e versionados para consumo mobile",
+      "Conta e Comunidade ↔ todos os contextos: fornecedor comum (upstream) via contrato de identidade/permissão estável"
+    ],
+    "team_topologies": [
+      {
+        "time": "Time de Fluxo - Catálogo e Curadoria",
+        "tipo": "stream-aligned",
+        "escopo": "dono do domínio central: catálogo linguístico + fluxo de contribuição/validação"
+      },
+      {
+        "time": "Time de Fluxo - Experiência Offline Mobile",
+        "tipo": "stream-aligned",
+        "escopo": "app mobile, sincronização, UX de busca e áudio offline"
+      },
+      {
+        "time": "Time de Plataforma",
+        "tipo": "platform",
+        "escopo": "infraestrutura comum: auth, storage/CDN, pipelines de build, observabilidade, como self-service para os times de fluxo"
+      },
+      {
+        "time": "Time de Subsistema Complicado - Processamento de Áudio e Fonética",
+        "tipo": "complicated-subsystem",
+        "escopo": "normalização de áudio, geração/validação de transcrição IPA, expertise linguística especializada"
+      },
+      {
+        "time": "Time Habilitador - Linguística e Relação Comunitária",
+        "tipo": "enabling",
+        "escopo": "apoia os times de fluxo com conhecimento antropológico/linguístico e articulação com comunidades indígenas, sem assumir ownership operacional"
+      }
+    ],
+    "cognitive_load": "Cada time de fluxo possui no máximo 1-2 bounded contexts sob sua responsabilidade direta. O time de Catálogo e Curadoria não lida com detalhes de processamento de áudio (delegado ao subsistema complicado) nem com infraestrutura (delegada à plataforma). O time de Experiência Offline Mobile consome o catálogo via API/contrato versionado, sem conhecer regras de validação linguística. O time habilitador reduz a carga ao transferir conhecimento especializado em vez de ficar como dependência permanente.",
+    "interaction_modes": [
+      "Plataforma → times de fluxo: X-as-a-Service (self-service de infra, auth, storage)",
+      "Subsistema Complicado de Áudio/Fonética → Catálogo e Curadoria: X-as-a-Service (API de transcrição/validação fonética) com colaboração pontual em casos ambíguos",
+      "Time Habilitador de Linguística → times de fluxo: facilitação temporária (workshops, definição de critérios de validação cultural)",
+      "Catálogo e Curadoria ↔ Experiência Offline Mobile: colaboração no início para desenhar o contrato de pacote offline, migrando para X-as-a-Service (API versionada) em regime"
+    ],
+    "flow_optimization": "O fluxo de valor é otimizado isolando o ciclo de contribuição-validação-publicação (gargalo humano, dependente de falantes nativos e linguistas) do ciclo técnico de entrega mobile (automatizável e rápido). O principal gargalo está na validação cultural/linguística, que não escala com engenharia — mitigado com ferramentas assíncronas de revisão, priorização por língua/urgência e incentivos à comunidade contribuidora. Gargalo secundário: sincronização de pacotes grandes de áudio em conexões lentas, mitigado com download incremental por categoria/campo semântico.",
+    "independent_streams": "Catálogo/Curadoria evolui e publica novas versões de língua sem exigir deploy do app mobile, via contrato de API versionado e pacotes offline desacoplados. O app mobile pode lançar features de UX/offline sem esperar novo conteúdo linguístico. A plataforma evolui storage/CDN sem impactar a lógica de domínio. O subsistema de áudio/fonética pode trocar sua tecnologia de processamento internamente sem afetar consumidores, desde que o contrato de IPA/áudio normalizado seja mantido.",
+    "interfaces": [
+      "API REST/GraphQL de consulta ao catálogo linguístico (idioma, verbete, tradução, áudio)",
+      "API de contribuição e submissão de verbetes/áudio para revisão",
+      "Contrato de pacote offline versionado (bundle por língua, formato compactado)",
+      "API interna de processamento/validação fonética (texto → IPA)",
+      "Webhook/evento de publicação de nova versão de língua (para disparar sincronização)",
+      "API de identidade e permissões (Conta e Comunidade)"
+    ],
+    "escalabilidade": "Escala horizontalmente por: (1) CDN para distribuição de pacotes de áudio/dados, reduzindo carga no backend; (2) arquitetura offline-first que desloca a maior parte do processamento para o dispositivo do usuário, tornando o custo de servidor quase independente do volume de uso diário; (3) separação entre tráfego de leitura (consulta ao dicionário, cacheável) e escrita (contribuições, baixo volume); (4) processamento de áudio/fonética como fila assíncrona, escalando sob demanda. O gargalo de crescimento é o número de línguas/verbetes curados, não o tráfego técnico.",
+    "custo_infra_estimado": "Servidor/API (ex: AWS Fargate ou Render, 2 instâncias pequenas): $40-60/mês; Banco de dados gerenciado (RDS PostgreSQL pequeno): $25-40/mês; Storage de áudio (S3, ~50GB iniciais): $5-10/mês; CDN (CloudFront, tráfego moderado): $15-30/mês; Fila/processamento assíncrono (SQS + Lambda): $5-10/mês; Observabilidade (logs/monitoramento básico): $10/mês. Total estimado inicial: aproximadamente $100-160/mês para até ~10 mil usuários ativos/mês",
+    "custo_por_cliente": "Download médio de pacote offline de uma língua (texto+áudio comprimido) ≈ 30MB. Custo de CDN por GB ≈ $0,02-0,05 → $0,0006-0,0015 por download de pacote. Consulta de busca (sem rede após download) = custo zero de servidor. Sincronização mensal de atualizações (≈5MB) ≈ $0,0001-0,00025/usuário/mês. Armazenamento de contribuições enviadas por usuário ativo (poucos KB) ≈ $0,00005/mês. Custo total estimado por usuário ativo/mês: aproximadamente $0,002-0,005 (menos de 1 centavo), dado o modelo offline-first que minimiza chamadas de servidor recorrentes",
+    "monetizacao": "Modelo freemium com componente de impacto social: Plano Gratuito - acesso ilimitado a 1-2 línguas, anúncios opcionais ou patrocínio institucional (ONGs, universidades, governo); Plano Premium ($2,99-4,99/mês ou $24,99/ano) - acesso offline a todas as línguas catalogadas, download ilimitado de pacotes, sem anúncios, suporte a contribuição avançada; Plano Institucional/Educacional ($99-499/mês) - licenciamento para escolas, universidades e órgãos públicos (FUNAI, museus, ONGs de preservação cultural) com relatórios de uso e API de integração; Doações/Grants - captação via fundações de preservação cultural e linguística (ex: Instituto Socioambiental, UNESCO). Métricas-alvo: CAC baixo (~$1-2, via parcerias com ONGs/universidades e orgânico), LTV estimado de $15-30 no plano Premium anual, MRR inicial projetado de $500-2.000 nos primeiros 6 meses com crescimento orgânico via comunidades indígenas e acadêmicas",
+    "stack_sugerida": {
+      "mobile": "React Native ou Flutter (offline-first com SQLite/Realm embutido)",
+      "backend": "Node.js (NestJS) ou Python (FastAPI) para APIs de catálogo e contribuição",
+      "banco_de_dados": "PostgreSQL (dados estruturados do catálogo) + Redis (cache de busca)",
+      "storage_audio": "Amazon S3 ou Cloudflare R2",
+      "cdn": "CloudFront ou Cloudflare CDN para distribuição de pacotes offline",
+      "processamento_fonetico": "serviço Python dedicado com bibliotecas de fonética/IPA, isolado como subsistema complicado",
+      "fila_assincrona": "AWS SQS + Lambda (ou Celery/Redis) para pipeline de validação de áudio",
+      "autenticacao": "Firebase Auth ou Auth0",
+      "observabilidade": "Sentry + Grafana/Prometheus ou Datadog (plano básico)",
+      "ci_cd": "GitHub Actions"
+    }
+  }
+}

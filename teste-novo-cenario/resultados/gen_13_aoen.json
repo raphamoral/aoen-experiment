@@ -1,0 +1,41 @@
+{
+  "id": 13,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Aplicativo de identificação de plantas e fungos comestíveis por fotos armazenadas localmente",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:37:39+00:00",
+  "resposta": {
+    "fase1_core": "Motor de identificação por imagem com avaliação de risco de comestibilidade — não é apenas 'qual espécie é essa', mas 'esta espécie é segura para consumo, com que confiança, e quais são as espécies tóxicas parecidas (lookalikes) que podem causar confusão'. O diferenciador real é o sistema de alerta de segurança baseado em confiança + base de lookalikes tóxicos, pois erro aqui tem consequência física (intoxicação/morte).",
+    "fase1_mercado": "Foragers e entusiastas de micologia/botânica, caminhantes e campistas, preppers/sobrevivencialistas, comunidades rurais e off-grid, e secundariamente escolas/educação ambiental. Mercado-alvo inicial: usuários de atividades outdoor que precisam de resposta offline (sem sinal de internet na trilha).",
+    "fase1_extensivel": "Sim. O motor de inferência é abstraído atrás de uma interface de 'classificador de espécies' que pode trocar de backend (modelo on-device TFLite/CoreML, modelo cloud próprio, ou API de terceiros como Pl@ntNet/iNaturalist) sem alterar o restante do sistema. A base de dados de espécies e lookalikes é versionada e desacoplada do código do app, permitindo trocar/atualizar fornecedor de modelo sem reescrever a aplicação.",
+    "fase2_interfaces": [
+      "App mobile (iOS/Android) — uso principal em campo, offline-first",
+      "App web — consulta, catálogo de espécies, histórico, comunidade",
+      "API/SDK B2B — para integração em apps de trilha, lojas de equipamento outdoor, apps de parques nacionais",
+      "Painel web de administração — para parceiros white-label configurarem região/branding"
+    ],
+    "fase2_justificativa_mercado": "Mobile abre o mercado de usuários finais em campo (o uso real acontece na trilha, sem internet). Web abre o mercado de planejamento/pesquisa antes ou depois da atividade e comunidade de entusiastas. API/SDK B2B abre o mercado de parceiros (fabricantes de equipamento, parques, seguradoras de saúde) que querem embutir a funcionalidade sem construir do zero, monetizando o core sem depender de usuário final direto.",
+    "fase2_service_layer": "Toda a lógica de identificação, cálculo de confiança, consulta a lookalikes tóxicos e geração de alertas vive em um serviço de domínio (IdentificationService) com contrato fixo de entrada (imagem + geolocalização opcional) e saída (espécie, confiança, nível de risco, avisos). Mobile, web e API B2B apenas consomem esse serviço — a UI nunca decide regras de negócio, só apresenta o resultado.",
+    "fase3_fluxo_fixo": "Foto capturada → pré-processamento (crop/normalização) → inferência no classificador → cruzamento com banco de espécies regional → cálculo de score de confiança → verificação de lookalikes tóxicos → geração de alerta de segurança (se aplicável) → apresentação do resultado ao usuário. Esse pipeline não muda entre clientes.",
+    "fase3_parametros_configuraveis": [
+      "Região geográfica (dataset de flora/fauna local)",
+      "Idioma e unidades de medida",
+      "Limiar mínimo de confiança para exibir/alertar resultado",
+      "Lista priorizada de espécies tóxicas por região",
+      "Branding/white-label (logo, cores, nome) para parceiros B2B",
+      "Disclaimers legais por país/jurisdição",
+      "Ativação de módulos premium (revisão humana, histórico ilimitado)"
+    ],
+    "fase3_novo_cliente": "Novo parceiro B2B recebe um arquivo/dashboard de configuração onde define região, idioma, branding e nível de rigor de alerta — sem precisar de deploy de código novo. O fluxo de identificação é reutilizado integralmente; só os parâmetros mudam.",
+    "fase4_core_isolado": "O motor de inferência on-device roda local e síncrono (rápido, grátis, sem rede). Para o tier premium, a revisão por especialista humano e a inferência cloud de alta precisão rodam como worker assíncrono separado, consumindo de uma fila (ex.: SQS/Redis) — a falha ou lentidão desse worker não impede o usuário de obter uma identificação básica on-device.",
+    "fase4_custo_infra_estimado": "Servidor API (auth, sync, orquestração): $100/mês. RDS PostgreSQL (metadados de usuários e espécies): $50/mês. CDN (distribuição de atualizações de modelo e imagens de referência): $20/mês. S3 (armazenamento de versões de modelo e dataset de imagens): $30/mês. Banda (egress de updates do app/modelo): $50/mês. Fila/worker GPU para revisão premium (instância sob demanda): $80/mês. Total base: ~$330/mês antes de escalar usuários.",
+    "fase4_custo_por_cliente": "Tier gratuito: inferência 100% on-device, custo marginal ~$0 por identificação (apenas fração do custo de distribuição do app, amortizado em toda a base). Tier premium: cada identificação em nuvem com revisão = $0.02 (GPU/inferência) + $0.005 (storage da imagem) + $0.002 (banda) = $0.027/operação. Cliente premium médio com 50 identificações em nuvem/mês = 50 × $0.027 = $1,35/mês de custo direto.",
+    "fase4_margem_por_cliente": "Plano premium a $4,99/mês - custo direto de $1,35/mês = margem bruta de ~$3,64/mês por cliente (73%), antes de ratear infra fixa (~$330/mês) pela base de assinantes. Com 200+ assinantes premium, a infra fixa é diluída e o negócio se torna sustentável; abaixo disso, o B2B white-label (receita fixa por licença) sustenta o caixa.",
+    "fase4_continuidade": "O app funciona 100% offline para identificação básica (modelo on-device), então queda do backend cloud ou do worker de revisão por especialista não impede o uso principal — apenas desativa temporariamente o recurso premium de segunda opinião.",
+    "fase4_manutencao": "O modelo on-device é versionado e distribuído via CDN/S3; trocar de arquitetura de modelo (ex.: migrar de TFLite para ONNX, ou trocar de provedor de IA no backend de revisão) é feito publicando uma nova versão no pipeline de distribuição, sem alterar o contrato do IdentificationService nem exigir atualização obrigatória imediata do app.",
+    "monetizacao": "Modelo freemium com camada B2B: Free (identificação on-device ilimitada, espécies comuns, sem revisão especializada) — funciona como aquisição/funil. Premium $4,99/mês ou $39,99/ano (identificação em nuvem de alta precisão, revisão por especialista humano para casos de fungos de alto risco, histórico ilimitado, banco de dados regional completo offline). B2B White-label: licença anual $2.000–$10.000/ano para parques nacionais, lojas de equipamento outdoor e seguradoras de saúde (programas de prevenção de intoxicação). Métricas-alvo: ARPU premium ~$4,99/mês, LTV ≈ $4,99 × 18 meses = ~$90, CAC estimado $10–15 via comunidades de foraging e app stores, LTV:CAC ≈ 6:1 (saudável), MRR crescendo via conversão free→premium (meta 3–5%) somado a contratos B2B recorrentes.",
+    "stack_sugerida": "Mobile: Flutter ou React Native com TensorFlow Lite/Core ML para inferência on-device. Backend: Python (FastAPI) para API de sync, auth e orquestração do tier premium. ML: PyTorch para treino, exportado para TFLite/ONNX; modelo cloud de alta precisão servido em instância com GPU (ex.: AWS/SageMaker) para revisão. Banco: PostgreSQL + PostGIS (dados regionais geoespaciais). Fila: Redis/SQS para revisão assíncrona por especialista. Storage: S3 (ou compatível) para imagens e versões de modelo. CDN: CloudFront para distribuição de updates de modelo."
+  }
+}

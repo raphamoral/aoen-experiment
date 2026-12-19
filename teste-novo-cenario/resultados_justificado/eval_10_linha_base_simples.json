@@ -1,0 +1,47 @@
+{
+  "id": 10,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Dicionário de línguas indígenas brasileiras com pronúncia em áudio e tradução offline",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:06+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o funcionamento 100% offline com pacotes de idioma independentes contendo áudio nativo gravado por falantes e busca fuzzy fonética para grafias variantes, o que é claro e relevante, embora o diferencial real dependa mais do acervo curado do que de tecnologia proprietária.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Lista públicos variados (escolas indígenas e não-indígenas, linguistas, comunidades em revitalização, tradutores, turistas, ONGs e órgãos públicos) e propõe validação com FUNAI, ISA e universidades, mas não prioriza segmentos nem dimensiona a demanda.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê app mobile offline, painel web CMS para linguistas, API REST/GraphQL para terceiros e PWA leve para escolas com conectividade limitada, cobrindo bem contextos de uso distintos.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Há extensibilidade via schema multilíngue, pacotes por idioma e CMS para cadastro de verbetes sem código, mas não se prevê configuração por cliente (ex.: secretarias B2G escolherem idiomas, regras de exibição ou permissões culturais sobre conteúdo sensível).",
+      "nota": 5
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa o CMS central com PostgreSQL da geração de pacotes exportáveis (JSON + áudio compactado) servidos via CDN e consultados localmente em SQLite, isolando a distribuição pesada, embora não descreva explicitamente um pipeline assíncrono de transcodificação de áudio.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Identifica custos de armazenamento/banda mitigados por Opus/AAC e CDN R2, backend modesto em Railway/Fly.io ou servidor institucional, e reconhece curadoria, pagamento justo a falantes e gravação em campo como o maior custo real, sem porém estimar valores.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Propõe modelo sem fins lucrativos sustentado por editais (MEC, MinC), licenciamento para editoras, doações e oferta B2G com relatórios pedagógicos, preservando o acesso gratuito às comunidades, o que é coerente, mas depende fortemente de financiamento instável e não aborda governança/consentimento sobre licenciar conteúdo indígena.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "O schema extensível desenhado antes de escalar, pacotes de idioma independentes, sincronização incremental por deltas e API para integrações futuras permitem adicionar línguas e interfaces sem reescrita.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As escolhas (Flutter + Drift offline, PostgreSQL como fonte mestre gerando pacotes, CDN para áudio, hospedagem de baixo custo e modelo social) se reforçam mutuamente, com leve indecisão entre Firebase e backend próprio e entre NestJS e FastAPI.",
+      "nota": 8
+    }
+  }
+}

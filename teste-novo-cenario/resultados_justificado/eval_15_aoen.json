@@ -1,0 +1,47 @@
+{
+  "id": 15,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca de validação de formulários reutilizável para aplicações web em diferentes frameworks",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:35+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define um núcleo claro, a função pura validate(schema, data, context) que roda idêntica em client, server e qualquer framework, mas a afirmação de ser 'o único motor' isomórfico é frágil diante de concorrentes estabelecidos como Zod, Yup e Valibot, que já são agnósticos e isomórficos.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica bem o público, 'times em empresas médias/grandes com múltiplos squads usando frameworks diferentes' e builders no-code, e a dor da validação duplicada, porém não dimensiona o mercado nem analisa por que esses times trocariam soluções já adotadas.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê adapters para React, Vue, Angular, Svelte e Web Components, validação server-side em Node com o mesmo schema e um Cloud Dashboard, cobrindo contextos de uso de forma ampla e coerente.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista oito dimensões configuráveis (regras, i18n, gatilhos, debounce, cross-field, origem do schema, plugins, telemetria) e um schema registry remoto, mas o onboarding via 'npm install + arquivo de configuração JSON/TS' ainda exige integração em código, e não detalha como regras 'custom fn' seriam configuradas sem código.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o worker de telemetria em fila BullMQ/Redis e o microsserviço de IA desacoplado via fila 'para que falhas ou lentidão da IA nunca afetem a validação', embora afirme que a lib 'roda 100% client-side' apesar de prever um adapter server-side.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infra base (~$105/mês) e custos marginais por cliente, com o ponto forte de que a validação roda no browser a 'custo marginal zero', mas o rateio depende de ~50 clientes pagantes sem cenário de escala e ignora custos de suporte dedicado/SLA do Enterprise e de manutenção dos adapters open-source.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O modelo open-core com Pro a $29 e Enterprise a $299+ cobrando por 'colaboração/visibilidade (dashboard, IA, SSO)' é viável e conhecido, porém a conversão de 3-5% dos usuários OSS e o CAC <$50 são premissas otimistas sem validação, e as margens de ~99% desconsideram custos de pessoal.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Adapters sem lógica de regra fazem 'corrigir ou evoluir uma regra no core propagar para todos os frameworks', validadores são plugáveis e LLM/fila ficam atrás de interfaces como SuggestionProvider e QueueAdapter, permitindo evoluir sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (core puro → adapters finos → custo marginal zero → monetização em add-ons Cloud), mas há tensões não resolvidas: o item 14 garante funcionamento com serviços fora do ar enquanto o item 8 admite schema vindo de 'API remota', cuja indisponibilidade afetaria a validação, e o item 10 diz '100% client-side' contrariando o adapter server-side.",
+      "nota": 7
+    }
+  }
+}

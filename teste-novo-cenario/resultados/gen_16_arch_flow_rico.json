@@ -1,0 +1,69 @@
+{
+  "id": 16,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Utilitário de linha de comando que compara estruturas de bancos de dados entre ambientes",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:33:39+00:00",
+  "resposta": {
+    "value_chain": "Necessidade do usuário (garantir paridade de schema entre ambientes dev/staging/prod e evitar falhas de deploy) -> CLI de comparação -> Conectores de banco de dados -> Motor de introspecção de schema -> Motor de diff -> Geração de relatório/script de migração -> Integração em pipelines CI/CD",
+    "wardley_map": {
+      "necessidade_usuario": "commodity (comparar schemas é um problema bem conhecido)",
+      "conectores_bancos_dados_sql": "commodity (drivers JDBC/ODBC, libs nativas maduras)",
+      "motor_introspeccao_schema": "produto (bibliotecas existentes, pouca diferenciação)",
+      "motor_diff_algoritmo": "sob medida (lógica de comparação semântica e regras customizadas é o diferencial)",
+      "geracao_script_migracao": "sob medida (gerar DDL seguro e reversível é complexo e específico)",
+      "cli_interface": "produto (padrões de CLI bem estabelecidos: flags, output formats)",
+      "integracao_ci_cd": "produto (plugins para GitHub Actions, GitLab CI já têm padrões)",
+      "suporte_multi_db_nosql": "sob medida/gênese (suporte a bancos não relacionais ainda é nicho)"
+    },
+    "build_buy_decisions": {
+      "construir": "Motor de diff semântico, gerador de scripts de migração reversíveis, regras de comparação customizáveis - é o core da proposta de valor",
+      "comprar_usar_commodity": "Drivers de conexão (pg, mysql2, node-oracledb), bibliotecas de parsing SQL (sqlglot, ANTLR grammars), frameworks de CLI (Cobra, Click, Commander)",
+      "razao": "Conectividade e parsing são problemas resolvidos; investir ali desperdiça esforço. O diferencial está no algoritmo de comparação e na qualidade/segurança dos scripts gerados"
+    },
+    "core_domain": "Motor de comparação e reconciliação de schemas (diff semântico que entende equivalências entre tipos, ordenação de colunas irrelevante, constraints, índices, e gera migrações seguras)",
+    "bounded_contexts": {
+      "conectividade_introspeccao": "Linguagem: conexão, driver, credencial, snapshot de schema, introspecção",
+      "comparacao_diff": "Linguagem: diferença, adição, remoção, alteração, conflito, regra de ignorar, equivalência semântica",
+      "geracao_migracao": "Linguagem: script DDL, migração, rollback, ordem de execução, dependência",
+      "relatorio_apresentacao": "Linguagem: formato de saída (JSON/HTML/texto), severidade, resumo, exit code",
+      "configuracao_perfis": "Linguagem: ambiente, perfil de conexão, regras de exclusão, allowlist/denylist"
+    },
+    "context_mapping": {
+      "conectividade_introspeccao_para_comparacao_diff": "cliente-fornecedor (diff depende do snapshot normalizado produzido pela introspecção)",
+      "comparacao_diff_para_geracao_migracao": "cliente-fornecedor (migração consome o resultado do diff)",
+      "configuracao_perfis_para_todos": "parceria (define parâmetros usados transversalmente)",
+      "relatorio_apresentacao_para_comparacao_diff": "camada anticorrupção (traduz modelo interno de diff para formatos de saída externos sem vazar detalhes internos)"
+    },
+    "team_topologies": {
+      "time_fluxo": "Time único de produto CLI (dado o escopo pequeno), dono do fluxo completo: introspecção -> diff -> relatório -> migração",
+      "time_plataforma": "Não necessário nesta fase (projeto pequeno); poderia emergir se virar suite de ferramentas de dados compartilhando infraestrutura de parsing SQL",
+      "subsistema_complicado": "Equipe/especialista dedicado ao parser SQL multi-dialeto e normalização de tipos entre SGBDs, se a complexidade crescer",
+      "time_habilitacao": "Consultoria interna temporária para ajudar o time de fluxo a adotar boas práticas de parsing de AST SQL e testes de compatibilidade multi-banco"
+    },
+    "cognitive_load": "Escopo mantido pequeno isolando parsing/normalização de SQL (potencial subsistema complicado) do core de diff; cada novo driver de banco é um plugin isolado atrás de uma interface comum, evitando que o time central precise entender internals de cada SGBD",
+    "interaction_modes": {
+      "time_fluxo_com_subsistema_complicado": "X-as-a-Service (consome API de parsing normalizado sem precisar entender o dialeto SQL específico)",
+      "time_fluxo_com_habilitacao": "colaboração temporária durante onboarding de novos dialetos de banco",
+      "comunidade_oss": "colaboração via contribuições de novos conectores de banco"
+    },
+    "flow_optimization": "Fluxo otimizado via arquitetura de plugins: adicionar suporte a novo banco não bloqueia o motor de diff. Gargalo potencial é a normalização de tipos entre SGBDs heterogêneos (ex. mapear tipos Oracle para Postgres); mitigado com camada de tipos canônicos intermediária",
+    "independent_streams": "Fluxos de valor por feature (novo conector, nova regra de diff, novo formato de output) são independentes porque cada um implementa uma interface estável (Connector, DiffRule, OutputFormatter) sem acoplamento entre si",
+    "interfaces": [
+      "CLI (flags, stdin/stdout, exit codes)",
+      "Interface Connector (conectar, introspeccionar schema)",
+      "Interface DiffRule (comparar e classificar diferenças)",
+      "Interface OutputFormatter (JSON, HTML, texto, SARIF)",
+      "Interface MigrationGenerator (gerar DDL de reconciliação)",
+      "Arquivo de configuração (YAML/TOML) para perfis de conexão e regras de exclusão",
+      "Plugin API para novos conectores de banco"
+    ],
+    "escalabilidade": "Como CLI, escala horizontalmente por execução (sem estado compartilhado); para uso enterprise, pode evoluir para um modo servidor/SaaS com fila de jobs para comparações agendadas e dashboard histórico, escalando via workers stateless atrás de uma fila (SQS/Redis)",
+    "custo_infra_estimado": "Fase CLI open-source: custo mínimo - apenas CI/CD e hospedagem de binários: GitHub Actions (free tier), CDN de releases: $0-5/mês (GitHub Releases). Fase SaaS opcional futura: Servidor (ECS/Fargate): $40/mês, RDS Postgres (metadados): $25/mês, Redis (fila): $15/mês, S3 (relatórios/históricos): $5/mês",
+    "custo_por_cliente": "Modo CLI: custo marginal ~$0 por execução (roda na máquina do usuário). Modo SaaS futuro: cada comparação = $0.002 (CPU/execução) + $0.0005 (storage do relatório) + $0.001 (transferência) = ~$0.0035/comparação. Cliente rodando 500 comparações/mês = ~$1.75/mês de custo direto",
+    "monetizacao": "Open-core: CLI básico grátis (open-source) para adoção; Pro ($19/mês por usuário - formatos avançados, regras customizadas, suporte a mais SGBDs); Team ($99/mês - integração CI/CD, histórico compartilhado, SSO); Enterprise (customizado - SaaS com dashboard, auditoria, suporte dedicado). Métricas: CAC baixo via distribuição open-source/Homebrew/npm, LTV estimado $500-1500 para planos Team/Enterprise, MRR alvo inicial via conversão de usuários free para Pro (~2-5% conversão)",
+    "stack_sugerida": "Go (binário único, cross-platform, performance) com Cobra para CLI; sqlglot ou ANTLR para parsing SQL; drivers nativos (lib/pq, go-sql-driver/mysql, godror); testes com testcontainers para validar contra bancos reais; distribuição via Homebrew, npm wrapper, e releases binários no GitHub"
+  }
+}

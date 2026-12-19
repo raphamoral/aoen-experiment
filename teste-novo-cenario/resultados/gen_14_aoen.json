@@ -1,0 +1,42 @@
+{
+  "id": 14,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Metrônomo e afinador musical para músicos praticarem instrumentos sem depender de conexão",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:29:55+00:00",
+  "resposta": {
+    "fase1_core": "Motor de processamento de áudio em tempo real, 100% client-side/offline: detecção de pitch (afinador) via FFT/autocorrelação e gerador de pulso temporal preciso (metrônomo) com baixa latência, independente de qualquer backend ou conexão.",
+    "fase1_mercado": "Músicos independentes (estudantes, amadores e profissionais) que praticam em qualquer lugar — ensaios, estúdios sem wifi, deslocamento, salas de aula de música — sem depender de internet. Mercado-alvo inicial: músicos individuais (B2C), expansível para escolas de música e academias (B2B2C).",
+    "fase1_extensivel": "Sim. O core é dividido em duas engines plugáveis por interface (ex: Web Audio API, AVAudioEngine, AudioTrack/Oboe nativo). A lógica de detecção de pitch e geração de clique é abstraída em uma camada de algoritmo (DSP puro, sem dependência de SDK de terceiros), permitindo trocar a engine de áudio por plataforma sem reescrever a lógica musical.",
+    "fase2_interfaces": [
+      "App mobile nativo (iOS/Android) - uso offline primário",
+      "Web app (PWA instalável, funciona offline via Service Worker)",
+      "Desktop (Electron/Tauri) para estúdios e produtores",
+      "Plugin/widget embarcável para apps de ensino de música (white-label)"
+    ],
+    "fase2_justificativa_mercado": "Mobile abre o mercado de músicos em prática individual (maior volume, uso diário). Web/PWA abre o mercado de usuários casuais que não querem instalar app (menor fricção, aquisição via SEO/compartilhamento). Desktop abre o mercado de estúdios e produtores profissionais que ensaiam em telas maiores. O widget embarcável abre o mercado B2B de escolas e plataformas de ensino (EdTech musical) que querem a funcionalidade sem construí-la.",
+    "fase2_service_layer": "Uma camada de serviço comum (MetronomeService, TunerService) expõe contratos (iniciar, parar, ajustar BPM, calibrar frequência de referência) que cada interface consome via binding nativo. A lógica musical (cálculo de divisões rítmicas, algoritmo de afinação, temperamentos) vive nessa camada compartilhada, e cada plataforma só implementa a camada de I/O de áudio e UI.",
+    "fase3_fluxo_fixo": "Fluxo fixo: captura de áudio (microfone) ou geração de clique → processamento DSP (FFT/autocorrelação ou agendamento de pulso) → normalização do resultado → exibição visual/sonora ao usuário. Esse pipeline não muda entre clientes.",
+    "fase3_parametros_configuraveis": [
+      "Afinação de referência (440Hz, 432Hz, customizável)",
+      "Temperamento/escala (igual, afinações alternativas para instrumentos específicos)",
+      "Instrumento alvo (guitarra, violino, baixo, voz — define faixas de frequência esperadas)",
+      "BPM e assinatura de tempo padrão",
+      "Padrões rítmicos/subdivisões pré-configuradas",
+      "Tema visual e branding (para white-label B2B)",
+      "Idioma e notação musical (cifra vs partitura)",
+      "Limites de uso por tier (gratuito vs premium)"
+    ],
+    "fase3_novo_cliente": "Onboarding B2B via painel de configuração: escola de música cadastra tenant, define branding, instrumentos focados e limites de alunos — tudo via JSON de configuração consumido pelo app/widget embarcável, sem deploy de código novo. B2C simplesmente baixa o app e ajusta preferências locais.",
+    "fase4_core_isolado": "Como o processamento é local (sem servidor para o core de áudio), o isolamento acontece na camada do dispositivo: o motor DSP roda em thread/worker de áudio dedicado (AudioWorklet na web, thread de alta prioridade no nativo) separado da UI thread, garantindo que travamentos de renderização não afetem a precisão do metrônomo/afinador. Funcionalidades de nuvem (sync de configurações, analytics, conta premium) rodam em microserviço separado, assíncrono, que nunca bloqueia o uso offline.",
+    "fase4_custo_infra_estimado": "Infra mínima pois o core roda no dispositivo do usuário: Servidor de sync/auth (API leve): $20-40/mês (ex: Railway/Render). Banco (Postgres gerenciado para contas e configs): $15-25/mês (ex: Supabase/RDS). CDN para distribuição de assets/PWA: $5-10/mês (Cloudflare). Armazenamento de preferências/backup: $5/mês (S3). Total estimado: ~$50-80/mês para suportar até dezenas de milhares de usuários, pois não há processamento pesado centralizado.",
+    "fase4_custo_por_cliente": "Custo marginal por usuário é quase zero, já que o processamento de áudio ocorre no dispositivo do cliente (sem custo de API de IA/GPU). Custo real está em: sync de conta = ~0.001 requisição ao banco = $0.0001/usuário/mês; armazenamento de config = $0.0005/usuário/mês. Total ≈ $0.001-0.002/usuário/mês para usuários gratuitos. Para tier B2B com analytics agregados, adicionar ~$0.01/aluno/mês de processamento de métricas.",
+    "fase4_margem_por_cliente": "Com custo marginal próximo de zero por usuário, mesmo um plano gratuito é sustentável para o core. Plano premium (ex: $4.99/mês) gera margem de ~99.9% sobre custo de infra, já que o diferencial pago é features (afinação avançada, temas, sem anúncios) e não processamento pesado. Modelo B2B com white-label (ex: $99/mês por escola) tem margem ainda maior por diluir custo fixo entre muitos alunos.",
+    "fase4_continuidade": "Como o core (metrônomo/afinador) roda 100% offline no dispositivo, a falha do backend de sync/conta não afeta a funcionalidade principal — o app continua funcionando normalmente sem internet. Apenas recursos acessórios (sync entre dispositivos, backup) ficam indisponíveis temporariamente.",
+    "fase4_manutencao": "A engine DSP é isolada atrás da Service Layer com interface abstrata; pode-se trocar o algoritmo de detecção de pitch (ex: de autocorrelação para YIN algorithm) ou a lib de áudio nativa sem alterar a camada de serviço ou a UI, via atualização de app que não depende de mudança de infraestrutura de servidor.",
+    "monetizacao": "Modelo freemium: Tier Gratuito (metrônomo básico + afinador cromático simples, com anúncios) → aquisição de volume. Tier Premium ($3.99-4.99/mês ou $29.99/ano): sem anúncios, temperamentos alternativos, padrões rítmicos avançados, temas, sync entre dispositivos. Tier B2B/White-label ($49-199/mês por escola): branding customizado, dashboard de progresso de alunos, embed em plataforma de ensino. Métricas-alvo: CAC baixo (<$2 via app stores/orgânico, já que é utilidade de nicho com boa retenção), LTV estimado em $25-40 para premium (assumindo 8-10 meses de retenção média), MRR crescendo via conversão free-to-paid (~3-5% típico de apps de utilidade musical) e expansão B2B.",
+    "stack_sugerida": "Mobile: React Native ou Flutter com módulos nativos de áudio (AVAudioEngine/Oboe) para baixa latência real. Web/PWA: Web Audio API + AudioWorklet, Service Worker para offline-first. Desktop: Tauri (mais leve que Electron) reaproveitando o core web. Backend leve (sync/auth): Node.js/Fastify ou Supabase (BaaS) com Postgres. Algoritmo DSP: implementação própria de FFT/YIN em C++ compilado para WASM (web) e módulos nativos (mobile), garantindo performance consistente entre plataformas."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 17,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca gráfica para renderizar gráficos estatísticos interativos em aplicações desktop",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:04+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege explicitamente o 'Render Engine' baseado em GPU (bgfx/wgpu-native sobre Vulkan/DX12/Metal/OpenGL) como núcleo do qual dependem API, bindings e eventos, ligando-o a métricas concretas como FPS, latência e milhões de pontos, embora renderização GPU de gráficos já seja oferecida por concorrentes e o diferencial competitivo frente a eles não seja articulado.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define bem o público (apps científicas, financeiras e industriais em Qt, WPF/.NET e PyQt) e a dor de 'não depender de navegador/web stack', mas não analisa concorrentes estabelecidos nem dimensiona o mercado, e cita contextos pouco compatíveis com GPU nativa, como Tkinter e 'Jupyter desktop'.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê C API com ABI estável, bindings para C#, Python, Java e C++, Theme Editor desktop, interface de plugin IRenderable/IChartType, CLI de build e API de exportação PNG/SVG/PDF, cobrindo bem os diferentes contextos de uso.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Oferece Theme Editor e temas/layouts serializados em JSON/XML sem necessidade de código, mas boa parte da variação (feature flags em tempo de compilação, plugins, tiers de licença) ainda exige intervenção de desenvolvedor, e o próprio comportamento do gráfico permanece definido via API.",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o processamento pesado (LTTB, binning, layout de escalas não-lineares, geometria de heatmaps) em thread pool separado da thread de UI/render com double-buffering, além de separar o Data Pipeline como módulo próprio e conter exceções de callbacks na fronteira da C API.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura mínima (licenciamento, Postgres, CDN, artefatos, CI multiplataforma) em ~$100-250/mês e estima ~$0.03/cliente/mês ao deslocar o processamento para o dispositivo, mas subestima o principal custo real, que é a engenharia para manter quatro bindings, vários backends gráficos e suporte, e o CI com runners macOS tende a superar a faixa estimada.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Estrutura tiers Community/Pro ($49/dev/mês)/Enterprise ($2.000-10.000/ano) com conversão-alvo de 3-5%, LTV de ~$1.200 e CAC de $150-300, coerentes entre si, porém não justifica as premissas de retenção, não endereça a fronteira open source vs. recursos pagos (como impedir o fork do core) nem a aceitação de verificação de licença/telemetria em ambientes industriais offline.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "A C API com ABI estável e versionamento semântico, os bindings em repositórios separados, o sistema de plugins e os testes de regressão visual por screenshot diffing em CI multiplataforma permitem evoluir o motor sem quebrar as APIs de linguagem.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (o core GPU em C++ justifica a C API estável, que viabiliza bindings múltiplos; o processamento client-side explica o custo baixo de infraestrutura e o licenciamento por assento), com pequenas tensões, como uma interface orientada a objetos (IRenderable) exposta numa ABI C e a promessa de zero-copy versus a conversão em 'buffers tipados' do pipeline.",
+      "nota": 8
+    }
+  }
+}

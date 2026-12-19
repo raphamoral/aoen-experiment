@@ -1,0 +1,41 @@
+{
+  "id": 27,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de gestão de frota interno para monitorar manutenção e rotas de caminhões",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:39:32+00:00",
+  "resposta": {
+    "fase1_core": "O núcleo diferenciador é o motor de correlação telemetria-manutenção: ingere dados de rota (GPS, odômetro, sensores de motor/horímetro) e histórico de manutenção para gerar alertas preditivos de falha e recomendações de manutenção preventiva antes da quebra, reduzindo tempo de caminhão parado. Visto como fluxo: Entrada (telemetria + registros de oficina) → Transformação (regras/modelo preditivo de desgaste) → Saída (ordem de serviço + rota ajustada).",
+    "fase1_mercado": "Mercado-alvo primário: a própria empresa dona da frota (uso interno, redução de custo operacional e downtime). Mercado-alvo secundário (evolução natural): transportadoras, distribuidoras e empresas de construção civil com frota própria de caminhões que sofrem com manutenção não planejada.",
+    "fase1_extensivel": "Sim. O core não depende de um fornecedor único de GPS/telemetria: existe uma camada de ingestão com adaptadores (ex: Traccar, Geotab, rastreadores OEM) atrás de uma interface comum de 'eventos de telemetria'. Trocar o provedor de rastreamento não exige reescrever o motor de regras/predição.",
+    "fase2_interfaces": [
+      "Painel web para gestores de frota (visão consolidada, KPIs, alertas)",
+      "App mobile para motoristas (checklist pré-viagem, rota do dia, reporte de problemas)",
+      "App/tablet para equipe de manutenção/oficina (ordens de serviço, histórico do veículo)",
+      "API/Webhook para integração com ERP, sistema de compras de peças e folha de abastecimento",
+      "Dashboard executivo (custos consolidados, disponibilidade de frota, relatórios gerenciais)"
+    ],
+    "fase2_justificativa_mercado": "Cada interface atende um perfil de usuário com contexto operacional distinto: gestor (escritório, decisões), motorista (campo, baixa tolerância a complexidade, uso offline-first), oficina (chão de fábrica, foco em ordens de serviço), integração (sistemas corporativos existentes, sem interação humana direta) e diretoria (consumo de dados agregados). Para uso interno, cada 'interface' abre um segmento de adoção dentro da própria empresa; se evoluir para produto externo, cada uma abre um mercado de comprador diferente (operação vs. TI vs. C-level).",
+    "fase2_service_layer": "Toda regra de negócio (cálculo de manutenção preventiva, score de risco do veículo, otimização de rota, custo por km) vive em uma camada de serviços (API REST/GraphQL) central. As interfaces (web, mobile, oficina, API externa) são clientes puros dessa camada, sem lógica de negócio duplicada — apenas renderização e captura de dados.",
+    "fase3_fluxo_fixo": "Ingestão de telemetria → normalização dos dados → aplicação de regras de manutenção/predição → geração de alerta ou ordem de serviço → recálculo de rota considerando disponibilidade do veículo → notificação às interfaces pertinentes.",
+    "fase3_parametros_configuraveis": [
+      "Intervalos de manutenção por tipo/modelo de veículo (km, horas, tempo calendário)",
+      "Limites de alerta (temperatura do motor, nível de óleo, desgaste de pneu, km restante)",
+      "Provedor/adaptador de telemetria usado por filial ou veículo",
+      "Regras de permissão e hierarquia de usuários por filial/unidade de negócio",
+      "Restrições de rota (peso máximo, horário de circulação, pedágios, zonas restritas)",
+      "Layout e métricas exibidas em relatórios/dashboard por unidade"
+    ],
+    "fase3_novo_cliente": "Onboarding de uma nova filial, unidade de negócio ou (futuramente) empresa externa é feito via cadastro de frota + parametrização de regras de manutenção + configuração do adaptador de telemetria já existente — sem escrever ou alterar código.",
+    "fase4_core_isolado": "O motor de predição de manutenção e otimização de rota roda como worker assíncrono separado da API principal, consumindo uma fila (ex: SQS/RabbitMQ). A API apenas publica eventos de telemetria na fila; o worker processa, grava resultado e publica notificação. Pode escalar horizontalmente de forma independente do restante do sistema (CRUD, autenticação, dashboards).",
+    "fase4_custo_infra_estimado": "Servidor API (ECS/EC2 t3.medium): $35/mês | Worker de processamento (EC2/Fargate, escala sob demanda): $40/mês | Banco de dados (RDS Postgres + PostGIS, db.t3.small): $45/mês | Fila (SQS): $5/mês | Armazenamento de logs/telemetria histórica (S3): $10/mês | CDN para app web (CloudFront): $5/mês | Banda estimada: $10/mês. Total base: ~$150/mês para a frota interna inicial (até ~50 veículos).",
+    "fase4_custo_por_cliente": "Cada veículo gera ~1 evento de telemetria/min = 1.440 eventos/dia. Custo por evento processado (fila + worker + gravação): ~$0.00003 (SQS) + $0.00002 (compute) + $0.00001 (storage) ≈ $0.00006/evento. Por veículo/mês (43.200 eventos): ~$2,60/veículo/mês de processamento. Se a 'unidade cliente' for uma filial com 20 caminhões: custo direto ≈ $52/mês + rateio proporcional de infra fixa (API, banco, dashboard) ≈ $30/mês → total ≈ $82/mês por filial de 20 veículos (~$4,10/veículo/mês).",
+    "fase4_margem_por_cliente": "Caso o modelo evolua para SaaS B2B cobrando $8/veículo/mês (plano Standard): receita por filial de 20 veículos = $160/mês; custo calculado = $82/mês; margem bruta ≈ $78/mês (48%). Sustentável desde que o volume de telemetria não cresça desproporcionalmente ao preço cobrado — recomenda-se monitorar custo real por veículo a cada reajuste de plano.",
+    "fase4_continuidade": "A API e os dashboards continuam operando normalmente mesmo se o worker preditivo cair, pois os eventos ficam retidos na fila (com DLQ para falhas) até o worker voltar — não há perda de dados nem indisponibilidade do restante do sistema (login, cadastro, consulta de histórico).",
+    "fase4_manutencao": "Como o worker se comunica com o resto do sistema apenas via contrato de mensagens na fila (schema versionado), é possível substituir o algoritmo/modelo de predição ou trocar o provedor de telemetria implementando um novo worker e fazendo deploy azul-verde, sem parar a ingestão nem a API principal.",
+    "monetizacao": "Como uso interno, tratar cada filial/unidade de negócio como centro de custo com chargeback interno (ex: $4-5/veículo/mês rateado ao orçamento da filial) para medir ROI do sistema. Caso vire produto externo (B2B), modelo sugerido: Starter ($6/veículo/mês, até 20 veículos, 1 integração) | Business ($10/veículo/mês, ilimitado, múltiplas integrações, suporte prioritário) | Enterprise (preço customizado, SLA, API dedicada). Métricas a acompanhar: MRR = Σ(veículos ativos × plano), CAC estimado por canal de vendas B2B (~$300-500 por conta fechada em SaaS de frota), LTV = ARPU médio × tempo médio de retenção (frotas tendem a ter contratos longos, 24-36 meses) — LTV:CAC alvo ≥ 3:1.",
+    "stack_sugerida": "Backend: Python (FastAPI) ou Node (NestJS) para API; worker assíncrono em Python (Celery/RQ) ou Go para processamento de telemetria. Banco: PostgreSQL + extensão PostGIS para dados geoespaciais/rotas. Fila: AWS SQS ou RabbitMQ. Frontend web: React + TypeScript. Mobile: React Native ou Flutter (motorista/oficina, com suporte offline-first). Infra: AWS (ECS/Fargate, RDS, S3, SQS, CloudFront) ou equivalente GCP. Observabilidade: Grafana + Prometheus para monitorar custo e saúde do worker do core."
+  }
+}

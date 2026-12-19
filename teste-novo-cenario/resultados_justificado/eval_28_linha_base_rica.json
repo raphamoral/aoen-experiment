@@ -1,0 +1,47 @@
+{
+  "id": 28,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Ferramenta interna de biblioteca universitária para controlar empréstimos e reservas de livros",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:47+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o 'Loan Engine' como núcleo central, com limites por perfil, cálculo de multas, prioridade de fila e disponibilidade, e explica o risco de inconsistências (livro emprestado a duas pessoas, fura-fila); porém é um núcleo transacional esperado para o domínio, não um diferencial tecnológico.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica claramente os públicos (bibliotecários, alunos/professores, coordenação) e a dor de substituir planilhas e reduzir perdas e atrasos, mas trata o mercado externo (outras universidades, licitação) apenas de forma superficial e sem análise de concorrentes.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê interface de balcão, portal self-service, API REST para o sistema acadêmico, painel administrativo, dashboard de relatórios e canal de notificações por e-mail/SMS/push, cada uma ligada a um contexto de uso distinto.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê uma 'tabela de configuração por unidade/biblioteca' com prazos por categoria, multa diária, máximo de reservas e dias de funcionamento, carregada em tempo de execução pelo Loan Engine e editável via painel administrativo, embora não detalhe versionamento ou validação das regras.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o 'job noturno de cálculo de multas', relatórios consolidados e a sincronização em lote em workers agendados fora do pico, envia notificações por fila assíncrona e menciona réplicas de leitura para relatórios pesados.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura (~$70/mês) e o custo por usuário e por operação, mas usa 15 mil usuários no item 14 e 10 mil no item 15, e não descreve mecanismos de controle de custo, como limites de envio de SMS.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Reconhece o custeio interno pelo orçamento de TI e propõe licenças B2B ($300/$800 por mês) com CAC alto por licitação, mas o 'LTV de $9.600-$28.800/ano' não bate com os planos ($3.600-$9.600/ano) e não há horizonte de retenção explícito.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Separa módulos por domínio, usa versionamento de API, migrations Flyway/Alembic e homologação com dados anonimizados, e descreve o caminho para multi-tenant com cache Redis e réplicas sem reescrita.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam mutuamente (ACID no PostgreSQL para o Loan Engine, fila para notificações que sustenta o modo degradado, configuração por unidade alinhada ao multi-campus), com pequenas inconsistências numéricas entre os itens de custo e monetização.",
+      "nota": 8
+    }
+  }
+}

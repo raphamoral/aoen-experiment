@@ -1,0 +1,75 @@
+{
+  "id": 4,
+  "tipo": "jogo digital",
+  "ideia": "Jogo narrativo de investigação onde o jogador interroga suspeitos em uma cidade noir",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "7e97ff47f2b9",
+  "data": "2026-12-15T14:40:50+00:00",
+  "resposta": {
+    "value_chain": "Jogador quer entretenimento narrativo imersivo e desafio intelectual -> Experiência de investigação interativa -> Motor de diálogo e dedução -> Conteúdo narrativo (casos, suspeitos, pistas) -> Motor de jogo (renderização, áudio, animação) -> Plataforma de distribuição e progressão do jogador",
+    "wardley_map": {
+      "narrativa_e_casos": "sob medida (gênese criativa, é a diferenciação do produto)",
+      "sistema_de_dialogo_e_dedução": "sob medida (mecânica central, não existe pronta no mercado)",
+      "deteccao_de_mentiras_ia_npc": "sob medida tendendo a produto (uso de LLM é produto/commodity, mas a lógica de jogo é sob medida)",
+      "motor_grafico_2d_3d": "commodity (Unity/Unreal/Godot)",
+      "sistema_de_save_progressao": "produto (serviços de backend prontos)",
+      "autenticacao_contas": "commodity (Steam, PlayStation Network, Firebase Auth)",
+      "distribuicao_e_pagamento": "commodity (Steam, App Store, Epic Store)",
+      "analytics_telemetria": "produto (Unity Analytics, Mixpanel)",
+      "localizacao_idiomas": "produto (serviços de tradução + ferramentas)",
+      "voz_sintetica_dublagem": "sob medida para gênese (TTS emocional ainda evoluindo) a produto (TTS básico)",
+      "infraestrutura_cloud_save": "commodity (AWS/GCP/Firebase)"
+    },
+    "build_buy_decisions": {
+      "construir": "Sistema de diálogo/interrogatório, motor de dedução/acusação, editor de casos narrativos, lógica de reações de NPCs às evidências - são o diferencial competitivo e não existem soluções de mercado",
+      "comprar": "Motor de jogo (Unity ou Godot), autenticação e distribuição (Steamworks SDK, PlayStation/Xbox SDKs), analytics (Unity Analytics), TTS/dublagem sintética (ElevenLabs) para protótipos ou idiomas secundários",
+      "usar_como_commodity": "Cloud save, CDN para assets, banco de dados de progresso do jogador, infraestrutura de build/CI (GitHub Actions), pagamento via plataformas de loja"
+    },
+    "core_domain": "Sistema de Interrogatório e Dedução Narrativa — é o que torna o jogo único; a qualidade da ramificação de diálogos, credibilidade dos suspeitos e lógica de acusação determinam a percepção de qualidade do produto e justificam investimento proprietário",
+    "bounded_contexts": {
+      "investigacao": "Linguagem: caso, pista, suspeito, álibi, contradição, acusação. Responsável pela lógica central do mandato do jogador",
+      "dialogo_interrogatorio": "Linguagem: nó de diálogo, resposta, tom (pressionar/empatia/blefar), reação emocional, confiabilidade do NPC",
+      "narrativa_e_conteudo": "Linguagem: capítulo, cena, ato, personagem, roteiro, flag narrativa, final",
+      "progressao_jogador": "Linguagem: save, conquista, capítulo desbloqueado, estatística de desempenho",
+      "apresentacao_e_motor": "Linguagem: cena 3D/2D, animação, iluminação, câmera, áudio ambiente",
+      "plataforma_e_distribuicao": "Linguagem: build, loja, SKU, DLC, patch, conta de usuário"
+    },
+    "context_mapping": {
+      "investigacao_com_dialogo_interrogatorio": "parceria — evoluem juntos pois a lógica de dedução depende diretamente das respostas do diálogo",
+      "narrativa_e_conteudo_para_investigacao": "cliente-fornecedor — o conteúdo narrativo (casos) alimenta as regras do motor de investigação, que define o contrato de dados (schema de pistas e suspeitos)",
+      "apresentacao_e_motor_para_dialogo_interrogatorio": "camada anticorrupção — o motor de jogo (Unity/Godot) possui modelo de dados próprio (GameObjects, Timelines) traduzido para o modelo de domínio de diálogo via adaptadores",
+      "progressao_jogador_para_plataforma_distribuicao": "cliente-fornecedor conformista — progressão de save depende do contrato definido pelas APIs de cloud save da plataforma (Steam Cloud, PSN)",
+      "plataforma_distribuicao": "X-as-a-Service puro — consumido como serviço externo sem negociação de contrato"
+    },
+    "team_topologies": {
+      "time_de_fluxo_narrativa": "dono do core domain: investigação, diálogo e conteúdo de casos, ponta a ponta",
+      "time_de_fluxo_progressao_jogador": "dono de save, conquistas e telemetria de engajamento",
+      "time_de_plataforma": "fornece motor de jogo configurado, pipeline de build, ferramentas de editor de casos (self-service) e infraestrutura de cloud/CDN",
+      "time_de_subsistema_complicado": "IA de NPC (modelo de credibilidade/detecção de contradições e eventual integração com LLM para variações de diálogo) — exige expertise especializada isolada do time de fluxo",
+      "time_de_habilitacao": "apoia os times de fluxo em UX narrativo, acessibilidade e localização, atuando temporariamente"
+    },
+    "cognitive_load": "Time de narrativa não lida com infraestrutura de build/deploy (delegado à plataforma); time de plataforma não lida com regras de dedução narrativa; subsistema de IA de NPC é isolado porque exige conhecimento de ML/prompt engineering que sobrecarregaria o time de fluxo; ferramentas de autoria de casos (editor) reduzem carga cognitiva de roteiristas não-técnicos",
+    "interaction_modes": {
+      "narrativa_e_progressao": "colaboração pontual durante definição de contratos de flags/estado compartilhado",
+      "plataforma_para_times_de_fluxo": "X-as-a-Service (self-service de build, deploy, cloud save)",
+      "subsistema_ia_npc_para_narrativa": "X-as-a-Service com contrato de API bem definido (input: contexto da cena, output: resposta e estado emocional)",
+      "habilitacao_para_narrativa": "facilitação temporária em sprints de revisão de UX e localização"
+    },
+    "flow_optimization": "Fluxo otimizado via editor de casos desacoplado do código (roteiristas publicam conteúdo sem depender de deploy de engenharia); gargalo principal é a validação de consistência narrativa (contradições lógicas em ramificações) e o QA de diálogos ramificados, mitigado com ferramentas de visualização de grafo de diálogo e testes automatizados de alcançabilidade de nós",
+    "independent_streams": "Narrativa e Progressão evoluem em cadência própria pois se comunicam por eventos assíncronos (ex: 'caso_concluido') e contratos de dados versionados, não chamadas síncronas diretas; o subsistema de IA de NPC é versionado e testado isoladamente via contrato de API, permitindo trocar o provedor de IA sem impactar o time de narrativa",
+    "interfaces": [
+      "API de progressão/save (REST)",
+      "Schema de dados de caso/suspeito/pista (JSON/YAML versionado)",
+      "API de credibilidade e reação de NPC (subsistema de IA)",
+      "SDK de plataforma de distribuição (Steamworks, PSN, Xbox Live)",
+      "Editor de autoria de casos (ferramenta interna, self-service)",
+      "API de analytics/telemetria de engajamento"
+    ],
+    "escalabilidade": "Jogo single-player majoritariamente offline após download; escala horizontalmente apenas nos serviços de cloud save, analytics e distribuição de conteúdo (DLCs de novos casos), que usam infraestrutura serverless/CDN elástica sem exigir reengenharia conforme a base cresce; picos de lançamento são absorvidos pela CDN das lojas (Steam/PSN) e não pela infraestrutura própria",
+    "custo_infra_estimado": "Cloud save (DynamoDB/Firebase): $20-80/mês; CDN para patches/DLC (CloudFront): $50-200/mês conforme volume de downloads; Analytics (Unity Analytics/Mixpanel): $0-150/mês conforme tier; API de TTS/IA para NPCs (se usada em runtime): $100-500/mês conforme chamadas; Servidor de build CI/CD: $30-60/mês",
+    "custo_por_cliente": "Save na nuvem: ~1KB por save, custo de storage desprezível (<$0.0001/jogador/mês); Download de patch/DLC via CDN: 2GB médio x $0.02/GB CloudFront ≈ $0.04/jogador na vida útil (não recorrente); Se houver geração de diálogo via LLM em runtime: 50 interações/sessão x $0.002/chamada (modelo pequeno) = $0.10/sessão; jogador médio com 5 sessões = $0.50 de custo de IA total ao longo do jogo — amortizável no preço de venda único",
+    "monetizacao": "Modelo principal: venda única (premium) de $15-25 por cópia nas lojas (Steam, PSN, Xbox, App Store), com DLCs de novos casos a $5-10 cada; Receita líquida após taxa de plataforma (30%): ~$10.50-17.50/cópia; CAC estimado via marketing/influencers e wishlist no Steam: $3-8/cópia vendida; LTV com 1 compra base + 40% de attach rate de DLC a $7 = $10 + ($7 x 0.4) = $12.80 por jogador; Meta de breakeven: 10.000 cópias vendidas cobrem desenvolvimento de equipe pequena (6-8 pessoas) em 12-18 meses",
+    "stack_sugerida": "Motor: Godot ou Unity (C#); Diálogo/narrativa: formato Ink (Inkle) ou Yarn Spinner para autoria de roteiro ramificado; Backend de save/progressão: Firebase ou PlayFab; CDN/distribuição: Steamworks SDK + CloudFront para patches; Analytics: Unity Analytics ou GameAnalytics; IA de NPC (opcional): API de LLM leve (ex: modelo compacto da família Claude ou similar) com cache de respostas; CI/CD: GitHub Actions com builds automatizados para múltiplas plataformas"
+  }
+}

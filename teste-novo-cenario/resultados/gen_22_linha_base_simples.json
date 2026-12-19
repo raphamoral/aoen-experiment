@@ -1,0 +1,26 @@
+{
+  "id": 22,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de máquina de café que controla moagem, temperatura e tempo de extração",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:38:35+00:00",
+  "resposta": {
+    "o_que_construir": "Firmware embarcado para máquina de café automática que controla moagem (grau e tempo), temperatura da água/boiler (PID) e tempo/pressão de extração, com perfis de bebida configuráveis e sistema de segurança para componentes elétricos e aquecimento.",
+    "como_comecar": "Definir os requisitos de hardware (sensores de temperatura, encoders do moedor, válvulas, bomba, atuadores), escolher o microcontrolador, criar máquina de estados para o ciclo de preparo (moagem -> pré-infusão -> extração -> finalização) e implementar o controle de temperatura com PID como núcleo crítico antes de qualquer interface.",
+    "tecnologias": "C/C++ embarcado (bare-metal ou RTOS como FreeRTOS), controle PID para temperatura, PWM para aquecimento e bomba, comunicação I2C/SPI com sensores, protocolo serial/BLE/Wi-Fi para interface externa, bootloader para atualização OTA.",
+    "banco_dados": "Armazenamento local em memória flash/EEPROM para perfis de bebida, calibrações e logs de manutenção (formato chave-valor ou pequeno banco embarcado tipo LittleFS); se houver conectividade, sincronização assíncrona com backend em nuvem (ex. PostgreSQL) para telemetria e histórico.",
+    "interfaces": [
+      "Painel físico (display LCD/touch + botões) na máquina",
+      "App mobile (BLE/Wi-Fi) para configuração de receitas e manutenção",
+      "API REST/MQTT para integração com sistemas de gestão (cafeterias/frotas de máquinas)",
+      "Interface de diagnóstico/debug via serial para técnicos"
+    ],
+    "usuarios": "Consumidores finais (uso doméstico ou comercial), baristas/operadores de cafeteria, técnicos de manutenção e fabricantes/integradores que licenciam o firmware para suas máquinas.",
+    "escalabilidade": "Escala é mais sobre robustez e variedade de hardware do que volume: arquitetura modular com camada de abstração de hardware (HAL) para suportar diferentes modelos de máquina, versionamento de firmware com OTA, e se houver frota conectada, backend em nuvem dimensionado para telemetria de milhares de dispositivos (ex. fila de mensagens MQTT + banco de séries temporais).",
+    "custos": "Custos de desenvolvimento e certificação de hardware/firmware (elétrica, segurança alimentar), manutenção de atualizações OTA, suporte técnico, e se houver nuvem, custos de infraestrutura (brokers MQTT, armazenamento de telemetria) proporcionais ao número de máquinas conectadas.",
+    "monetizacao": "Licenciamento do firmware para fabricantes de máquinas, venda de atualizações/novos perfis de bebida (receitas premium), modelo de assinatura para monitoramento remoto e manutenção preditiva (B2B para redes de cafeterias), e venda de hardware com firmware embutido.",
+    "stack_sugerida": "MCU (ex. STM32 ou ESP32) + C/C++ com FreeRTOS, PID tunado para controle térmico, LittleFS/EEPROM para persistência local, BLE/Wi-Fi para app mobile (Flutter ou React Native), backend em nuvem com MQTT broker (ex. AWS IoT Core) + banco de séries temporais (InfluxDB/TimescaleDB) para telemetria e manutenção preditiva."
+  }
+}

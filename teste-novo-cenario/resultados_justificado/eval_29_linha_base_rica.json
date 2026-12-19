@@ -1,0 +1,47 @@
+{
+  "id": 29,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema interno de folha de pagamento customizado para cálculo de salários e benefícios",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:51+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o Motor de Cálculo de Folha como núcleo crítico, auditável, versionado e testável isoladamente, com regras CLT/INSS/IRRF/convenções centralizadas e interface sem efeitos colaterais; é um núcleo claro, embora seja diferenciador apenas internamente, já que motores de folha são commodity no mercado.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica bem os usuários (RH/DP, controladoria, colaboradores, contadores externos) e a dor (erros de cálculo, falta de rastreabilidade, rigidez de fornecedores), mas não analisa a decisão build vs. buy frente a ERPs/BPOs consolidados nem o porte de empresa em que construir internamente compensa.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê portal do RH, portal self-service do colaborador, painel de configuração de regras, dashboard financeiro, API REST versionada e integrações de arquivo/XML (CNAB, eSocial, ponto), cobrindo bem os contextos de uso distintos.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Adapta corretamente o conceito ao contexto interno ao tratar variações por filial, convenção coletiva e regime de contratação via 'tabelas de regras parametrizáveis' e 'configuração versionada, não lógica de aplicação', com versionamento por vigência, mas não detalha o limite entre o que é configurável e o que exige código (item_11 admite mudanças no motor que exigem revisão).",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o cálculo em lote e a geração massiva de PDFs em jobs assíncronos com fila e workers fora do ciclo HTTP, paralelizados por lote e com reprocessamento individual de PDFs falhos, o que é adequado ao problema.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos por componente (~$116/mês) e por colaborador (~$0,003), mas a estimativa é inconsistente com a stack proposta, pois não orça Redis/BullMQ (citado ao lado de SQS), ECS/Kubernetes, ambientes de homologação ou alta disponibilidade, e trata o custo dominante (desenvolvedor e especialista trabalhista) sem quantificá-lo.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Declara corretamente que não há monetização externa e substitui o critério por retorno via economia frente a BPO ($15-30/colaborador/mês), porém o payback 'em poucos meses' ignora o custo inicial de desenvolvimento e o risco de conformidade legal, tornando a análise otimista e pouco fundamentada.",
+      "nota": 5
+    },
+    "evolucao": {
+      "justificativa": "A separação modular, regras versionadas por competência, contratos de integração isolados e parametrização por unidade permitem evoluir sem reescrever, embora a expansão para 'múltiplos países' seja subestimada e a escalabilidade seja descrita como vertical apesar de usar workers paralelizáveis horizontalmente.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam bem (motor puro e versionado + snapshot imutável + append-only + auditoria + PostgreSQL ACID + falhas isoladas por etapa), com pequenas incoerências como SQS vs. Redis na fila, Kubernetes num orçamento de $116/mês e inclusão de PJ num motor de folha CLT.",
+      "nota": 8
+    }
+  }
+}

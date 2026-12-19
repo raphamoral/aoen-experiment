@@ -1,0 +1,47 @@
+{
+  "id": 23,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Software de bomba de infusão hospitalar que regula dosagem de medicamentos intravenosos",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:16+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define com clareza o Motor de Segurança de Dosagem (cálculo de taxa, validação DERS, detecção de oclusão e interlocks) como núcleo construído internamente por ser IEC 62304 Classe C e base da certificação FDA/ANVISA, mas o algoritmo adaptativo de predição de oclusão, citado como gênese, não é incorporado ao core nem aos times.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Ela identifica hospitais como clientes B2B com venda consultiva, decisão por comitê clínico/compras e ciclo de vida de 8-10 anos, e cita farmácia/TI hospitalar e EHRs como Epic/Cerner, porém não analisa concorrentes estabelecidos nem diferencia segmentos (UTI, oncologia, home care) ou geografias além de FDA/ANVISA.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "O item_12 prevê touchscreen e botões físicos de emergência na bomba, dashboard web para farmácia/TI, FHIR/IEEE 11073 para EHR, API de device twin e protocolo OTA, cobrindo bem os contextos clínico, administrativo e de integração.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "A biblioteca de medicamentos DERS com perfis clínicos, limites rígidos/flexíveis e protocolos de cuidado, junto ao motor de regras de interoperabilidade específico do hospital, permite comportamento por cliente sem código, embora não detalhe ferramenta de autoria, nem o fluxo de validação e publicação das bibliotecas pelo farmacêutico.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "A proposta isola o núcleo de segurança no firmware offline-first (a segurança 'nunca depende de conectividade') e separa a ingestão de telemetria com auto-scaling na nuvem, mas não indica onde roda o processamento analítico/preditivo mais caro e expõe o motor embarcado como 'API de validação' consumida por times de nuvem sem explicar essa fronteira.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Há detalhamento de custos por componente (~$1.190/mês para 2.000 bombas) e por bomba ($0,145/mês), porém os números não fecham ($1.190/2.000 ≈ $0,60/bomba), e a proposta omite os custos dominantes de certificação, validação e suporte, além de mecanismos explícitos de controle de custo.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O modelo híbrido de hardware ($3-8k/unidade), assinatura de software/biblioteca por bomba, contrato de manutenção de 15-20% e SaaS de frota por leito é realista e alinhado ao mercado de equipamentos médicos, com métricas de MRR, LTV e CAC coerentes com o ciclo de venda longo.",
+      "nota": 9
+    },
+    "evolucao": {
+      "justificativa": "APIs versionadas, ACL para EHRs, contextos com ciclos de deploy próprios e OTA assinado permitem evoluir sem reescrever, e a proposta reconhece honestamente que mudanças no motor exigem recertificação, mitigando com contratos estáveis e mudanças agrupadas.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A cadeia de valor, os contextos, a topologia de times e a stack se reforçam bem, mas há inconsistências: o item_06 coloca Infusão como cliente da Biblioteca enquanto o item_11 diz que a Biblioteca consome o Motor; Gestão de Alarmes é contexto próprio, porém some como time em item_07; e os custos dos itens 14 e 15 divergem.",
+      "nota": 7
+    }
+  }
+}

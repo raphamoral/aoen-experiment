@@ -1,0 +1,41 @@
+{
+  "id": 11,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Guia de primeiros socorros ilustrado para uso em trilhas e áreas sem sinal",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:35:21+00:00",
+  "resposta": {
+    "fase1_core": "Motor de consulta offline de protocolos de primeiros socorros, estruturado como árvore de decisão (sintoma/situação → passos ilustrados → ação), funcionando 100% sem conexão, com conteúdo validado por profissionais de saúde/resgate",
+    "fase1_mercado": "Praticantes de trilha, montanhismo, camping e esportes outdoor; guias e operadores de turismo de aventura; corpos de bombeiros/defesa civil e ONGs de resgate em áreas remotas",
+    "fase1_extensivel": "Sim — o conteúdo médico (base de protocolos) é separado do motor de árvore de decisão via schema de dados (JSON/YAML versionado), permitindo trocar fonte de conteúdo (ex: Cruz Vermelha, Wilderness Medical Society, ou time médico próprio) sem reescrever a lógica de navegação",
+    "fase2_interfaces": [
+      "App mobile (iOS/Android) com conteúdo pré-baixado",
+      "PWA offline-first para navegador",
+      "Dispositivo físico (ex: cartão/manual impresso com QR codes complementares)",
+      "Integração com relógios/wearables (Garmin, smartwatches) para acesso rápido",
+      "Painel web para operadores de turismo/guias gerenciarem grupos e protocolos customizados"
+    ],
+    "fase2_justificativa_mercado": "Mobile atinge o trilheiro individual (B2C, maior volume); PWA cobre quem não quer instalar app e mercados com storage limitado; impresso/físico atinge quem desconfia de bateria/tecnologia em emergência real (segmento de segurança crítica); wearables capturam usuários premium de esportes de alta performance; painel web abre o B2B (operadores de turismo, escolas de montanhismo, empresas), que paga por licença e tem ticket maior",
+    "fase2_service_layer": "Toda lógica de árvore de decisão, busca de sintomas e renderização de passos vive em uma camada de serviço compartilhada (ex: biblioteca core em TypeScript/Kotlin Multiplatform ou API local), consumida por cada interface via adaptadores finos; interfaces apenas traduzem input/output para seu meio (toque, voz, impressão)",
+    "fase3_fluxo_fixo": "Fluxo fixo: usuário seleciona sintoma/situação → sistema navega árvore de decisão pré-carregada → exibe passos ilustrados sequenciais → oferece ação de escalonamento (chamar ajuda quando sinal voltar) → registra log local do atendimento",
+    "fase3_parametros_configuraveis": [
+      "Idioma do conteúdo",
+      "Conjunto de protocolos médicos (geral, alta montanha, selva tropical, deserto, mergulho)",
+      "Nível de detalhe técnico (civil vs. profissional de resgate)",
+      "Branding白 (logo/cores para operadores de turismo white-label)",
+      "Lista de contatos de emergência regionais pré-cadastrados",
+      "Módulos extras habilitados (ex: picadas de animais específicos da região)"
+    ],
+    "fase3_novo_cliente": "Operador de turismo ou corpo de bombeiros regional recebe um painel de configuração onde escolhe idioma, pacote de protocolos regionais, contatos de emergência locais e branding — tudo via formulário, gerando um pacote de conteúdo (bundle) consumido pelo mesmo app, sem nova build de código",
+    "fase4_core_isolado": "A base de conteúdo médico (protocolos) e seu processo de validação/atualização ficam isolados como um serviço de publicação de conteúdo (CMS + pipeline de build de bundles), separado do app cliente; atualizações de protocolo são processadas em worker assíncrono que gera novos bundles versionados e os distribui via CDN, sem exigir update do app em si",
+    "fase4_custo_infra_estimado": "CDN (distribuição de bundles/imagens): $15/mês; Storage de conteúdo (S3): $5/mês; Servidor do painel de gestão/CMS: $20/mês; Banco de dados (protocolos + clientes B2B): $15/mês; Banda (downloads de app/bundles): $10/mês; Total infra: ~$65/mês para até milhares de usuários, pois app é offline-first",
+    "fase4_custo_por_cliente": "Modelo é offline-first, então custo marginal por usuário B2C é quase zero após download inicial: download de bundle (~20MB) via CDN = $0.002/download; usuário ativo médio consome ~$0.01/mês em sincronização de atualizações. Para B2B (operador de turismo), custo = $0.01 (bundle customizado) + $0.50 (suporte/manutenção de config) = ~$0.51/cliente/mês",
+    "fase4_margem_por_cliente": "B2C freemium: receita $0 (free) ou $2,99/mês (premium) vs custo $0.01/mês → margem de ~99% no premium. B2B: receita $49/mês por licença de operador vs custo ~$0.51/mês → margem de ~98%. Modelo é altamente sustentável pois não depende de IA generativa cara por operação",
+    "fase4_continuidade": "Se o CMS/pipeline de conteúdo cair, apps já instalados continuam funcionando 100% offline com o último bundle baixado — o core sendo 'estático e versionado' torna a falha do serviço de publicação invisível para o usuário final em campo",
+    "fase4_manutencao": "Trocar fonte de conteúdo médico (ex: migrar de um parceiro médico para outro) é feito publicando novo bundle através do pipeline de conteúdo; apps fazem rollout gradual do novo bundle via CDN com versionamento, permitindo rollback instantâneo se houver erro, sem downtime do app em uso",
+    "monetizacao": "Freemium B2C: Grátis (protocolos essenciais, 1 idioma) / Premium $2,99 único ou $19,99/ano (todos os módulos, offline completo, sem ads) — alvo: trilheiros individuais, LTV estimado $15-25, CAC via app store/orgânico ~$3-5. B2B White-label: $49-199/mês por operador de turismo/escola de montanhismo (branding próprio + contatos regionais + relatórios de uso), LTV alto (~$1.200+/ano), CAC maior mas recorrente. B2G: licenciamento para defesa civil/bombeiros com contrato anual fixo. MRR projetado cresce via mix B2C volume + B2B ticket médio",
+    "stack_sugerida": "Core de conteúdo: JSON/YAML versionado + CMS headless (ex: Sanity/Strapi); Motor compartilhado: Kotlin Multiplatform ou lógica em TypeScript reutilizada via React Native; App mobile: React Native ou Flutter (offline storage com SQLite/Realm); PWA: Service Workers + IndexedDB; Backend/painel B2B: Node.js + PostgreSQL; CDN: Cloudflare; Storage: S3/R2; Pipeline de bundles: worker assíncrono (ex: GitHub Actions ou fila simples) gerando pacotes versionados"
+  }
+}

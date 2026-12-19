@@ -1,0 +1,47 @@
+{
+  "id": 24,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Sistema de controle embarcado em colheitadeira agrícola que otimiza velocidade de corte",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:21+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o núcleo como o 'modelo de decisão que transforma leitura bruta em ajuste de velocidade', separado explicitamente do hardware de sensores tratado como commodity, embora não detalhe a vantagem defensável do modelo (dados proprietários, acurácia comparada) nem trate de segurança funcional (ex.: ISO 25119) ao atuar sobre a velocidade da máquina.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica produtores de médio/grande porte, custom harvesters e o 'fabricante de implementos que licencia o sistema como add-on' em Brasil, EUA e Argentina, mas não quantifica o ganho de valor ao cliente (redução de perda em sacas/ha) nem a concorrência das soluções nativas dos próprios OEMs (John Deere, Case, New Holland).",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê painel de cabine offline, app mobile para gerente de frota, dashboard web para agrônomo, API/webhook para ERPs e FieldView e alertas via SMS/rádio, cada um associado a um contexto de uso e segmento de mercado distinto no item_05.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista parâmetros por tenant (cultura, limiares de perda, limites por talhão, tolerância agressivo/conservador, idioma, conectividade, alertas) com onboarding 'sem deploy de código novo', mas a 'detecção automática do protocolo por fingerprint do barramento CAN' é otimista para protocolos proprietários que normalmente exigem parceria ou engenharia por modelo.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola a inferência como 'processo isolado no edge' com fallback determinístico e separa retraining e agregação de safra em 'workers assíncronos em fila separados da API web, escaláveis independentemente por demanda de safra'.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infraestrutura fixa (~$230/mês) e o custo por máquina ($0,25 de infra + $15 operacional), porém omite o custo do hardware embarcado e da instalação apesar de anunciar 'hardware-as-a-service', calcula a banda como egress de cloud em vez de dados celulares ou satelitais rurais e não rateia o custo fixo entre os clientes.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Define tiers Básico $60, Pro $120 e Enterprise a partir de $200 por máquina/mês com CAC de $300 e LTV de ~$3.672, mas o payback correto é de ~2,9 meses (300/102) e não 2,5, e a margem de 87% ignora a amortização do hardware e a sazonalidade, que pode gerar churn ou pressão por cobrança apenas durante a safra.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Usa um modelo canônico com drivers de adaptação, o motor plugável 'DecisionEngine.predict()' trocável de regras para ML via OTA, versionamento com 'rollback automático caso a nova versão degrade métricas de perda' e serviços de domínio únicos para todas as interfaces.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam mutuamente, pois o core no edge sustenta a operação offline, o baixo custo marginal e a margem alta, e os serviços de domínio compartilhados sustentam as múltiplas interfaces, mas o 'hardware-as-a-service' fica desconectado do modelo de custos e o tier Básico depende de um backend que a proposta não precifica separadamente.",
+      "nota": 8
+    }
+  }
+}

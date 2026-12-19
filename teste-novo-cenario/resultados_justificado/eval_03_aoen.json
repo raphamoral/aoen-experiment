@@ -1,0 +1,47 @@
+{
+  "id": 3,
+  "tipo": "jogo digital",
+  "ideia": "Estratégia por turnos ambientada em guerras navais do século dezoito com frotas customizáveis",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:09:38+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o 'sistema de customização de frotas (casco, velame, armamento, tripulação) combinado ao combate tático por turnos' com física de vento/vela e balística por lado do casco, e afirma explicitamente que o diferencial não é o tema histórico, o que mostra uma tese de produto clara e defensável.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica o público (fãs de XCOM, Battletech, Advance Wars, 25-45 anos, PC/Steam, 'disposto a pagar por profundidade tática') e o nicho adjacente de wargamers, mas não dimensiona o mercado nem analisa concorrentes diretos do gênero naval tático.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê quatro interfaces (PC Steam completo, mobile assíncrono simplificado, web para lobby/editor/replay, e editor de mods), cada uma com contexto de uso e papel de negócio justificados, embora o escopo seja ambicioso para um lançamento inicial e não haja priorização de qual entregar primeiro.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "Cenários, templates de frota, stats via 'JSON de balanceamento', modos de partida, economia, matchmaking/ELO e até white-label ('Era Viking' trocando apenas assets e stats) são configuráveis sem alterar o motor, permitindo DLCs 'como dados, não como builds novas'.",
+      "nota": 9
+    },
+    "isolamento_processamento": {
+      "justificativa": "A resolução de combate roda em 'worker de simulação separado do servidor de matchmaking/lobby' via fila Redis/RabbitMQ, com 'room worker' isolado por partida e workers batch para o assíncrono mobile, o que é um isolamento bem desenhado e escalável horizontalmente.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos fixos (~$280/mês para 5.000 jogadores) e unitários ($0,051/partida, $1,02/jogador/mês), mas os números se contradizem, pois 5.000 jogadores a $1,02/mês resultariam em ~$5.100/mês, e não há mecanismos explícitos para controlar custos além do autoscaling.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "O modelo híbrido (compra única $29,99 + DLCs $9,99, F2P mobile com battle pass $4,99, assinatura ranqueada $9,99) é plausível para o gênero, mas as métricas são inconsistentes, pois 1.500 assinantes a $4,99 geram ~$7,5k e não $15k de MRR, o LTV de PC ($25) é menor que o preço base, e a 'compra única amortizada' é tratada como equivalente a $9,99/mês.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "O motor de regras é independente da engine gráfica ('pode rodar em Unity, Godot ou servidor headless'), expõe um 'contrato estável (schema de turnos/comandos)' e permite rodar versões v1/v2 em paralelo via feature flag por partida, o que permite evoluir sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões técnicas se reforçam bem (motor C# desacoplado rodando client-side e headless, Service Layer única, configuração por dados que habilita DLC e white-label), mas a coerência é prejudicada pelas contradições numéricas entre custo e receita e pela falta de tratamento de determinismo/anti-cheat ao executar o mesmo motor no cliente e no servidor.",
+      "nota": 7
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 14,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Metrônomo e afinador musical para músicos praticarem instrumentos sem depender de conexão",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:03+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define claramente o motor DSP local (detecção de pitch tipo YIN/autocorrelação e scheduler de cliques de baixa latência) como o coração do produto, do qual depende toda a proposta de valor offline, embora YIN e autocorrelação sejam técnicas conhecidas e já usadas por concorrentes, o que limita o quanto o núcleo diferencia o produto.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica bem o público (amadores, profissionais, estudantes, professores, bandas) e a dor de praticar sem internet ou com apps que exigem login, mas não analisa concorrentes estabelecidos nem como se diferenciar de afinadores e metrônomos gratuitos já existentes.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê app iOS/Android e desktop opcional, mas a lista do item_12 é composta majoritariamente por interfaces técnicas internas (áudio nativo, persistência, billing), sem contextos de uso alternativos como smartwatch, widget, pedal Bluetooth/MIDI ou modo palco.",
+      "nota": 5
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê feature flags locais, entitlements free/premium verificados contra recibo, calibração de A4 (432/440/442Hz), temperamentos e presets configuráveis pelo usuário, porém sem configuração remota dinâmica (remote config) para ajustar o comportamento por segmento sem um novo release.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola explicitamente a análise espectral em thread de áudio dedicada de alta prioridade, em módulo nativo C++/Rust com otimização NEON/SIMD, e separa os serviços online em camada totalmente desacoplada do núcleo.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha o custo mensal por componente (Lambda, DynamoDB, S3, CDN, analytics, total de $50-105/mês) e o custo por cliente (menos de $0.01/mês) ao manter o DSP no dispositivo, ainda que inclua CDN para 'atualizações de app' (normalmente distribuídas pelas lojas) e não aborde as taxas de 15-30% das lojas sobre a receita.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Propõe freemium com assinatura ($2.99/mês, $19.99/ano) e compra vitalícia ($39.99), com metas de conversão de 3-5% e LTV/CAC de 3,5x a 7x, embora o LTV de $35 seja otimista para o nicho e a coexistência de assinatura e vitalício possa canibalizar a receita recorrente.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Usa núcleo DSP compartilhado com versionamento semântico, repositório de persistência abstrato, API de sync versionada e testes de regressão com sinais sintéticos em pipeline separado, permitindo evoluir partes de forma isolada.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões convergem para o requisito offline-first (DSP local, serviços online aditivos, fila de sync, escalabilidade sem custo de processamento central), com pequenas ambiguidades como a indefinição entre Flutter/React Native e apps nativos puros.",
+      "nota": 9
+    }
+  }
+}

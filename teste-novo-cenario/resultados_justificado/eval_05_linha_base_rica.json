@@ -1,0 +1,47 @@
+{
+  "id": 5,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Editor de partituras musicais para compositores transcreverem e imprimirem peças orquestrais completas",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:15+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o Motor de Engraving como núcleo crítico (layout, colisões, espaçamento proporcional, regras orquestrais) e o separa do modelo semântico, mas não explica o que o tornaria superior ao Dorico, ao Sibelius ou ao MuseScore, que ela mesma cita como concorrentes.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "A proposta segmenta bem o público (compositores, copistas, maestros, conservatórios) e o posiciona entre ferramentas caras e limitadas, mas não dimensiona o mercado nem detalha a diferenciação frente ao MuseScore gratuito e open-source.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "O item_12 lista UI desktop/web, entrada MIDI, APIs REST/gRPC, import/export MusicXML/MIDI, painel de partes, colaboração e API de plugins para terceiros, o que cobre bem os contextos individual, colaborativo e integrado.",
+      "nota": 8
+    },
+    "configurabilidade": {
+      "justificativa": "A proposta prevê templates de instrumentação, style sheets separadas do conteúdo, tamanhos de papel, convenções de notação por tradição e idioma, com troca de aparência sem alterar o modelo semântico.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "O layout é incremental com dirty regions e WebWorkers, e renderização de áudio, exportação de PDF e transcrição por IA (GPU) rodam em filas assíncronas dedicadas com cache e limite de concorrência.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "A proposta estima custo fixo (~$375-425/mês) e custo variável por cliente ($1,58/mês) com a arquitetura local-first reduzindo carga no backend, mas o custo de GPU para IA e o licenciamento de sample libraries são tratados de forma superficial, e o mecanismo de créditos de IA não é detalhado.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "O freemium tem planos escalonados (Free, $15 Composer, $35 Orchestra, institucional por assento), CAC $40 e LTV $400, mas o limite de 2 pautas no plano Free parece restritivo frente ao MuseScore gratuito, e a retenção de 24 meses é uma premissa otimista.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "Modelo semântico versionado com migrations, testes de regressão visual do engraving, regras de notação em módulo isolado, feature flags e API de plugins permitem evoluir sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "A separação entre modelo semântico e engraving, a arquitetura local-first com WASM, o offline-first com sincronização e as filas para jobs pesados se reforçam mutuamente, com a lacuna de que a resolução de conflitos por last-write-wins é frágil para colaboração multiusuário em partituras.",
+      "nota": 8
+    }
+  }
+}

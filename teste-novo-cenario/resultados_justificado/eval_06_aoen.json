@@ -1,0 +1,47 @@
+{
+  "id": 6,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Programa de edição de vídeo voltado para montagem de documentários em múltiplas faixas",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:16+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define um núcleo claro e específico do domínio documental, com timeline multi-faixa, versionamento de cortes como 'commits' e metadados semânticos por clipe (transcrição, temas, entrevistados) para busca e remontagem, embora o diferencial dependa muito da qualidade da indexação semântica, que é terceirizada via adapter.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Segmenta bem o público (documentaristas independentes, equipes de 2-15 pessoas, jornalismo investigativo, estúdios de docsséries) e articula a dor de 'organização narrativa, não apenas corte técnico', mas não analisa concorrentes estabelecidos nem o custo de troca de ferramentas como Premiere, DaVinci ou Avid.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê Desktop para edição pesada offline, Web para aprovação de stakeholders, Mobile para marcação em campo e API/CLI para pipelines de estúdio, e justifica cada uma por um mercado distinto no item_05.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "O onboarding cria um 'workspace' com config JSON lida em runtime cobrindo limites, provedor de transcrição, integrações, templates narrativos e whitelabel sem deploy, mas não detalha validação, versionamento ou granularidade da config além do nível de plano.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Transcodificação e transcrição rodam como workers assíncronos em containers separados consumindo de fila, e a proposta afirma que a queda do worker de renderização não impede a edição da timeline; o isolamento é bem resolvido.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos fixos (~$385/mês) e unitários (transcrição $0.006/min, GPU $0.02/min, storage $0.92/h 4K), mas omite egress de S3/CDN para mídia 4K, ignora o acúmulo de storage mês a mês e calcula o 'cliente médio' com 10h, abaixo do limite de 20h do Pro.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Os tiers Starter/Pro/Studio com overage de $0.05/min e a relação CAC $80 vs LTV $600+ são plausíveis, porém o Studio a $199 com 100h (~4TB de storage, ~$92/mês só em armazenamento, mais transcrição e render) tem margem estreita que a proposta não calcula.",
+      "nota": 7
+    },
+    "evolucao": {
+      "justificativa": "O service layer independente de UI, os adapters de Media Engine e Transcription Provider com deploy rolling dos workers e a config dinâmica por workspace permitem evoluir sem reescrever, embora o 'local engine' offline-first no desktop seja um ponto de acoplamento não detalhado.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (fila e workers isolados sustentam o controle de custo, adapters sustentam a configurabilidade de provedor), mas há tensões não resolvidas, como 'toda lógica no service layer' versus o 'local engine' offline com versionamento, sem estratégia de resolução de conflitos, e o exemplo de custo descolado dos limites dos tiers.",
+      "nota": 7
+    }
+  }
+}

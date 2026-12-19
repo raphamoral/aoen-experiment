@@ -1,0 +1,47 @@
+{
+  "id": 2,
+  "tipo": "jogo digital",
+  "ideia": "Jogo de plataforma cooperativo para dois jogadores que controlam sombras ligadas por luz",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:05+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o motor determinístico do vínculo luz-sombra (distância máxima, bloqueio por obstáculos, movimento assíncrono com 'puxar'/bloquear) como o coração mecânico, isolado da arte e dos níveis, o que é claro e bem delimitado, mas não explora o determinismo como vantagem técnica (ex.: netcode lockstep/rollback) nem explica por que seria difícil de replicar.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define público casual-core de 16-35 anos, fãs de puzzle-platformer, com referências como Lovers in a Dangerous Spacetime e It Takes Two, e justifica cada canal (Steam, Switch para couch co-op, mobile, web como funil), mas não analisa concorrência nem diferencial frente a esses títulos, e o encaixe de co-op local em mobile touch não é questionado.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê PC, Switch, mobile e WebGL com adapters de input (touch, gamepad, teclado) e renderização sobre um core único, mas não trata como dois jogadores compartilham uma tela touch no modo local nem como fica o cross-play entre controles tão diferentes.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "Level data, dificuldade, idiomas, cosméticos e DLC em JSON externo sem rebuild estão bem previstos, porém o 'novo cliente B2B = arquivo de branding/moedas' é superficial e não especifica limites de validação nem como novos tipos de puzzle seriam adicionados sem código.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "A física roda 100% no cliente e o relay é um worker independente cuja queda afeta só partidas remotas, mas o item_06 junta física, save e sincronização multiplayer na mesma 'Game Core Service', e o item_10 chama o relay de 'authoritative server' e ao mesmo tempo diz que ele 'apenas repassa estados', uma contradição.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha infra de ~$60/mês e custo marginal de ~$0.005/jogador/mês com cálculo de banda de relay, mas ignora custos relevantes do estúdio como devkits e certificação de console, taxas de porting, UA mobile e o crescimento de custo do relay se o servidor for de fato autoritativo.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Combina premium de $14.99, freemium mobile com IAP de $2.99 e assinatura 'level pass' de $4.99/mês, e B2B white-label, com LTV de $3-6 e CAC de $1-3; o premium é viável, mas a assinatura mensal para um puzzle-platformer finito e o white-label para publishers são pouco plausíveis, e a margem com CAC próximo do LTV é estreita.",
+      "nota": 5
+    },
+    "evolucao": {
+      "justificativa": "O core de simulação desacoplado da engine facilita porte Godot→Unity e níveis entram via JSON, mas é otimista afirmar que dá para trocar o relay por Photon/PlayFab 'sem atualizar o executável', e a migração entre engines ainda exige reescrever input, render e as integrações.",
+      "nota": 6
+    },
+    "coerencia": {
+      "justificativa": "Core isolado, execução client-side, custo marginal baixo e premium se reforçam bem, porém há tensões: o authoritative server descrito como simples relay, a Game Core Service que mistura responsabilidades, o freemium mobile para um co-op de tela compartilhada, o B2B white-label desconectado do produto e builds de Switch via GitHub Actions ignorando as restrições de NDA e devkit.",
+      "nota": 6
+    }
+  }
+}

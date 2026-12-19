@@ -1,0 +1,47 @@
+{
+  "id": 28,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Ferramenta interna de biblioteca universitária para controlar empréstimos e reservas de livros",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:35+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo a 'engine de regras + disponibilidade que nunca deixa dois usuários tomarem o mesmo exemplar', com abstração genérica de 'Recurso'. Isso é claro e bem delimitado, mas é um diferencial mais de robustez operacional do que tecnológico inédito, e não explica o mecanismo de concorrência (locks ou transações) que garantiria essa promessa.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica bem o mercado B2B de IES, distinguindo comprador (biblioteca/secretaria) de usuário final, com trajetória de uso interno para multi-tenant. Porém não menciona concorrentes já estabelecidos no setor (sistemas de gestão de acervo comerciais e open source) nem por que uma IES trocaria de solução.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê cinco interfaces (painel, portal, PWA, totem RFID/código de barras e API acadêmica), cada uma justificada por um contexto de uso distinto, todas como clientes finos de uma única API. A justificativa do totem para 'idosos ou visitantes' é pouco aderente ao público universitário.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista parâmetros concretos por tenant (prazos por perfil, cotas, regra de multa, renovação, categorias de acervo, calendário) e onboarding por wizard 'sem nenhuma linha de código nova'. Fixar o esqueleto de estados é sensato, mas não trata regras que fogem de parâmetros simples, como exceções por curso ou combinações condicionais.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa consultas síncronas leves de jobs em lote (multas, lembretes, expiração de reservas) via fila e worker, para que lentidão nos jobs 'não derrube o atendimento'. Há, porém, uma tensão: o item 10 coloca 'a engine de regras' atrás da fila, enquanto o item 14 diz que empréstimo e devolução funcionam sincronamente sem o worker.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha infraestrutura (~$80/mês) e custo variável por transação (~$0,008), com rateio multi-tenant. Contudo, 1.000 transações/mês para 5 mil alunos parece subestimado, $0,005 por notificação é irrealista para SMS, e não há custos de suporte, onboarding ou backup.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe SaaS por instituição com tiers claros (Starter $50, Standard $150, Enterprise $400+) e margens calculadas. Porém afirma 'CAC estimado baixo' via licitação, quando vendas por licitação a IES costumam ter ciclo longo e CAC alto, e os preços parecem baixos para cobrir suporte institucional.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Combina adapters plugáveis de catálogo, a interface genérica 'Recurso', clientes finos sobre a API (permitindo, por exemplo, um chatbot WhatsApp) e deploy blue-green/canary da engine versionada, com caminho de migração para Kubernetes. Juntos, esses elementos permitem evoluir sem reescrever.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "Em geral, core, service layer, configuração por tenant, multi-interface e modelo de cobrança se reforçam. Há, no entanto, inconsistências: o papel síncrono versus assíncrono da engine (itens 10 e 14), a promessa de disponibilidade 'em tempo real' via fila, e premissas de custo e CAC otimistas que sustentam a margem de 89%.",
+      "nota": 7
+    }
+  }
+}

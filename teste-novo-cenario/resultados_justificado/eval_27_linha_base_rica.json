@@ -1,0 +1,47 @@
+{
+  "id": 27,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de gestão de frota interno para monitorar manutenção e rotas de caminhões",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:57+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta elege explicitamente o módulo de Gestão de Manutenção e Alertas como núcleo, justificando-o por cruzar quilometragem/horas de uso com planos preventivos para evitar quebras em rota (o maior risco operacional), embora a lógica de regras em si seja relativamente convencional.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica bem os usuários internos (gestores, despachantes, mecânicos, motoristas, diretoria) e o problema (substituir planilhas, falta de visibilidade e histórico de custos), mas a proposta de valor fica vaga ao citar 'redução de X% em quebras' sem estimar o custo atual das quebras.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê seis interfaces distintas e alinhadas aos perfis de uso (dashboard web, app mobile do motorista, painel da oficina, API de telemetria, painel admin e exportação PDF/CSV para diretoria).",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Adapta corretamente o conceito ao contexto interno com planos de manutenção configuráveis por categoria de veículo/filial, RBAC por unidade e alteração de intervalos via painel admin 'sem deploy de código'.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa a ingestão de telemetria em serviço próprio escalável e envia map matching e relatórios agregados (MTBF, custos) para jobs batch/workers assíncronos 'para não sobrecarregar a API transacional'.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos fixos por componente (~$100-120/mês) e custo marginal por veículo (~$0,10/mês), mas não aborda mecanismos de controle como retenção/downsampling dos ~8,6 milhões de pontos GPS mensais para 100 veículos nem o custo de APIs de map matching.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Reconhece corretamente que não há monetização externa e enquadra o retorno como redução de custo operacional, esboçando um eventual licenciamento a $2-5/veículo/mês, porém sem quantificar o ROI de forma concreta.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Contratos versionados (OpenAPI), testes de contrato, migrações versionadas (Flyway/Prisma), serviços desacoplados e observabilidade dão boa base para evoluir sem reescrita, incluindo a menção a um caminho futuro para multi-tenant.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "O fluxo de telemetria → regras → alertas → OS → relatórios se conecta bem às entidades e serviços, mas há tensão entre cinco serviços com gRPC e mensageria e o orçamento de uma 'VM única' de $40-60/mês, além da mistura imprecisa de 'REST/gRPC' com contratos OpenAPI.",
+      "nota": 7
+    }
+  }
+}

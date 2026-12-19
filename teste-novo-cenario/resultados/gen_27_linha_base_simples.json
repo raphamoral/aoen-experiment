@@ -1,0 +1,27 @@
+{
+  "id": 27,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de gestão de frota interno para monitorar manutenção e rotas de caminhões",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:40:14+00:00",
+  "resposta": {
+    "o_que_construir": "Sistema interno de gestão de frota para monitorar manutenção preventiva/corretiva de caminhões, rastreamento de rotas, consumo de combustível, documentação veicular e desempenho de motoristas, com alertas automáticos e dashboards gerenciais.",
+    "como_comecar": "Levantamento de requisitos com a equipe de logística/manutenção, modelagem do domínio (veículos, motoristas, rotas, ordens de serviço), e construção de um MVP cobrindo cadastro de frota + registro manual de manutenções antes de integrar rastreamento GPS e automações.",
+    "tecnologias": "Backend em Node.js (NestJS) ou Python (Django/FastAPI), frontend web em React, API REST/GraphQL, integração com GPS via telemetria (OBD-II/IoT) ou provedores como Geotab/Omnilink, filas (RabbitMQ/SQS) para eventos de telemetria, autenticação via OAuth2/JWT.",
+    "banco_dados": "PostgreSQL com PostGIS para dados geoespaciais de rotas, Redis para cache e sessões, armazenamento de longo prazo de telemetria histórica em TimescaleDB ou data warehouse (BigQuery/Redshift) para relatórios.",
+    "interfaces": [
+      "Dashboard web administrativo (gestores de frota)",
+      "App mobile para motoristas (registro de ocorrências, checklist de veículo)",
+      "Painel de manutenção para equipe técnica/oficina",
+      "API para integração com sistemas ERP/financeiro",
+      "Relatórios e exportação (PDF/Excel)"
+    ],
+    "usuarios": "Gestores de frota, equipe de manutenção/oficina interna, motoristas, setor financeiro/compras (para custos e peças) e diretoria (relatórios estratégicos).",
+    "escalabilidade": "Sim: arquitetura modular (microsserviços ou módulos bem separados por domínio), filas assíncronas para ingestão de telemetria em alto volume, particionamento de dados históricos, cache para consultas frequentes e possibilidade de migrar para Kubernetes conforme a frota cresce.",
+    "custos": "Custos com infraestrutura em nuvem (compute, storage, banda para dados de telemetria), licenciamento de hardware GPS/OBD-II por veículo, taxas de APIs de terceiros (mapas, rastreamento) e manutenção/equipe de desenvolvimento interno.",
+    "monetizacao": "Produto de uso interno (não monetizado diretamente); o valor gerado é redução de custos operacionais via manutenção preditiva, otimização de rotas e menor tempo de inatividade da frota. Caso vire produto externo, poderia ser SaaS por assinatura (por veículo/mês).",
+    "stack_sugerida": "React + TypeScript (frontend), React Native (mobile), NestJS/Node.js (backend), PostgreSQL + PostGIS + TimescaleDB, Redis, RabbitMQ, Docker + Kubernetes, integração com provedor de rastreamento GPS (ex: Geotab) e hospedagem em AWS ou GCP."
+  }
+}

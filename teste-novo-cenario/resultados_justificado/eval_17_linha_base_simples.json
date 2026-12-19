@@ -1,0 +1,47 @@
+{
+  "id": 17,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca gráfica para renderizar gráficos estatísticos interativos em aplicações desktop",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:00+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo um core C++ de renderização acelerada por GPU (Vulkan/OpenGL via bgfx ou Skia) com LOD/downsampling e virtualização de pontos para grandes datasets, um diferencial técnico claro, embora não explicite o que a distingue de concorrentes estabelecidos como ImPlot, QCustomPlot ou SciChart.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica público-alvo concreto (engenheiros e cientistas de dados, fintech/BI, monitoramento industrial, aplicações científicas) e cita referências de mercado como Qt, Highcharts e Syncfusion, mas não analisa concorrentes diretos nem quantifica a proposta de valor frente a eles.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê API nativa C++, bindings para Python (NumPy/Pandas), C#, Rust, widgets para Qt e Electron via N-API e uma CLI para exportação em lote PNG/SVG/PDF, cobrindo amplamente diferentes contextos de uso.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona apenas 'temas customizáveis' e 'snapshots de configuração de temas/exportação' em cache local, sem prever especificações declarativas (ex.: JSON/YAML de charts) que permitam configurar comportamento sem código.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o trabalho pesado ao delegar renderização à GPU, usar multithreading para processamento de dados e LOD/virtualização para reduzir carga, mas não detalha a separação entre thread de UI e pipeline de dados nem filas assíncronas.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Reconhece o baixo custo operacional por ser biblioteca distribuída e lista os custos principais (CI/CD multiplataforma, hospedagem de docs/pacotes, servidor de licenciamento), porém não propõe estratégias concretas para controlá-los, como o custo de runners macOS ou a manutenção de múltiplos bindings.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe modelo dual-license com versão community permissiva e versão Pro/Enterprise paga com gráficos avançados, suporte, SLA e white-label, um modelo comprovado no segmento, embora a escolha de licença permissiva no core enfraqueça o incentivo à licença comercial para uso fechado.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A arquitetura de plugins para novos tipos de gráfico, o backend de renderização abstraído (bgfx/Skia) e o MVP incremental validando performance antes de expandir favorecem evolução sem reescrita, embora a estabilidade da ABI entre os bindings não seja tratada.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (core C++ performático justifica bindings múltiplos, GPU e LOD sustentam a escalabilidade por volume de dados, e a ausência de servidor sustenta o baixo custo), mas há pequenas inconsistências como oferecer Dear ImGui ou Qt de forma ambígua e listar Rust via cxx quando cxx é voltado a C++↔Rust e exigiria uma camada C estável para os demais bindings.",
+      "nota": 8
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": 10,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Dicionário de línguas indígenas brasileiras com pronúncia em áudio e tradução offline",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:13+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como núcleo o 'corpus lexical-fonético-cultural de línguas indígenas brasileiras' e o 'processo de validação por falantes nativos/linguistas', declara como commodity tudo o que é infraestrutura (auth, storage, sync) e mantém essa separação em todo o mapeamento de evolução e build-vs-buy.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica segmentos ('falante, aprendiz, pesquisador ou comunidade indígena', escolas, universidades, FUNAI, museus, ONGs) e a proposta de valor de preservação e uso offline, mas não estima o tamanho do mercado e não trata da soberania dos dados das comunidades (por exemplo, consentimento e propriedade sobre as gravações), que é central nesse domínio.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê o app mobile, a 'API REST/GraphQL de consulta', a 'API de contribuição', a 'API de integração' para instituições e webhooks de publicação, mas não explicita uma interface web para pesquisadores e curadores nem um modo de uso compartilhado (escolas, dispositivos comunitários).",
+      "nota": 6
+    },
+    "configurabilidade": {
+      "justificativa": "A única flexibilidade prevista é a escolha de 'bundle por língua' e o 'download incremental por categoria/campo semântico', sem configuração por cliente institucional (permissões de exibição de conteúdo culturalmente sensível, regras de validação por comunidade, white-label) que dispense código.",
+      "nota": 3
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o processamento fonético em um 'serviço Python dedicado... como subsistema complicado', executa a validação de áudio em 'fila assíncrona, escalando sob demanda' (SQS + Lambda) e desloca a busca para o dispositivo com a abordagem offline-first e a distribuição via CDN.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha o custo de infraestrutura ('$100-160/mês para até ~10 mil usuários') e o custo unitário ('$0,002-0,005' por usuário/mês) com controle via CDN e offline-first, mas omite do orçamento o Redis e o analytics que constam na stack, além do custo humano de curadoria, gravação e remuneração de falantes, que tende a ser o maior gasto.",
+      "nota": 8
+    },
+    "monetizacao": {
+      "justificativa": "Combina freemium ('$2,99-4,99/mês'), plano institucional ('$99-499/mês') e grants com métricas de CAC/LTV, mas o paywall sobre 'todas as línguas catalogadas' entra em tensão com a missão de preservação e com o acesso das próprias comunidades, e a proposta não define repartição de receita com os contribuidores nativos.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "O catálogo 'publica novas versões de língua sem exigir deploy do app mobile' por meio de contrato de API versionado e pacotes desacoplados, e o subsistema fonético pode 'trocar sua tecnologia internamente' desde que mantenha o contrato, com uma camada anticorrupção entre o catálogo e o offline.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "Os bounded contexts, os times (Team Topologies), os modos de interação e as APIs se reforçam de forma consistente em torno do gargalo de 'validação cultural/linguística', com pequenas incoerências: o 'Redis (cache de busca)' é pouco justificado num modelo offline-first e os itens de stack não aparecem no custo.",
+      "nota": 8
+    }
+  }
+}

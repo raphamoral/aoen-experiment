@@ -1,0 +1,27 @@
+{
+  "id": 25,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema de controle de estoque hospitalar para rastrear medicamentos e materiais cirúrgicos",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f1a492f6fea1",
+  "data": "2026-12-15T14:34:33+00:00",
+  "resposta": {
+    "o_que_construir": "Sistema de controle de estoque hospitalar para rastrear medicamentos e materiais cirúrgicos, com entrada/saída de itens, controle de lotes e validade, rastreabilidade por setor/paciente, alertas de estoque mínimo e vencimento, e relatórios para auditoria e compliance regulatório (ANVISA).",
+    "como_comecar": "Levantamento de requisitos com farmácia hospitalar e centro cirúrgico, modelagem do domínio (item, lote, movimentação, setor, fornecedor), definição de regras críticas (rastreabilidade, validade, estoque mínimo) e construção de um MVP com cadastro de itens, entrada/saída e alertas básicos antes de evoluir para integrações.",
+    "tecnologias": "Backend em Node.js (NestJS) ou Java (Spring Boot) por robustez e tipagem forte; frontend web em React/TypeScript; leitura de código de barras/RFID; filas (RabbitMQ/Kafka) para eventos de movimentação; autenticação via OAuth2/JWT.",
+    "banco_dados": "PostgreSQL como banco relacional principal (transações ACID essenciais para controle de estoque), Redis para cache e filas leves, e armazenamento de logs de auditoria imutáveis (ex: tabela append-only ou solução de event sourcing) para rastreabilidade.",
+    "interfaces": [
+      "Web app administrativo (farmácia e almoxarifado)",
+      "App mobile/tablet para leitura de código de barras/RFID no centro cirúrgico",
+      "Dashboard de relatórios e indicadores",
+      "API REST/GraphQL para integração com sistemas hospitalares (HIS/ERP)",
+      "Painel de alertas (validade, estoque mínimo)"
+    ],
+    "usuarios": "Farmacêuticos hospitalares, técnicos de almoxarifado, enfermeiros do centro cirúrgico, gestores de suprimentos e auditores de compliance.",
+    "escalabilidade": "Arquitetura modular (possivelmente microsserviços) separando estoque, movimentação e relatórios; uso de filas para desacoplar eventos de alta frequência; cache para consultas frequentes; particionamento de dados por hospital/unidade em cenários multi-hospital; deploy em containers (Docker/Kubernetes) para escalar horizontalmente.",
+    "custos": "Custos de infraestrutura (cloud ou on-premise por exigências de dados de saúde), licenciamento de hardware de leitura (RFID/código de barras), manutenção e suporte, conformidade regulatória (auditorias LGPD/ANVISA) e treinamento de equipe.",
+    "monetizacao": "Licenciamento por assinatura (SaaS) cobrado por hospital/unidade ou por número de leitos, com planos diferenciados por volume de itens e módulos adicionais (ex: integração com ERP, relatórios avançados, suporte dedicado); alternativamente, modelo de contrato corporativo com implementação customizada para redes hospitalares.",
+    "stack_sugerida": "Backend: NestJS (Node.js/TypeScript) ou Spring Boot (Java); Banco: PostgreSQL + Redis; Frontend: React + TypeScript; Mensageria: RabbitMQ; Infraestrutura: Docker + Kubernetes em cloud (AWS/Azure) com conformidade para dados de saúde; Autenticação: Keycloak/OAuth2."
+  }
+}

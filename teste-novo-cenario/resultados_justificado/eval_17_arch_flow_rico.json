@@ -1,0 +1,47 @@
+{
+  "id": 17,
+  "tipo": "ferramenta ou biblioteca para desenvolvedores",
+  "ideia": "Biblioteca gráfica para renderizar gráficos estatísticos interativos em aplicações desktop",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:47+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define como core o 'motor de cálculo e layout estatístico com modelo de interatividade de alta performance' e trata explicitamente renderização bruta e exportação como subdomínios de suporte comprados ou OSS (Skia, Cairo), o que dá um núcleo claro e bem delimitado.",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica as personas (cientista de dados, analista, engenheiro de app desktop) e o valor final de 'decisão orientada a dados dentro do app desktop', mas não analisa concorrentes concretos (QCustomPlot, ScottPlot, OxyPlot, LiveCharts, Plotly) nem explica por que alguém migraria deles além de citar 'alternativas genéricas'.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê API pública C++/Rust, bindings para Qt (QWidget), .NET (WPF/WinForms) e Electron (WASM/N-API), além de APIs separadas de temas, exportação e eventos, o que cobre bem os diferentes contextos de uso desktop.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Há 'API de temas e estilos', 'temas corporativos' e 'template visual', porém tudo é acessado por código e não há especificação declarativa (por exemplo, JSON/YAML no estilo Vega-Lite) que permita configurar gráficos sem programar.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa a renderização como plataforma atrás de 'API estável' e cita 'downsampling, virtualização de pontos, uso de GPU' para grandes datasets, mas não define threads de trabalho, processamento assíncrono nem pipeline incremental que impeça agregações pesadas de travar a UI do app hospedeiro.",
+      "nota": 6
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha cerca de $210/mês (CI de $150, docs, CDN, telemetria) e observa corretamente que, como biblioteca embarcada, o custo marginal por cliente é 'próximo de zero', embora $150/mês provavelmente subestime runners macOS e testes de GPU em matriz multiplataforma.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "O modelo open-core com tiers Community, Pro ($299/ano ou $1.500/ano por equipe) e Enterprise (a partir de $10.000/ano) é viável e adequado ao nicho, mas as métricas são inconsistentes: 50 licenças Pro geram entre cerca de $1.250 e $6.250 de MRR, e não os '$15.000' alvo, e o 'LTV de $4.500 em 3 anos' só se sustenta no plano de equipe.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A 'API pública versionada e estável', as camadas anticorrupção por binding e a afirmação de que 'novos tipos de gráfico podem ser adicionados sem alterar os bindings' permitem evoluir sem reescrever, mas a indecisão entre C++ e Rust e a ponte WASM para Electron são riscos de retrabalho estrutural.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "A cadeia que liga domínio, bounded contexts, times, APIs e stack é em geral consistente, mas há tensões internas: a interatividade é chamada de 'parceria' com a renderização enquanto os times interagem só por 'X-as-a-Service', a exportação SVG/PDF 'consome a saída já renderizada' (o que não funciona para saídas vetoriais) e as métricas financeiras não fecham.",
+      "nota": 7
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": 2,
+  "tipo": "jogo digital",
+  "ideia": "Jogo de plataforma cooperativo para dois jogadores que controlam sombras ligadas por luz",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:40:31+00:00",
+  "resposta": {
+    "fase1_core": "O vínculo físico entre duas sombras conectadas por um feixe de luz — um motor de regras determinístico que define distância máxima do vínculo, bloqueio de luz por obstáculos e as consequências de movimento assíncrono (um jogador move, o outro é 'puxado' ou bloqueado). Sem essa regra de simulação, não há jogo — é o coração mecânico, não a arte ou os níveis.",
+    "fase1_mercado": "Jogadores de co-op local/online casual-core (16-35 anos), fãs de puzzle-platformer (ex. Lovers in a Dangerous Spacetime, It Takes Two), distribuído via Steam, consoles com foco em couch co-op (Switch) e, secundariamente, mobile casual.",
+    "fase1_extensivel": "Sim — o motor de vínculo luz-sombra é implementado como módulo de simulação puro (regras + matemática), sem dependência direta de uma engine gráfica específica. Pode ser prototipado em Godot e migrado para Unity/Unreal depois, pois a lógica de física/puzzle fica isolada da camada de renderização e input.",
+    "fase2_interfaces": [
+      "PC (Steam - Windows/Mac/Linux)",
+      "Console (Switch, foco couch co-op)",
+      "Mobile (iOS/Android, touch)",
+      "Web/WebGL (demo e marketing via itch.io)"
+    ],
+    "fase2_justificativa_mercado": "PC/Steam = base de jogadores dispostos a pagar preço cheio por indies de nicho. Switch = mercado natural de couch co-op (dois jogadores, uma tela). Mobile = audiência massiva casual via freemium/IAP, expande alcance muito além do core gamer. Web = funil de aquisição de baixo custo (demo viral, streamers, imprensa) sem fricção de instalação.",
+    "fase2_service_layer": "Uma 'Game Core Service' concentra estado de nível, física do vínculo luz-sombra, progresso/save e sincronização multiplayer. Cada plataforma só implementa adapters de input (touch, gamepad, teclado) e de renderização, consumindo o mesmo core via interface única — trocar de plataforma não exige reescrever a lógica de jogo.",
+    "fase3_fluxo_fixo": "Loop de jogo fixo: ler input dos dois jogadores → aplicar física do vínculo luz-sombra → resolver colisões/puzzles → checar condição de vitória/morte → renderizar frame → sincronizar estado (se online).",
+    "fase3_parametros_configuraveis": [
+      "Level data (layout, posição de luzes/obstáculos, distância máxima do vínculo)",
+      "Tipo de puzzle por fase",
+      "Skins/cosméticos dos personagens",
+      "Dificuldade (timer, checkpoints)",
+      "Idioma/localização",
+      "Mapeamento de controles",
+      "DLC packs de níveis (JSON externo)"
+    ],
+    "fase3_novo_cliente": "Novo nível ou pacote DLC = novo arquivo de configuração de level design (JSON/scene data), sem rebuild de código. Para parcerias B2B (white-label com publishers), novo 'cliente' = novo arquivo de branding/moedas/idiomas, reaproveitando o mesmo executável.",
+    "fase4_core_isolado": "Física do vínculo luz-sombra roda 100% client-side, embarcada no executável, garantindo que o modo local funcione sem servidor. Para co-op online, um serviço de sincronização/relay (authoritative server leve) roda isolado como worker escalável independente, apenas repassando estados — se cair, só afeta partidas remotas, não o core de física nem o modo local.",
+    "fase4_custo_infra_estimado": "Servidor de matchmaking/relay (DigitalOcean/Fly.io): $25/mês. CDN para patches/updates (S3+CloudFront): $15/mês. Banco de dados de progresso/leaderboards (RDS Postgres pequeno): $15/mês. Armazenamento de saves em nuvem: $5/mês. Banda de download do jogo é absorvida pelas lojas (Steam/Switch/App Store), não é custo direto do estúdio. Total infra própria: ~$60/mês fixo, independente do número de jogadores em fase inicial.",
+    "fase4_custo_por_cliente": "Custo marginal por jogador é baixíssimo: uma sessão co-op online de 30min consome ~5MB de relay, custo de banda ≈ $0.0002/sessão. Jogador médio com 20 sessões/mês = $0.004/mês. Save na nuvem ≈ $0.001/jogador/mês. Custo total por jogador ativo ≈ $0.005/mês — ordens de grandeza menor que produtos baseados em IA/GPU.",
+    "fase4_margem_por_cliente": "Compra única $14.99 (PC/Console) ou $9.99 (mobile) menos custo marginal de $0.005/mês = margem efetivamente igual ao preço de venda menos taxa de loja (30%). Ex: $14.99 - 30% loja - $0.06 custo infra anual estimado ≈ $10.44 de margem líquida por cópia vendida. Modelo é altamente sustentável pois o custo não escala com uso, só com aquisição.",
+    "fase4_continuidade": "O core de física do vínculo luz-sombra roda inteiramente no cliente; se o servidor de matchmaking/relay cair, o jogo continua 100% jogável em modo local (mesma tela/mesmo dispositivo) e apenas features online (cross-play remoto, ranking) ficam temporariamente indisponíveis.",
+    "fase4_manutencao": "O serviço de relay/matchmaking comunica com o cliente via API versionada e pode ser trocado (ex. de solução própria para Photon/PlayFab) sem exigir atualização do executável do jogo. O módulo de física do vínculo, por estar desacoplado da engine gráfica, pode ser portado entre engines (Godot → Unity, por exemplo) de forma incremental.",
+    "monetizacao": "Modelo híbrido: (1) Premium único em PC/Console: $14.99, público-alvo early adopters; (2) Freemium mobile: grátis com níveis iniciais + IAP 'world packs' a $2.99 cada ou assinatura 'level pass' $4.99/mês; (3) Licenciamento B2B white-label para publishers de jogos casuais. Métricas: LTV estimado mobile ≈ $3-6/usuário (conversão IAP ~5-8%); CAC via UA/influencers ≈ $1-3/instalação mobile; MRR relevante apenas no tier assinatura mobile; PC/Console tratado como receita de lançamento + cauda longa via wishlist/sales sazonais.",
+    "stack_sugerida": "Engine: Godot (ou Unity/C# se mirar consoles com maior suporte oficial). Netcode/relay: servidor leve em Go ou Node.js (ou Photon/Mirror prontos). Backend de save/progresso: Node.js/Express + PostgreSQL gerenciado. Distribuição/patches: S3 + CloudFront. Analytics: PostHog ou GameAnalytics. CI/CD multiplataforma: GitHub Actions com builds para Windows/Mac/Linux/Switch/mobile."
+  }
+}

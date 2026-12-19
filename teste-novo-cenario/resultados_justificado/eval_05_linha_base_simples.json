@@ -1,0 +1,47 @@
+{
+  "id": 5,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Editor de partituras musicais para compositores transcreverem e imprimirem peças orquestrais completas",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:59+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta identifica o motor de renderização e layout musical (engraving engine) em C++/Rust com Skia como núcleo de desempenho crítico e prioriza prototipá-lo primeiro, mas não explicita o que o diferencia de concorrentes consolidados como Dorico, Sibelius e MuseScore.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Lista um público amplo e bem segmentado (compositores, arranjadores, estudantes, copistas, maestros, editoras, orquestras e conservatórios), mas não articula uma proposta de valor clara frente às soluções existentes nem um nicho inicial de entrada.",
+      "nota": 6
+    },
+    "multi_interface": {
+      "justificativa": "Prevê aplicativo desktop multiplataforma, modos de página/contínuo, painel de orquestra, modo de extração de partes, entrada por MIDI/teclado/mouse e um eventual app web/cloud para colaboração, mas a versão web aparece apenas como possibilidade futura.",
+      "nota": 7
+    },
+    "configurabilidade": {
+      "justificativa": "Menciona apenas preferências em SQLite, templates orquestrais e níveis de licença, sem prever regras de engraving, estilos de casa editorial ou perfis de instrumento configuráveis por cliente sem código.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa o motor core de renderização da UI e propõe renderização incremental/virtualizada, cache de layout, processamento assíncrono para extração de partes e filas com processamento distribuído para PDFs grandes na nuvem, o que isola bem as cargas pesadas.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Identifica custos de engenharia especializada, licenciamento de fontes SMuFL e SoundFonts, distribuição de software e nuvem opcional, e observa que o custo operacional é baixo em modo desktop/offline, mas oferece poucas estratégias concretas de controle, como usar fontes SMuFL abertas (Bravura) ou limites de armazenamento.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe licença perpétua ou assinatura com níveis estudante/profissional, add-ons de sons e templates e plano educacional institucional, um modelo viável e alinhado ao setor, embora não defina qual dos dois modelos de licença adotar.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "O caminho incremental (uma pauta e um instrumento, depois orquestra completa e extração de partes), o formato baseado em MusicXML/MEI e o core desacoplado da UI permitem evoluir sem reescrever, mas modelar só uma pauta no início pode exigir refatorar o modelo de dados para múltiplas pautas e partes vinculadas.",
+      "nota": 7
+    },
+    "coerencia": {
+      "justificativa": "As escolhas se reforçam (core em C++/Rust com Skia servindo tela e PDF, MusicXML para interoperabilidade, SQLite local, nuvem opcional coerente com o foco desktop), mas há opções em aberto (Qt vs Tauri, C++ vs Rust, perpétua vs SaaS) e uma leve tensão entre um formato próprio e MusicXML/MEI como formato nativo.",
+      "nota": 7
+    }
+  }
+}

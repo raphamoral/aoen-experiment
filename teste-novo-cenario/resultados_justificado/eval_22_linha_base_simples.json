@@ -1,0 +1,47 @@
+{
+  "id": 22,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de máquina de café que controla moagem, temperatura e tempo de extração",
+  "abordagem": "linha_base_simples",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:12:31+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define o controle de temperatura com PID como 'núcleo crítico antes de qualquer interface' e a máquina de estados do ciclo de preparo (moagem -> pré-infusão -> extração), mas PID e máquina de estados são técnicas padrão de mercado, sem um diferencial tecnológico claro em relação aos concorrentes.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica segmentos distintos ('consumidores finais', 'baristas/operadores de cafeteria', 'técnicos de manutenção' e 'fabricantes/integradores que licenciam o firmware'), porém não explicita a proposta de valor específica para cada um nem o posicionamento frente à concorrência.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê quatro interfaces bem alinhadas aos contextos de uso: 'painel físico (display LCD/touch + botões)', 'app mobile (BLE/Wi-Fi)', 'API REST/MQTT para integração com sistemas de gestão' e 'interface de diagnóstico/debug via serial para técnicos'.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê 'perfis de bebida configuráveis' armazenados em flash/LittleFS, configuração de receitas via app e HAL 'para suportar diferentes modelos de máquina', mas não detalha um mecanismo de configuração por cliente/fabricante (ex.: arquivos de definição de hardware ou parâmetros de PID por modelo) sem recompilação.",
+      "nota": 7
+    },
+    "isolamento_processamento": {
+      "justificativa": "Separa o controle em tempo real no MCU com FreeRTOS da telemetria e 'manutenção preditiva' no backend em nuvem via 'sincronização assíncrona', mas não descreve explicitamente o isolamento de tarefas críticas (PID, segurança) em relação à conectividade/OTA dentro do próprio firmware.",
+      "nota": 7
+    },
+    "consideracao_custo": {
+      "justificativa": "Lista custos de 'certificação de hardware/firmware (elétrica, segurança alimentar)', 'manutenção de atualizações OTA' e infraestrutura 'proporcionais ao número de máquinas conectadas', mas não propõe estratégias concretas para controlá-los (ex.: amostragem/agregação de telemetria, escolha de MCU por custo de BOM).",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Propõe múltiplas fontes de receita coerentes: 'licenciamento do firmware para fabricantes', 'receitas premium', 'assinatura para monitoramento remoto e manutenção preditiva (B2B)' e 'venda de hardware com firmware embutido'.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "A 'camada de abstração de hardware (HAL)', o 'bootloader para atualização OTA' e o 'versionamento de firmware' permitem evoluir para novos modelos e funcionalidades sem reescrever o núcleo, embora não mencione estratégias de rollback ou partições A/B.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam: o PID crítico no MCU com FreeRTOS sustenta o produto, a HAL viabiliza o licenciamento para fabricantes, e o MQTT + banco de séries temporais suporta a assinatura de manutenção preditiva, formando uma cadeia consistente entre técnica e negócio.",
+      "nota": 8
+    }
+  }
+}

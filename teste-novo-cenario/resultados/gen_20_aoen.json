@@ -1,0 +1,42 @@
+{
+  "id": 20,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de geladeira industrial que controla temperatura e alerta falhas de refrigeração",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:27:37+00:00",
+  "resposta": {
+    "fase1_core": "Motor de controle térmico adaptativo: algoritmo que lê sensores de temperatura/pressão/corrente do compressor, decide ciclos de refrigeração e detecta desvios (falha de compressor, vazamento de gás, porta aberta, obstrução de fluxo de ar) antes que a falha vire perda de produto. O diferencial não é 'controlar temperatura' (commodity), mas a camada de diagnóstico preditivo que antecipa falhas e aprende o padrão térmico de cada equipamento/câmara.",
+    "fase1_mercado": "Operadores de cadeia de frio: indústrias alimentícias, farmacêuticas, distribuidoras e redes de varejo/atacado com câmaras frias e geladeiras industriais, que precisam de compliance regulatório (vigilância sanitária, ANVISA/HACCP) e redução de perdas por quebra de refrigeração.",
+    "fase1_extensivel": "Sim. O core é desenhado como motor de regras + modelo de anomalia agnóstico de hardware: comunica-se com sensores e compressores via camada de abstração (Modbus, MQTT, OPC-UA, GPIO), não amarrado a um fabricante específico de firmware/sensor. Trocar fornecedor de sensor ou controlador de compressor não exige reescrever a lógica de decisão, apenas o driver de integração.",
+    "fase2_interfaces": [
+      "Painel físico no equipamento (display local/LCD) para operador de chão de fábrica",
+      "App mobile para técnico de manutenção em campo",
+      "Dashboard web para gestor de operações/qualidade (múltiplas unidades)",
+      "API/Webhook para integração com ERP e sistemas de gestão de frota de equipamentos",
+      "Central de alertas via SMS/WhatsApp/push para resposta rápida a falhas críticas"
+    ],
+    "fase2_justificativa_mercado": "Painel físico abre o mercado de operadores sem letramento digital avançado (chão de fábrica). App mobile abre o mercado de equipes de manutenção terceirizada que atendem múltiplos clientes em campo. Dashboard web abre o mercado de gestores corporativos que monitoram dezenas/centenas de unidades (mercado B2B de maior ticket). API/ERP abre o mercado de grandes redes que exigem integração com sistemas existentes (enterprise). Alertas via SMS/WhatsApp abrem o mercado de respostas críticas em locais com conectividade limitada ou que não acessam dashboards com frequência.",
+    "fase2_service_layer": "Toda lógica de decisão (regras de temperatura, diagnóstico de falha, histórico, thresholds) vive em um Service Layer único exposto via API interna (REST/gRPC). O painel físico, app, dashboard e API pública apenas consomem esse serviço — nenhuma interface implementa lógica de negócio própria, apenas renderização e captura de input conforme o contexto do usuário.",
+    "fase3_fluxo_fixo": "Leitura periódica de sensores → comparação contra limites configurados → classificação de estado (normal/alerta/crítico) → registro de evento → disparo de notificação conforme regra de severidade → armazenamento para histórico/auditoria. Esse pipeline é idêntico para todo cliente.",
+    "fase3_parametros_configuraveis": [
+      "Faixa de temperatura ideal e limites de tolerância por tipo de produto armazenado",
+      "Intervalo de polling dos sensores",
+      "Canais de notificação habilitados e destinatários por severidade",
+      "Horários de operação (ex: ignorar alerta de porta aberta durante reposição)",
+      "Regras de compliance regulatório aplicáveis (HACCP, vigilância sanitária local)",
+      "Topologia de sensores por equipamento/câmara (quantidade, localização, tipo)",
+      "SLA de resposta e escalonamento de alertas (quem é notificado se não houver resposta em X minutos)"
+    ],
+    "fase3_novo_cliente": "Onboarding via formulário de cadastro que gera um perfil de configuração (JSON/YAML) com os parâmetros acima, associado ao tenant do cliente. Nenhuma linha de código nova é escrita; o motor genérico lê o perfil e aplica as regras. Instalação física exige apenas conectar sensores e registrar o device ID no sistema.",
+    "fase4_core_isolado": "O motor de diagnóstico térmico roda como serviço separado (worker) consumindo uma fila de leituras de sensores (ex: MQTT → fila Kafka/RabbitMQ/SQS). O processamento de anomalia/ML roda isolado do gateway de ingestão de dados e das APIs de interface, permitindo escalar workers de diagnóstico independentemente do volume de equipamentos conectados.",
+    "fase4_custo_infra_estimado": "Broker MQTT/fila (gerenciado): $25/mês. Servidor de aplicação (API + Service Layer, instância pequena): $40/mês. Banco de dados (séries temporais + relacional, ex: RDS Postgres + TimescaleDB): $60/mês. Workers de diagnóstico (containers escaláveis): $30/mês base. Armazenamento de histórico/logs (S3): $10/mês. CDN para dashboard web: $5/mês. Notificações (SMS/WhatsApp API): custo variável por mensagem. Total base estimado: ~$170/mês para suportar até ~500 equipamentos monitorados.",
+    "fase4_custo_por_cliente": "Por equipamento monitorado: leitura de sensor a cada 1 min = 1.440 leituras/dia = ~43.200/mês. Custo de ingestão+storage ≈ $0.0003/leitura = $12,96/mês. Processamento de diagnóstico (worker) ≈ $0.00005/leitura = $2,16/mês. Notificações críticas (estimando 10/mês via SMS a $0.01) = $0,10/mês. Custo total por equipamento ≈ $15,22/mês. Cliente com 10 equipamentos = ~$152,20/mês de custo operacional direto.",
+    "fase4_margem_por_cliente": "Plano Standard cobrado a $29/equipamento/mês. Cliente com 10 equipamentos = receita de $290/mês - custo de $152,20/mês = margem bruta de $137,80/mês (~47%). Sustentável, mas margem aperta em planos de baixo volume; escala de clientes grandes (50+ equipamentos) dilui custo fixo de infra e melhora margem para >60%.",
+    "fase4_continuidade": "Gateway de ingestão de sensores e painel físico operam com lógica de fallback local (thresholds básicos hardcoded no firmware do equipamento) — se o serviço de diagnóstico central cair, o equipamento continua protegendo a carga com regras mínimas de segurança, e os dados ficam em buffer local até reconexão, sem perda de leitura.",
+    "fase4_manutencao": "O motor de diagnóstico é versionado e deployado via blue-green deployment no worker isolado; como ele só consome da fila, uma nova versão pode subir em paralelo, processar mensagens novas, e a versão antiga é desligada sem downtime na ingestão de dados nem nos equipamentos em campo.",
+    "monetizacao": "Modelo SaaS por assinatura com cobrança por equipamento monitorado: Plano Basic ($19/equipamento/mês - monitoramento + alertas); Plano Standard ($29/equipamento/mês - inclui diagnóstico preditivo e relatórios de compliance); Plano Enterprise ($45/equipamento/mês - inclui integração API/ERP, SLA dedicado e multi-unidade). Métricas-alvo: CAC estimado em $150/cliente (vendas B2B consultivas), LTV estimado em $3.500 (retenção média de 24 meses, ticket médio de $150/mês considerando 5 equipamentos), relação LTV/CAC de ~23x. MRR cresce por expansão (clientes adicionando mais equipamentos) mais do que por novos logos.",
+    "stack_sugerida": "Firmware do equipamento: C/C++ ou Rust em microcontrolador com stack MQTT. Ingestão: MQTT broker (EMQX/Mosquitto) + fila (RabbitMQ ou AWS SQS). Backend/Service Layer: Node.js ou Go, API REST/gRPC. Banco: PostgreSQL + extensão TimescaleDB para séries temporais. Worker de diagnóstico: Python (para modelos de anomalia) rodando como container separado, orquestrado via Kubernetes ou AWS ECS. Dashboard web: React. App mobile: React Native ou Flutter. Infra: AWS/GCP com Terraform para IaC, S3 para histórico/logs, CloudFront como CDN."
+  }
+}

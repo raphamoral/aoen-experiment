@@ -1,0 +1,47 @@
+{
+  "id": 9,
+  "tipo": "programa de computador instalado, vendido por licença única",
+  "ideia": "Ferramenta de desenho técnico para engenheiros civis criarem plantas arquitetônicas detalhadas",
+  "abordagem": "arch_flow_rico",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:11:43+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define claramente como núcleo o 'motor de desenho técnico com precisão geométrica e validação automática de normas de engenharia civil' (ABNT NBR, códigos de obra municipais) e o separa de commodities como auth, billing e storage; porém atribui o motor geométrico ora ao time de fluxo do core domain, ora ao time de subsistema complicado, o que dilui a posse do diferencial.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica o engenheiro civil brasileiro, as PMEs de engenharia e a entrega a órgãos reguladores, e usa normas ABNT e códigos municipais como proposta de valor; não analisa concorrentes estabelecidos (AutoCAD, Revit, ArchiCAD) além da compatibilidade de formatos, nem explica por que o cliente migraria.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê editor web (Canvas/WebGL + WASM), API REST/GraphQL, WebSocket/CRDT, webhooks, OIDC/SAML e 'API dedicada' no Enterprise, mas não contempla app desktop/offline, mobile para obra ou plugins para AutoCAD/Revit, todos relevantes nesse mercado.",
+      "nota": 6
+    },
+    "configurabilidade": {
+      "justificativa": "Há configuração implícita via tiers, 'validação de normas regionais' e bibliotecas de blocos, mas a proposta não descreve regras normativas parametrizáveis por cliente ou município, templates por escritório ou feature flags configuráveis sem código.",
+      "nota": 4
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola bem o processamento pesado: motor geométrico 'client-side (WASM)', validação e exportação como 'jobs assíncronos em fila (SQS/RabbitMQ) com workers autoescaláveis' e colaboração com 'sharding de salas'.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infra inicial (~$330/mês para ~500 usuários) e o custo unitário (~$0.053/projeto), porém superestima o storage (50MB no S3 custa ~$0.001, não $0.02) e não apresenta mecanismos explícitos de controle de custo, como quotas, limites de exportação ou políticas de ciclo de vida.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "O modelo de tiers Free/$39/$89/Enterprise, com gating de DWG, IFC e colaboração, é viável e alinhado ao valor, e CAC $150 vs LTV $1.400 é coerente; o LTV, porém, ignora margem bruta e churn de free-to-paid.",
+      "nota": 8
+    },
+    "evolucao": {
+      "justificativa": "Bounded contexts com pipelines e bancos lógicos próprios, eventos assíncronos ('ProjetoVersionado'), contratos de API versionados e ACLs para exportação e auth permitem evoluir sem reescrever, embora microsserviços desde o início com ~500 usuários possam gerar sobrecarga prematura.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "Wardley, DDD, Team Topologies e stack se reforçam (relação de parceria Desenho–Conformidade espelhada na interação de Colaboração entre times, ACLs coerentes), mas há tensões: o motor é 'biblioteca interna consumida como serviço' e ao mesmo tempo roda em WASM no cliente, é chamado de core domain e também de subsistema complicado, e Konva/Fabric.js destoa da precisão CAD exigida.",
+      "nota": 7
+    }
+  }
+}

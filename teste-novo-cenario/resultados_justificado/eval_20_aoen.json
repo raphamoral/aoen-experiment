@@ -1,0 +1,47 @@
+{
+  "id": 20,
+  "tipo": "software embarcado em equipamento físico",
+  "ideia": "Firmware de geladeira industrial que controla temperatura e alerta falhas de refrigeração",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:08:24+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta separa explicitamente o controle de temperatura ('commodity') da 'camada de diagnóstico preditivo que antecipa falhas e aprende o padrão térmico de cada equipamento', mas não detalha a técnica de anomalia, os dados de treino nem como o modelo é validado.",
+      "nota": 8
+    },
+    "visao_mercado": {
+      "justificativa": "Define operadores de cadeia de frio (alimentício, farmacêutico, varejo) com dores concretas de 'compliance regulatório (ANVISA/HACCP)' e 'redução de perdas', e associa cada interface a um subsegmento, embora não quantifique tamanho de mercado nem concorrência.",
+      "nota": 8
+    },
+    "multi_interface": {
+      "justificativa": "Prevê painel LCD local, app mobile para técnico, dashboard web multiunidade, API/Webhook para ERP e alertas SMS/WhatsApp, todos consumindo um 'Service Layer único' sem lógica própria.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista sete dimensões configuráveis (faixas por produto, polling, canais, horários, regras de compliance, topologia, escalonamento) aplicadas via perfil JSON/YAML por tenant em que 'nenhuma linha de código nova é escrita', sem detalhar versionamento ou validação desses perfis.",
+      "nota": 9
+    },
+    "isolamento_processamento": {
+      "justificativa": "O diagnóstico roda como 'worker' separado consumindo fila Kafka/RabbitMQ/SQS, isolado do gateway de ingestão e das APIs, o que permite escalá-lo de forma independente.",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos de infraestrutura e por equipamento, mas os números se contradizem: ~$170/mês para 500 equipamentos dá ~$0,34 por equipamento, enquanto o cálculo unitário dá $15,22, porque usa '$0.0003/leitura', um valor irrealista; além disso, não propõe controles como agregação na borda ou downsampling.",
+      "nota": 5
+    },
+    "monetizacao": {
+      "justificativa": "O SaaS em três planos por equipamento ($19/$29/$45) é viável, mas as métricas são frágeis: margem de ~47% herdada do custo inflado, LTV de $3.500 calculado sem aplicar a margem bruta, e CAC de $150 irrealista para as 'vendas B2B consultivas' que a própria proposta descreve.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "A camada de abstração de hardware (Modbus/MQTT/OPC-UA/GPIO), na qual trocar fornecedor exige 'apenas o driver', e o blue-green do worker 'sem downtime na ingestão' permitem evoluir sem reescrever, embora não tratem atualização OTA do firmware nem processamento duplicado durante a transição.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As peças se reforçam (fila, worker isolado, service layer, perfis por tenant), mas há tensões: o item 06 centraliza 'toda lógica de decisão' enquanto o item 14 replica thresholds no firmware, o pipeline do item 07 é puramente por limites e não incorpora o preditivo diferencial, e os custos dos itens 11 e 12 não fecham.",
+      "nota": 7
+    }
+  }
+}

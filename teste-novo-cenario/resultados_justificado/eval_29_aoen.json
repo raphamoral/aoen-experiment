@@ -1,0 +1,47 @@
+{
+  "id": 29,
+  "tipo": "sistema interno de uso exclusivo de uma organização",
+  "ideia": "Sistema interno de folha de pagamento customizado para cálculo de salários e benefícios",
+  "abordagem": "aoen",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:13:18+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta define claramente o motor de cálculo como núcleo, afirmando que 'o diferencial não é a tela, é a corretude e auditabilidade do cálculo' frente a regras legais que mudam, embora não detalhe como a auditabilidade será garantida (trilha de cálculo, reprodutibilidade por versão de regra).",
+      "nota": 9
+    },
+    "visao_mercado": {
+      "justificativa": "Identifica 'empresas de médio/grande porte com folhas complexas (múltiplas convenções coletivas... múltiplas filiais/CNPJs)' e uma trajetória de uso interno para o grupo econômico, mas não analisa concorrentes (ex.: Senior, TOTVS, ADP) nem por que essas soluções falham para esse público.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Prevê cinco interfaces (Portal RH, App do Colaborador, API ERP/ponto, exportação eSocial/SPED, dashboard gerencial), justifica cada uma por perfil de usuário e as unifica numa camada de serviços 'independentes de canal'.",
+      "nota": 9
+    },
+    "configurabilidade": {
+      "justificativa": "Lista sete eixos configuráveis (convenções, benefícios, calendário, alçadas, tabelas fiscais versionadas, arredondamento, layouts) e afirma que nova filial é 'novo registro de configuração... sem deploy', mas não explica como cláusulas atípicas de convenções coletivas serão expressas sem código, já que o item_03 também prevê a interface plugável 'RegraDeCalculo'.",
+      "nota": 8
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola o cálculo em 'worker assíncrono isolado, consumindo uma fila' com retry e DLQ, protegendo portal e app, embora a alegação de que um cálculo pesado de uma empresa não afeta o de outra dependa de particionamento ou priorização de filas por empresa, que não é descrito.",
+      "nota": 8
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha a infra fixa (~$260/mês) e o custo variável (~$0.023/colaborador), mas omite o custo dominante de um sistema de folha interno (equipe de desenvolvimento, manutenção legal contínua e suporte), mistura USD e BRL sem conversão e não descreve mecanismos de controle de custo.",
+      "nota": 6
+    },
+    "monetizacao": {
+      "justificativa": "Trata o retorno como 'custo evitado vs. terceirização/BPO' e propõe 'SaaS por colaborador ativo/mês, com tiers', o que é coerente para um produto interno, mas não apresenta preços, ponto de equilíbrio considerando o investimento de desenvolvimento nem análise de payback.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Combina regras plugáveis, tabelas fiscais 'externas e versionadas', camada de serviços desacoplada e worker 'versionado e stateless' com deploy blue-green, permitindo evoluir regras, canais e motor sem reescrever o core.",
+      "nota": 9
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (núcleo de cálculo → regras versionadas → serviços agnósticos de canal → worker isolado → resiliência e blue-green), com pequenas tensões entre 'regras plugáveis' em código e 'sem deploy de código novo', e entre um modelo de custo que ignora o desenvolvimento e a conclusão de que o sistema é 'claramente mais barato'.",
+      "nota": 8
+    }
+  }
+}

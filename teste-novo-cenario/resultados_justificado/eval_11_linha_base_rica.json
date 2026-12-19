@@ -1,0 +1,47 @@
+{
+  "id": 11,
+  "tipo": "aplicativo de celular que funciona sem internet",
+  "ideia": "Guia de primeiros socorros ilustrado para uso em trilhas e áreas sem sinal",
+  "abordagem": "linha_base_rica",
+  "modelo": "claude-opus-5-5",
+  "prompt_sha": "161c346c8dd0",
+  "data": "2026-12-19T15:10:55+00:00",
+  "resposta": {
+    "core_diferenciador": {
+      "justificativa": "A proposta aponta o pacote de conteúdo offline versionado (SQLite/FTS, ilustrações vetoriais e metadados de busca) como componente crítico que garante funcionamento 100% sem conectividade; o núcleo é claro e bem justificado, mas é tecnicamente comum, e o diferencial real (conteúdo médico revisado e adaptado ao uso sob estresse) não é tratado como ativo técnico próprio.",
+      "nota": 7
+    },
+    "visao_mercado": {
+      "justificativa": "Define personas concretas (trilheiros, montanhistas, guias, escoteiros, resgate voluntário) e restrições reais de uso (bateria limitada, estresse, ausência de sinal), mas não dimensiona o mercado, não analisa concorrentes como apps de primeiros socorros de entidades como a Cruz Vermelha e não aproveita o canal B2B de guias e operadoras, que só aparece como parceria de CAC.",
+      "nota": 7
+    },
+    "multi_interface": {
+      "justificativa": "Lista app mobile, busca offline, API de sincronização, CMS de autoria, configurações e canal de telemetria, mas o usuário final tem essencialmente uma única interface (smartphone) e faltam alternativas relevantes ao contexto de emergência, como modo mãos-livres/voz, smartwatch ou versão imprimível/PDF de contingência.",
+      "nota": 5
+    },
+    "configurabilidade": {
+      "justificativa": "Prevê idioma, unidades e subconjunto de guias por região via tags no manifest, e conteúdo editável pelo CMS sem release na loja; porém a configuração é por usuário e região, não por cliente organizacional (por exemplo, kits personalizados para operadoras de ecoturismo ou equipes de resgate).",
+      "nota": 6
+    },
+    "isolamento_processamento": {
+      "justificativa": "Isola explicitamente vetorização, compressão em múltiplas resoluções e empacotamento em um pipeline de build assíncrono no backend, deixando o dispositivo apenas consumir assets otimizados; também separa o core offline (1 e 2) dos componentes que dependem de rede (3, 4 e 5).",
+      "nota": 9
+    },
+    "consideracao_custo": {
+      "justificativa": "Detalha custos por componente (~$55-65/mês) e por usuário (~$0,003, com cálculo de CDN correto para 30MB) e reduz tráfego com deltas e download por região; mas o valor de \"$30/mês para 10 mil usuários\" não se reconcilia com o piso fixo de $55-65, e não há mecanismos explícitos de controle, como alertas de gasto ou limites de telemetria.",
+      "nota": 7
+    },
+    "monetizacao": {
+      "justificativa": "Define um freemium com preços ($2,99/mês ou $19,99/ano), conversão de 3-5%, LTV, CAC e MRR projetados que cobrem a infraestrutura com folga; porém restringir conteúdo de segurança (guias regionais, por exemplo picadas por bioma) ao plano pago traz risco ético e de reputação, e o modelo B2B/institucional não é explorado.",
+      "nota": 6
+    },
+    "evolucao": {
+      "justificativa": "Manifest com schema versionado semanticamente, delta updates, atualização atômica com checksum, desacoplamento entre conteúdo e binário do app e separação em módulos permitem evoluir conteúdo e backend sem reescrita; falta apenas detalhar a estratégia de migração do schema local SQLite entre versões do app.",
+      "nota": 8
+    },
+    "coerencia": {
+      "justificativa": "As decisões se reforçam (offline-first leva ao pacote local, ao pipeline no backend, ao CDN barato e à escala centrada em distribuição), mas há atritos pontuais: a criptografia local citada no fluxo não aparece no modelo de dados, a telemetria \"anônima\" coleta localização, a fila e o opt-in não são detalhados, e as duas estimativas de custo divergem.",
+      "nota": 8
+    }
+  }
+}

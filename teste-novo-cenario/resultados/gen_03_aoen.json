@@ -1,0 +1,40 @@
+{
+  "id": 3,
+  "tipo": "jogo digital",
+  "ideia": "Estratégia por turnos ambientada em guerras navais do século dezoito com frotas customizáveis",
+  "abordagem": "aoen",
+  "modelo": "claude-sonnet-5",
+  "prompt_sha": "f7786543cbed",
+  "data": "2026-12-15T14:30:54+00:00",
+  "resposta": {
+    "fase1_core": "Motor de simulação de combate naval tático por turnos, com física simplificada de vento/vela, balística de canhões por lado do casco, e sistema de customização de frotas (módulos de navio: casco, velame, armamento, tripulação) que gera combinações táticas únicas. O diferencial não é o tema histórico, é o sistema de customização combinado ao combate tático por turnos — sem ele o jogo vira 'mais um tático naval genérico'.",
+    "fase1_mercado": "Jogadores de estratégia por turnos (fãs de XCOM, Battletech, Advance Wars) com interesse em temática histórica naval; nicho adjacente a wargamers e jogadores de simulação náutica. Mercado-alvo inicial: PC/Steam, público 25-45 anos, disposto a pagar por profundidade tática.",
+    "fase1_extensivel": "Sim. O core é desenhado como motor de regras (rules engine) independente de engine gráfica — pode rodar em Unity, Godot ou servidor headless para multiplayer. A lógica de combate/física é um módulo de dados (JSON/ECS) desacoplado do renderer, permitindo trocar motor gráfico ou portar para mobile/web sem reescrever as regras.",
+    "fase2_interfaces": [
+      "Cliente PC Steam (single-player + multiplayer online, gráficos completos)",
+      "Cliente Mobile (versão simplificada, partidas assíncronas)",
+      "Cliente Web (lobby, editor de frota, replay viewer, sem combate pesado)",
+      "Editor de Mods/Frotas (ferramenta separada para comunidade criar navios customizados)"
+    ],
+    "fase2_justificativa_mercado": "PC Steam abre o mercado core de wargamers/estrategistas dispostos a pagar preço cheio. Mobile abre mercado casual/F2P com monetização por partidas assíncronas, público maior mas menos engajado. Web (editor de frota) funciona como funil de aquisição e engajamento entre sessões, reduz custo de CAC via compartilhamento social de frotas. Editor de Mods abre mercado de UGC (user generated content) que prolonga vida útil do jogo sem custo de produção da empresa.",
+    "fase2_service_layer": "Todas as interfaces consomem a mesma API de Service Layer (ex: /match, /fleet, /turn-resolve) que encapsula o motor de regras. As interfaces (Unity client, app mobile, web) são apenas apresentação — enviam intenção de jogada, recebem estado resultante. Isso garante que regras de combate e balanceamento mudem em um único lugar.",
+    "fase3_fluxo_fixo": "Fluxo de turno é fixo: (1) fase de planejamento simultâneo com ordens de movimento/vento, (2) resolução de movimento, (3) resolução de combate (ordem por iniciativa/alcance), (4) checagem de condição de vitória/derrota, (5) avanço de turno. Esse pipeline não muda entre modos de jogo.",
+    "fase3_parametros_configuraveis": [
+      "Regras de cenário (tamanho de mapa, condições climáticas, objetivos de vitória)",
+      "Templates de frota e stats de navios (parametrizáveis via JSON de balanceamento)",
+      "Modo de partida (campanha, skirmish, torneio ranqueado, evento sazonal)",
+      "Regras de economia in-game (custo de navios, recursos de campanha)",
+      "Configuração de matchmaking/ELO por região ou liga",
+      "White-label para parceiros (ex: editora licencia tema histórico diferente — guerra romana, era vikings — trocando apenas assets e stats, não o motor)"
+    ],
+    "fase3_novo_cliente": "Um novo modo de jogo, evento sazonal ou até uma skin temática histórica diferente (ex: 'Era Viking' usando o mesmo motor) é lançado criando um novo arquivo de configuração de cenário/frota, sem alterar o motor de resolução de turnos. Permite expansões pagas (DLC) como dados, não como builds novas do jogo.",
+    "fase4_core_isolado": "O motor de resolução de combate/física roda como um worker de simulação separado do servidor de matchmaking/lobby, consumindo uma fila (ex: Redis/RabbitMQ) de 'turnos pendentes'. Para multiplayer síncrono, cada partida ativa tem um processo de sala isolado (room worker) que pode escalar horizontalmente; partidas assíncronas (mobile) são resolvidas por workers batch sob demanda.",
+    "fase4_custo_infra_estimado": "Servidor de jogo (room workers, autoscaling): $150/mês. Banco de dados (PostgreSQL gerenciado para contas/frotas/partidas): $40/mês. Fila de mensagens (Redis gerenciado): $20/mês. CDN para assets gráficos e patches: $25/mês. Armazenamento de replays e frotas customizadas (S3-like): $15/mês. Banda (download de assets, sync multiplayer): $30/mês. Total estimado inicial: ~$280/mês para suportar até ~5.000 jogadores ativos mensais.",
+    "fase4_custo_por_cliente": "Por partida multiplayer: processamento de turno (CPU do worker) ≈ $0.002/turno, média de 20 turnos/partida = $0.04/partida. Armazenamento de replay (1 partida) ≈ $0.001. Banda de sincronização ≈ $0.01/partida. Custo total por partida ≈ $0.051. Jogador médio joga 20 partidas/mês = $1.02/mês de custo de infraestrutura por jogador ativo.",
+    "fase4_margem_por_cliente": "Plano premium a $9,99/mês (ou compra única $29,99 amortizada) menos custo de infra de $1,02/mês = margem bruta de infra de ~$8,97/mês por assinante (antes de custos de aquisição, suporte e desenvolvimento). Para jogador F2P mobile monetizado via IAP (~$2/mês médio), margem de infra é de ~$0,98/mês — viável, mas depende de volume para diluir custos fixos de desenvolvimento.",
+    "fase4_continuidade": "Se um room worker de partida trava, apenas aquela partida é afetada (pode ser recuperada via replay/snapshot do último turno salvo); lobby, matchmaking e conta do jogador continuam operacionais pois rodam em processos/serviços separados. Falha do motor de simulação não derruba autenticação, loja ou editor de frotas.",
+    "fase4_manutencao": "O motor de regras expõe uma interface de contrato estável (schema de turnos/comandos). É possível versionar o motor (v1, v2) e rodar múltiplas versões em paralelo via feature flag por partida, permitindo deploy gradual de uma nova versão de balanceamento/física sem downtime nem quebrar partidas em andamento na versão antiga.",
+    "monetizacao": "Modelo híbrido: (1) PC Steam — compra única $29,99 (base game) + DLCs temáticos $9,99 cada (novas frotas/campanhas históricas); (2) Mobile — F2P com IAP de cosméticos de navio e battle pass sazonal $4,99/mês; (3) Multiplayer ranqueado — assinatura opcional $9,99/mês para ligas competitivas e slots extras de frota customizada. Métricas-alvo: MRR projetado de $15k com 1.500 assinantes mobile + venda incremental de DLCs no PC; LTV estimado de $25 (PC) e $12 (mobile) por jogador ao longo de 12 meses; CAC-alvo abaixo de $8 via marketing orgânico em comunidades de wargaming e Steam wishlist antes do lançamento, mantendo razão LTV:CAC acima de 3:1.",
+    "stack_sugerida": "Motor de jogo: Unity (C#) para clientes PC/Mobile com renderização 3D compartilhada; motor de regras em C# puro (ECS/ScriptableObjects) desacoplado para rodar tanto client-side (single-player) quanto server-side (headless build para multiplayer). Backend: Node.js/NestJS ou Go para Service Layer (API REST/WebSocket), PostgreSQL para dados persistentes, Redis para filas e estado de sessão, S3-compatível para assets/replays, CDN (Cloudflare) para distribuição de patches e assets. Web client: React para lobby/editor de frota. Infra: Docker + orquestração leve (ex: Fly.io ou AWS ECS com autoscaling) para isolar room workers do serviço de lobby/conta."
+  }
+}
